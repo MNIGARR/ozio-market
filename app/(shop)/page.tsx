@@ -1,19 +1,12 @@
 import Link from "next/link";
-import HeroAddress from "@/components/shop/HeroAddress";
-import { Mark, type Tone } from "@/components/shop/PageHead";
 import ProductCard from "@/components/shop/ProductCard";
 import Rail, { VenueRail } from "@/components/shop/Rail";
+import Services from "@/components/shop/Services";
 import VenueLogo from "@/components/shop/VenueLogo";
 import css from "@/components/shop/Home.module.css";
 import shop from "@/components/shop/Shop.module.css";
 import { catalog, tags, venueOf, venues, type Venue } from "@/lib/catalog";
-import { ozio } from "@/lib/site";
 
-const offers: { tone: Tone; href: string; name: string; text: string }[] = [
-  { tone: "kupon", href: "/kupon", name: "İlk sifarişə 20%", text: "SALAM20 kodu ilə, 15 ₼-dan" },
-  { tone: "plus", href: "/plus", name: "OZİO Plus", text: "Alış edin, keşbek yığın" },
-  { tone: "onlar", href: "/onlar", name: "OZİO 10-lar", text: "Ayda 9 alışa bir kupon" },
-];
 /** Qarışıq sıra: restoran da, mağaza da ilk baxışdan görünsün */
 const kinds = "supermarket burger pizza kofe elektronika doner kosmetika susi gul desert heyvan milli usaq toyuq idman dunya ev saglam kitab dukan".split(" ");
 
@@ -28,17 +21,7 @@ export default function Home() {
   const sale = pick("mcdonalds samsung papa-johns adidas starbucks market tiflis sephora baskin decathlon samfi ikea bombey texno gul").flatMap((v) => catalog.filter((p) => p.venue === v.id && p.was && !p.out).slice(0, 1));
   return (
     <div className={shop.page}>
-      <section className={css.top}>
-        <div className={css.hero} data-tone="market">
-          <div>
-            <h1>{ozio.slogan}</h1>
-            <p>Yemək, bazarlıq, telefon, krem, gül: sevdiyiniz markalar və yaxınlıqdakı mağazalar bir yerdə.</p>
-            <HeroAddress />
-          </div>
-          <img src="/hero.webp" alt="" width={1170} height={577} fetchPriority="high" />
-        </div>
-        <ul className={css.offers}>{offers.map((o) => <li key={o.href} data-tone={o.tone}><Mark tone={o.tone} /><div><h2><Link href={o.href}>{o.name}</Link></h2><p>{o.text}</p></div></li>)}</ul>
-      </section>
+      <Services />
 
       <Rail title="Nə axtarırsınız?" size="small">
         {kinds.map((id) => tags.find((t) => t.id === id)!).map((t) => (

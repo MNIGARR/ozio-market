@@ -20,6 +20,5 @@
 .other { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; margin-block: -.7rem -.4rem; }
 .note { font-weight: 600; color: var(--brand-ink-deep); }
 .note:empty { display: none; }
-.demo { margin-top: 1rem; font-size: var(--t-s); color: var(--plum-soft); }
 
 @media (max-width: 380px) { .services button { padding-inline: 2.9rem .8rem; } }

@@ -1,6 +1,5 @@
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 40; padding: .7rem 1.2rem; background: var(--sheet); color: var(--plum); }
 .skip:focus { top: .6rem; }
-.demo { padding: .4rem var(--gutter); background: var(--night); color: #fff; font-size: .875rem; line-height: 1.4; text-align: center; text-wrap: balance; }
 .top { position: sticky; top: 0; z-index: 20; background: var(--surface); color: var(--plum); border-bottom: 1px solid var(--line); }
 .bar, .nav { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
 .bar { display: flex; align-items: center; gap: .6rem; height: 72px; }

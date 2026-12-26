@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { emailOf, phoneOf } from "@/lib/order";
-import { DEMO } from "@/lib/site";
 import { hasAccount, signIn, signUp, useStore } from "@/lib/store";
 import { Dialog, Field } from "./ui";
 import css from "./Auth.module.css";
@@ -89,7 +88,6 @@ export function AuthPanel({ onDone }: { onDone?: () => void }) {
         </p>
         <button type="submit" className={ui.btn}>{joining ? "Qeydiyyatdan keç" : "Davam et"}</button>
       </form>
-      {DEMO && <p className={css.demo}>Təqdimat nümunəsidir: məktub göndərilmir, hesab yalnız bu brauzerdə saxlanır.</p>}
     </div>
   );
 }

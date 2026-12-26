@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, createContext, useContext, useState } from "react";
 import { productOf, venues } from "@/lib/catalog";
 import { addressText, money, totalsOf } from "@/lib/order";
-import { DEMO, ozio, social } from "@/lib/site";
+import { ozio, social } from "@/lib/site";
 import { useStore } from "@/lib/store";
 import AddressDialog from "./AddressDialog";
 import AuthDialog from "./Auth";
@@ -70,7 +70,6 @@ export default function Frame({ children }: { children: React.ReactNode }) {
   return (
     <DialogContext value={{ openProduct: setProduct, openAddress: (id) => setEditing({ id }) }}>
       <a href="#esas" className={css.skip}>Əsas məzmuna keç</a>
-      {DEMO && <p className={css.demo}>Təqdimat nümunəsidir: markalar, qiymətlər və reytinqlər göstəriş üçündür, sifariş göndərilmir.</p>}
       <header className={css.top}>
         <div className={css.bar}>
           <Link href="/" className={css.logo}>{logo}</Link>

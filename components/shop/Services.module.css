@@ -1,0 +1,153 @@
+.services { --move: .7s cubic-bezier(.3, .8, .2, 1); }
+.list { position: relative; display: flex; gap: var(--gap); }
+/* Açıq və yığılan lövhənin flex-grow cəmi həmişə 1-dir, ona görə sıra keçiddə titrəmir */
+.panel { position: relative; flex: 0 1 min(180px, 12.5vw); height: 410px; overflow: hidden; isolation: isolate; border-radius: var(--r-l); background: linear-gradient(120deg, var(--from) 22%, var(--to)); color: #fff; transition: flex-grow var(--move); }
+.panel[data-on] { flex-grow: 1; }
+
+.art { position: absolute; z-index: -1; right: 50%; bottom: 0; width: 450px; overflow: visible; translate: calc(50% + var(--aim, 0px)) 0; scale: .56; transform-origin: 50% 100%; pointer-events: none; transition: right var(--move), translate var(--move), scale var(--move); }
+/* Yığılmış lövhədə səhnənin əsas hissəsi ortaya düşür */
+.panel[data-service=eticaret] .art { --aim: 32px; }
+.panel[data-service=catdirilma] .art { --aim: 14px; }
+.panel[data-on] .art { right: 0; translate: 0 0; scale: 1; }
+
+.open { position: absolute; inset: 0; padding: 1.4rem 1.2rem; display: flex; border-radius: inherit; font-size: var(--t-l); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; text-align: left; transition: opacity .25s .35s; }
+.open:hover { background: rgb(255 255 255 / .1); }
+.open:focus-visible { outline-offset: -6px; border-radius: var(--r-l); }
+.panel[data-on] .open { visibility: hidden; opacity: 0; transition: none; }
+
+.copy { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; align-items: flex-start; width: 270px; padding: 1.9rem 0 1.9rem 2rem; }
+.copy h2 { font-size: var(--t-xl); font-weight: 800; line-height: 1.02; letter-spacing: var(--tight); }
+.copy p { max-width: 236px; margin: .8rem 0 1.2rem; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.panel .go { margin-top: auto; max-width: 100%; background: #fff; color: var(--from); white-space: nowrap; }
+.panel .go:hover { background: #ffffffe0; }
+.go svg { width: 18px; height: 18px; }
+.panel[data-on] .copy > * { animation: rise .5s cubic-bezier(.16, .8, .24, 1) calc(.18s + var(--k, 0) * .07s) backwards; }
+.copy p { --k: 1; }
+.copy .go { --k: 2; }
+
+/* Dayandırma düyməsi. Ətrafındakı halqa dolanda növbəti lövhə açılır */
+.timer { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / .22); }
+.timer:hover { background: rgb(0 0 0 / .4); }
+.timer svg { display: block; fill: #fff; }
+.timer circle { fill: none; stroke: #fff; stroke-width: 3; stroke-opacity: .3; }
+.timer circle + circle { stroke-opacity: 1; stroke-dasharray: 1; rotate: -90deg; transform-origin: 50% 50%; animation: fill 7s linear both paused; }
+.services[data-playing] .timer circle + circle { animation-play-state: running; }
+.panel:has(.go:hover, .go:focus-visible) .timer circle + circle { animation-play-state: paused; }
+.dots { display: none; }
+
+@media (min-width: 1280px) { .panel:not([data-on]) .copy { visibility: hidden; } }
+@media (max-width: 1279px) {
+  .list { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-l); }
+  .list::-webkit-scrollbar { display: none; }
+  .panel, .panel[data-on] { flex: 0 0 100%; scroll-snap-align: start; transition: none; }
+  .panel .art { right: 0; translate: 0 0; scale: 1; transition: none; }
+  .open { display: none; }
+  .dots { display: flex; justify-content: center; margin-top: .3rem; }
+  .dots button { display: grid; place-items: center; width: 36px; height: 44px; }
+  .dots button::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: var(--edge); }
+  .dots button[aria-current]::before { width: 28px; background: var(--brand-ink); }
+}
+@media (max-width: 760px) {
+  .panel, .panel[data-on] { height: calc(158px + 80vw); max-height: 560px; background: linear-gradient(168deg, var(--from) 28%, var(--to)); }
+  .art, .panel[data-on] .art { right: 50%; bottom: 74px; width: min(100%, 460px); translate: 50% 0; }
+  .copy { width: auto; right: 0; padding: 1.3rem 1.2rem 1.1rem; }
+  .copy h2 { max-width: calc(100% - 48px); }
+  .copy p { max-width: none; margin: .45rem 0 0; font-size: var(--t-n); }
+  .panel .go { width: 100%; }
+}
+
+/* Səhnələr. Hərəkət yalnız açıq lövhədə gedir, yığılan lövhə olduğu yerdə donub qalır ------------ */
+
+.art :is(.fly, .beam, .twinkle, .recoil, .mouth, .blink, .steam, .hop, .layer, .slice, .cheese, .pinch, .sip, .rays, .jump, .sway, .beeX, .beeY, .wing, .leaf, .spin, .bob, .box, .rider, .wheelie, .city, .cloud, .road, .route, .pin, .pulse, .gust, .puff) { animation-timing-function: linear; animation-iteration-count: infinite; animation-play-state: paused; }
+.services[data-playing] .panel[data-on] .art * { animation-play-state: running; }
+.art .blink { transform-box: fill-box; transform-origin: 50% 50%; animation-name: blink; animation-duration: 3.8s; }
+
+/* e-ticarət */
+.art .fly { animation-name: fly; animation-duration: 5.6s; animation-delay: calc(var(--i) * -.8s - .3s); }
+.art .beam { animation-name: glow; animation-duration: 1.6s; animation-delay: calc(var(--i, 0) * -.8s); }
+.art .twinkle { animation-name: twinkle; animation-duration: 2.4s; animation-delay: calc(var(--i) * -.7s - .9s); }
+.art .recoil { animation-name: recoil; animation-duration: .8s; }
+.art .mouth { animation-name: glow; animation-duration: .8s; }
+
+/* restoran */
+.art .steam { animation-name: steam; animation-duration: 2.8s; animation-delay: calc(var(--i) * -.95s - .5s); }
+.art .hop { animation-name: jump; animation-duration: 5.6s; animation-delay: calc(var(--i) * .22s - 5.6s); }
+.art .layer { animation-name: layer; animation-duration: 4.2s; animation-timing-function: ease-in-out; animation-delay: -1.2s; }
+.art .slice { animation-name: slice; animation-duration: 5s; animation-timing-function: ease-in-out; }
+.art .cheese { animation-name: cheese; animation-duration: 5s; animation-timing-function: ease-in-out; }
+.art .pinch { animation-name: pinch; animation-duration: 4.6s; animation-timing-function: ease-in-out; animation-delay: -2.6s; }
+.art .sip { animation-name: sip; animation-duration: 2.2s; animation-timing-function: ease-in-out; transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* orqanik */
+.art .rays { animation-name: turn; animation-duration: 60s; }
+.art .sway { animation-name: sway; animation-duration: calc(2.6s + var(--i) * .17s); animation-timing-function: ease-in-out; animation-delay: calc(var(--i) * -.6s); transform-origin: 0 44px; }
+.art .jump { animation-name: jump; animation-duration: 4.8s; animation-delay: calc(var(--i) * .16s - 4.8s); }
+.art .beeX { animation-name: bee-x; animation-duration: 5.2s; animation-timing-function: ease-in-out; }
+.art .beeY { animation-name: bee-y; animation-duration: 1.9s; animation-timing-function: ease-in-out; }
+.art .wing { animation-name: wing; animation-duration: .16s; transform-origin: 0 -8px; }
+.art .leaf { animation-name: leaf; animation-duration: 8s; animation-delay: calc(var(--i) * -2s - .7s); }
+
+/* çatdırılma */
+.art .spin { animation-name: turn; animation-duration: .7s; }
+.art .bob { animation-name: bob; animation-duration: .44s; animation-timing-function: ease-in-out; }
+.art .rider { animation-name: bob; animation-duration: .88s; animation-timing-function: ease-in-out; }
+.art .box { animation-name: bob; animation-duration: .66s; animation-timing-function: ease-in-out; }
+.art .wheelie { animation-name: wheelie; animation-duration: 7s; }
+.art .city { animation-name: city; animation-duration: 13s; }
+.art .road { animation-name: road; animation-duration: .34s; }
+.art .cloud { animation-name: cloud; animation-duration: calc(9s + var(--i) * 2s); animation-timing-function: ease-in-out; animation-delay: calc(var(--i) * -3s); }
+.art .route { stroke-dasharray: 1; animation-name: route; animation-duration: 5s; animation-delay: -3.2s; }
+.art .pin { animation-name: pin; animation-duration: 5s; animation-delay: -3.2s; }
+.art .pulse { animation-name: pulse; animation-duration: 5s; animation-delay: -3.2s; }
+.art .gust { animation-name: gust; animation-duration: .9s; animation-delay: calc(var(--i) * -.3s - .2s); }
+.art .puff { animation-name: puff; animation-duration: 1.2s; animation-delay: calc(var(--i) * -.4s); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@keyframes fly {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-70deg) scale(.08); animation-timing-function: cubic-bezier(.12, .75, .35, 1); }
+  5% { opacity: 1; }
+  60% { transform: translate(var(--x), var(--y)) rotate(0) scale(1); animation-timing-function: ease-in; }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.3), calc(var(--y) * 1.3)) rotate(16deg) scale(.9); }
+}
+@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes twinkle { 0%, 100% { transform: scale(0) rotate(0); } 50% { transform: scale(1) rotate(45deg); } }
+@keyframes recoil { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-3px, 2px); } 65% { transform: translate(1px, -1px); } }
+
+@keyframes steam { 0% { opacity: 0; transform: translateY(26px) scaleY(.6); } 35% { opacity: .85; } 100% { opacity: 0; transform: translateY(-20px) scaleY(1.1); } }
+@keyframes layer { 0%, 30%, 72%, 100% { transform: translateY(0); } 45%, 58% { transform: translateY(var(--up)); } 78% { transform: translateY(3px); } }
+@keyframes slice { 0%, 24%, 74%, 100% { transform: translateY(0) rotate(0); } 40%, 60% { transform: translateY(-46px) rotate(-5deg); } }
+@keyframes cheese { 0%, 24%, 74%, 100% { transform: scaleY(0); } 40%, 60% { transform: scaleY(1); } }
+@keyframes pinch { 0%, 12%, 88%, 100% { transform: translate(0, 0) rotate(0); } 38%, 62% { transform: translate(14px, -46px) rotate(-7deg); } }
+@keyframes sip { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes jump {
+  0%, 16%, 100% { transform: translateY(0) scale(1, 1); }
+  3% { transform: translateY(4px) scale(1.06, .92); }
+  8% { transform: translateY(-34px) scale(.97, 1.05); }
+  13% { transform: translateY(3px) scale(1.04, .95); }
+}
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes bee-x { 0%, 100% { transform: translateX(-70px); } 50% { transform: translateX(62px); } }
+@keyframes bee-y { 0%, 100% { transform: translateY(-26px) rotate(-8deg); } 50% { transform: translateY(30px) rotate(8deg); } }
+@keyframes wing { 50% { transform: scaleY(.35); } }
+@keyframes leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 12%, 80% { opacity: .9; } 50% { transform: translate(-46px, 230px) rotate(200deg); } 100% { opacity: 0; transform: translate(10px, 460px) rotate(420deg); } }
+
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes wheelie { 0%, 9%, 100% { transform: rotate(0); } 3.5% { transform: rotate(-13deg); } 7.5% { transform: rotate(1.500deg); } }
+@keyframes city { to { transform: translateX(-520px); } }
+@keyframes road { to { transform: translateX(-80px); } }
+@keyframes cloud { 0%, 100% { transform: translateX(16px); } 50% { transform: translateX(-22px); } }
+@keyframes route { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes pin { 0%, 40% { opacity: 0; transform: translateY(-70px); } 50% { opacity: 1; transform: translateY(0) scale(1.1, .85); } 56% { transform: translateY(-9px); } 62%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 48% { opacity: 0; transform: scale(.2); } 54% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes gust { 0% { opacity: 0; transform: translateX(50px) scaleX(.3); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateX(-80px); } }
+@keyframes puff { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: translate(-58px, -16px) scale(1.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .services, .services *, .services[data-playing] .panel[data-on] .art * { animation: none !important; transition: none !important; }
+  .timer { display: none; }
+}
