@@ -11,7 +11,7 @@ export const contact = { phone: "", address: "", hours: "" };
 
 /** Aşağıdakıların hamısı ozio.az saytındakı açıq məlumatdır */
 export const ozio = {
-  name: "Ozio",
+  name: "OZİO",
   slogan: "Xoşbəxtlik qapında!",
   app: "https://onelink.to/ozioaz",
   partnerForm: "https://forms.gle/376te4QuLwUyAcCPA",
@@ -56,8 +56,8 @@ export const references: { id: string; name: string; dark?: boolean }[] = [
 ];
 
 export const faq = [
-  { q: "Ozio Market-də qiymətlər mağazadakı rəf qiymətləri ilə eynidirmi?", a: "Bəli, Ozio Market-də məhsullar fiziki mağazalardakı rəf qiymətləri ilə eyni qiymətə satılır." },
-  { q: "Ozio Plus nədir?", a: "Ozio Plus bonus (keşbek) proqramıdır. Tətbiq və ya kartla 100-dən çox tərəfdaş mağazada alış-veriş edərək keşbek qazanır, topladığınız bonusları növbəti alış-verişdə istifadə edirsiniz." },
-  { q: "Ozio Plus proqramına necə qoşula bilərəm?", a: "App Store və ya Google Play-də «OZİO» yazıb tətbiqi yükləyin. Proqrama qoşulmaq üçün tətbiqdə qeydiyyatdan keçmək kifayətdir." },
-  { q: "Ozio 10-lar Klubunda 10-cu alış-verişin hədiyyəsini necə qazanım?", a: "Tətbiqdə kartınızı seçin və ay ərzində fiziki marketlərdə 9 alış-veriş edin. 10-cu alış-veriş üçün endirim kuponu balansınıza əlavə olunur." },
+  { q: "OZİO Market-də qiymətlər mağazadakı rəf qiymətləri ilə eynidirmi?", a: "Bəli, OZİO Market-də məhsullar fiziki mağazalardakı rəf qiymətləri ilə eyni qiymətə satılır." },
+  { q: "OZİO Plus nədir?", a: "OZİO Plus bonus (keşbek) proqramıdır. Tətbiq və ya kartla 100-dən çox tərəfdaş mağazada alış-veriş edərək keşbek qazanır, topladığınız bonusları növbəti alış-verişdə istifadə edirsiniz." },
+  { q: "OZİO Plus proqramına necə qoşula bilərəm?", a: "App Store və ya Google Play-də «OZİO» yazıb tətbiqi yükləyin. Proqrama qoşulmaq üçün tətbiqdə qeydiyyatdan keçmək kifayətdir." },
+  { q: "OZİO 10-lar Klubunda 10-cu alış-verişin hədiyyəsini necə qazanım?", a: "Tətbiqdə kartınızı seçin və ay ərzində fiziki marketlərdə 9 alış-veriş edin. 10-cu alış-veriş üçün endirim kuponu balansınıza əlavə olunur." },
 ];

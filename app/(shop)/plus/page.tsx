@@ -4,12 +4,12 @@ import shop from "@/components/shop/Shop.module.css";
 import ui from "@/components/shop/ui.module.css";
 import { ozio, references } from "@/lib/site";
 
-export const metadata = { title: "Ozio Plus" };
+export const metadata = { title: "OZİO Plus" };
 
 export default function Page() {
   return (
     <div className={shop.page} data-tone="plus">
-      <PageHead tone="plus" title="Ozio Plus" text="Bonus (keşbek) proqramı: 100-dən çox tərəfdaş mağazada alış-veriş edin, qazandığınız bonusu növbəti alışda xərcləyin.">
+      <PageHead tone="plus" title="OZİO Plus" text="Bonus (keşbek) proqramı: 100-dən çox tərəfdaş mağazada alış-veriş edin, qazandığınız bonusu növbəti alışda xərcləyin.">
         <a href={ozio.app} className={ui.btn} target="_blank" rel="noreferrer">Tətbiqi yüklə</a>
         <a href={ozio.partnerForm} className={ui.ghost} target="_blank" rel="noreferrer">Tərəfdaş ol</a>
       </PageHead>

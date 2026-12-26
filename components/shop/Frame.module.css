@@ -5,7 +5,7 @@
 .bar, .nav { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
 .bar { display: flex; align-items: center; gap: .6rem; height: 72px; }
 .logo { flex: none; display: block; }
-.logo img { display: block; width: auto; height: 44px; }
+.logo img { display: block; width: auto; height: 44px; filter: var(--logo); }
 .bar .logo { margin-right: .5rem; }
 .bar .search { flex: 1; }
 
@@ -29,9 +29,9 @@
 .main { background: var(--surface); color: var(--plum); min-height: 70vh; }
 
 /* Hər iki rejimdə tünddür */
-.foot { background: linear-gradient(145deg, #291623, #1e151e 75%); color: #f7e4ef; }
+.foot { --logo: brightness(0) invert(1); background: linear-gradient(145deg, #291623, #1e151e 75%); color: #f7e4ef; }
 .foot > div { display: grid; grid-template-columns: auto auto auto auto; justify-content: space-between; gap: 2rem 3rem; max-width: var(--wide); margin: 0 auto; padding: 3rem var(--gutter) 3.5rem; }
-.foot .logo { width: fit-content; padding: .5rem .8rem; border-radius: var(--r-s); background: #fff; }
+.foot .logo { width: fit-content; }
 .foot h2 { margin-bottom: .4rem; font-size: var(--t-n); font-weight: 700; color: #fff; }
 .foot p { margin: .8rem 0 1rem; font-weight: 700; color: #ffb4d0; }
 .links { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; justify-content: start; gap: 0 3rem; }

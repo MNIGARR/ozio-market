@@ -24,8 +24,8 @@ const sections = [
   { href: "/restoranlar", name: "Restoranlar" },
   { href: "/magazalar", name: "Mağazalar" },
   { href: "/kupon", name: "Kuponlar" },
-  { href: "/plus", name: "Ozio Plus" },
-  { href: "/onlar", name: "Ozio 10-lar" },
+  { href: "/plus", name: "OZİO Plus" },
+  { href: "/onlar", name: "OZİO 10-lar" },
   { href: "/komek", name: "Kömək" },
 ];
 const tabs = [

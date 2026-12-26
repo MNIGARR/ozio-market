@@ -35,6 +35,8 @@
   /* Məhsul şəklinin altlığı: ağ fonlu şəkillər də, foto da eyni tona düşür */
   --stage: #f6f1f4;
   --blend: multiply;
+  /* Loqo faylı çəhrayıdır, tünd fonda bu süzgəclə ağ olur */
+  --logo: none;
 
   /* Formalar: kiçik (xana, loqo), kart, böyük lövhə, düymə */
   --r-s: 14px;
@@ -84,6 +86,7 @@
   --veil: rgb(0 0 0 / .7);
   --stage: #fff;
   --blend: normal;
+  --logo: brightness(0) invert(1);
   color-scheme: dark;
 }
 [data-theme=dark] [data-tone] { --on-accent: #19121a; }

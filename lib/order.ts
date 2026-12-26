@@ -135,7 +135,7 @@ export const toOrderLines = (lines: Line[]): OrderLine[] =>
 /** Mağazaya və ya WhatsApp-a göndəriləcək mətn */
 export const orderText = (o: Order) =>
   [
-    `Ozio sifarişi ${o.no}: ${venueOf(o.venue)?.name}`,
+    `OZİO sifarişi ${o.no}: ${venueOf(o.venue)?.name}`,
     ...o.lines.map((l) => `- ${l.qty} × ${l.name}${l.detail && ` (${l.detail})`}: ${money(l.sum)}`),
     `Cəmi: ${money(o.totals.total)} (${o.pay.toLocaleLowerCase("az")})`,
     `Vaxt: ${o.when}`,

@@ -7,7 +7,7 @@ const display = Sansita_Swashed({ subsets: ["latin", "latin-ext"], weight: ["700
 const text = Commissioner({ subsets: ["latin", "latin-ext"], variable: "--text" });
 
 export const metadata: Metadata = {
-  title: "Ozio: onlayn market",
+  title: "OZİO: onlayn market",
   description: "Restoranlar və mağazalar bir yerdə. Səbətə atın, qapıda ödəyin.",
 };
 export const viewport: Viewport = { themeColor: "#c9004d" };

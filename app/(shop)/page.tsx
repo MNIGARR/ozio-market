@@ -11,8 +11,8 @@ import { ozio } from "@/lib/site";
 
 const offers: { tone: Tone; href: string; name: string; text: string }[] = [
   { tone: "kupon", href: "/kupon", name: "İlk sifarişə 20%", text: "SALAM20 kodu ilə, 15 ₼-dan" },
-  { tone: "plus", href: "/plus", name: "Ozio Plus", text: "Alış edin, keşbek yığın" },
-  { tone: "onlar", href: "/onlar", name: "Ozio 10-lar", text: "Ayda 9 alışa bir kupon" },
+  { tone: "plus", href: "/plus", name: "OZİO Plus", text: "Alış edin, keşbek yığın" },
+  { tone: "onlar", href: "/onlar", name: "OZİO 10-lar", text: "Ayda 9 alışa bir kupon" },
 ];
 /** Qarışıq sıra: restoran da, mağaza da ilk baxışdan görünsün */
 const kinds = "supermarket burger pizza kofe elektronika doner kosmetika susi gul desert heyvan milli usaq toyuq idman dunya ev saglam kitab dukan".split(" ");
@@ -55,8 +55,8 @@ export default function Home() {
       <VenueRail title="Burger, toyuq, pizza" href="/restoranlar" venues={pick("mcdonalds papa-johns kfc burger-king dominos subway pizza-hut burgerxana pizza-evi xirt")} />
       <VenueRail title="Yeməkdən başqa hər şey" href="/magazalar" venues={pick("samsung sephora ikea adidas pence gul xiaomi oyuncaq decathlon loccitane vereq texno")} />
       <VenueRail title="Kofe və şirniyyat" href="/restoranlar?nov=desert" venues={byRate(tagged("kofe", "desert"))} />
-      <VenueRail title="Ozio tərəfdaşları" venues={venues.filter((v) => v.brand === "ozio")} />
-      <VenueRail title="Ozio-da yeni" href="/restoranlar?nov=dunya" venues={venues.filter((v) => v.isNew)} />
+      <VenueRail title="OZİO tərəfdaşları" venues={venues.filter((v) => v.brand === "ozio")} />
+      <VenueRail title="OZİO-da yeni" href="/restoranlar?nov=dunya" venues={venues.filter((v) => v.isNew)} />
     </div>
   );
 }

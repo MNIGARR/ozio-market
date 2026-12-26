@@ -101,7 +101,7 @@ const restaurants: Row[] = [
 ];
 
 const shops: Row[] = [
-  ["market", "Ozio Market", "supermarket", "Gündəlik ərzaq və ev üçün mallar", "#cc1053", 4.8, [30, 45], 2.5, 15, 50, [8, 24], O],
+  ["market", "OZİO Market", "supermarket", "Gündəlik ərzaq və ev üçün mallar", "#cc1053", 4.8, [30, 45], 2.5, 15, 50, [8, 24], O],
   ["grandmart", "Grandmart", "supermarket", "Supermarket", "#e85a1c", 4.7, [30, 40], 2, 15, 45, [0, 24], { ...O, banner: true }],
   ["bolmart", "Bolmart", "supermarket", "Supermarket", "#c22026", 4.5, [30, 45], 2, 15, 45, [8, 24], { ...O, banner: true }],
   ["megastore", "Megastore", "supermarket", "Hipermarket", "#e03127", 4.6, [45, 60], 3, 25, 70, [8, 24], O],
