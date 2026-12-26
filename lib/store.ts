@@ -1,0 +1,138 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { productOf, venueOf } from "./catalog";
+import { MAX_QTY, choicesValid, couponOf, lineKey, type Address, type Line, type Order } from "./order";
+
+/** Server hələ yoxdur: səbət, ünvan və sifarişlər bu brauzerdə saxlanır. */
+type State = {
+  /** Yaddaş oxunana qədər false: səhifələr "boşdur" yazmağa tələsməsin */
+  ready: boolean;
+  lines: Line[];
+  addresses: Address[];
+  address: string;
+  name: string;
+  phone: string;
+  coupon: string;
+  orders: Order[];
+};
+const KEY = "ozio-magaza";
+const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [] };
+
+let state = EMPTY;
+const listeners = new Set<() => void>();
+
+const list = (v: unknown): any[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+const str = (v: unknown) => (typeof v === "string" ? v : "");
+
+/** Kataloq dəyişə bilər: artıq satılmayan məhsul və köhnə seçimlər səbətdən düşür. */
+function cleanLines(value: unknown): Line[] {
+  const seen = new Set<string>();
+  return list(value).flatMap((l) => {
+    const p = productOf(str(l.product));
+    const choices = Array.isArray(l.choices) ? l.choices.filter((c: unknown) => typeof c === "string") : [];
+    if (!p || p.out || !choicesValid(p, choices) || !Number.isInteger(l.qty) || l.qty < 1) return [];
+    const key = lineKey(p.id, choices);
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ key, product: p.id, choices, qty: Math.min(MAX_QTY, l.qty) }];
+  });
+}
+
+function read(): State {
+  let saved: any = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {}; } catch {}
+  const addresses = list(saved.addresses).filter((a) => a.id && a.street).map((a) => ({ id: str(a.id), street: str(a.street), flat: str(a.flat), entrance: str(a.entrance), note: str(a.note) }));
+  return {
+    ready: true,
+    lines: cleanLines(saved.lines),
+    addresses,
+    address: addresses.some((a) => a.id === saved.address) ? saved.address : (addresses[0]?.id ?? ""),
+    name: str(saved.name),
+    phone: str(saved.phone),
+    coupon: couponOf(str(saved.coupon))?.code ?? "",
+    orders: list(saved.orders).filter((o) => o.no && venueOf(o.venue) && Array.isArray(o.lines) && o.totals),
+  };
+}
+
+const tell = () => listeners.forEach((fn) => fn());
+function set(next: Partial<State>) {
+  state = { ...snapshot(), ...next };
+  const { ready, ...rest } = state;
+  try { localStorage.setItem(KEY, JSON.stringify(rest)); } catch {}
+  tell();
+}
+function snapshot() {
+  if (!state.ready) state = read();
+  return state;
+}
+const onStorage = (e: StorageEvent) => {
+  if (e.key !== KEY && e.key !== null) return;
+  state = read();
+  tell();
+};
+function subscribe(fn: () => void) {
+  if (!listeners.size) addEventListener("storage", onStorage);
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+    if (!listeners.size) removeEventListener("storage", onStorage);
+  };
+}
+
+export const useStore = () => useSyncExternalStore(subscribe, snapshot, () => EMPTY);
+
+/** Dəqiqədə bir yenilənən vaxt. Serverdə 0-dır, çünki orada istifadəçinin "indi"si bilinmir. */
+export const useNow = () =>
+  useSyncExternalStore(
+    (fn) => { const t = setInterval(fn, 15e3); return () => clearInterval(t); },
+    () => Math.floor(Date.now() / 60e3) * 60e3,
+    () => 0,
+  );
+
+/* Əməllər ------------------------------------------------------------------ */
+
+export function addLine(product: string, choices: string[] = [], qty = 1) {
+  const { lines } = snapshot();
+  const key = lineKey(product, choices);
+  const old = lines.find((l) => l.key === key);
+  set({ lines: old ? lines.map((l) => (l === old ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l)) : [...lines, { key, product, choices, qty: Math.min(MAX_QTY, qty) }] });
+}
+export const setQty = (key: string, qty: number) =>
+  set({ lines: snapshot().lines.flatMap((l) => (l.key !== key ? [l] : qty > 0 ? [{ ...l, qty: Math.min(MAX_QTY, qty) }] : [])) });
+export const clearVenue = (venue: string) => set({ lines: snapshot().lines.filter((l) => productOf(l.product)?.venue !== venue) });
+
+export function saveAddress(a: Omit<Address, "id"> & { id?: string }) {
+  const { addresses } = snapshot();
+  const id = a.id ?? `u${Date.now().toString(36)}`;
+  const next = { ...a, id };
+  set({ addresses: a.id ? addresses.map((x) => (x.id === id ? next : x)) : [...addresses, next], address: id });
+}
+export const pickAddress = (id: string) => set({ address: id });
+export function removeAddress(id: string) {
+  const s = snapshot();
+  const addresses = s.addresses.filter((a) => a.id !== id);
+  set({ addresses, address: s.address === id ? (addresses[0]?.id ?? "") : s.address });
+}
+export const saveContact = (name: string, phone: string) => set({ name, phone });
+export const pickCoupon = (coupon: string) => set({ coupon });
+
+export function placeOrder(order: Omit<Order, "no" | "at" | "status">) {
+  const s = snapshot();
+  const last = Math.max(1000, ...s.orders.map((o) => Number(o.no.replace(/\D/g, "")) || 0));
+  const no = `OZ-${last + 1}`;
+  set({
+    orders: [{ ...order, no, at: Date.now(), status: "qebul" }, ...s.orders],
+    lines: s.lines.filter((l) => productOf(l.product)?.venue !== order.venue),
+    coupon: order.coupon ? "" : s.coupon,
+  });
+  return no;
+}
+export const setStatus = (no: string, status: Order["status"]) => set({ orders: snapshot().orders.map((o) => (o.no === no ? { ...o, status } : o)) });
+
+/** Sifarişi səbətə qaytarır. Artıq satılmayan məhsulların adını qaytarır. */
+export function repeatOrder(order: Order): string[] {
+  const ok = cleanLines(order.lines);
+  ok.forEach((l) => addLine(l.product, l.choices, l.qty));
+  return order.lines.filter((l) => !ok.some((x) => x.key === l.key)).map((l) => l.name);
+}

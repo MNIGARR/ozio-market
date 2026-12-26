@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import { products } from "@/lib/products";
 import { bits } from "@/lib/bits";
 import { useCart } from "@/lib/cart";
-import { WHATSAPP_NUMBER } from "@/lib/site";
+import { flyToBasket } from "@/lib/fly";
+import { money } from "@/lib/order";
 import css from "./Showcase.module.css";
 
 const N = products.length;
@@ -14,10 +15,9 @@ export default function Showcase() {
   const [{ now, prev, dir, turn }, setSlide] = useState({ now: 0, prev: -1, dir: 1, turn: 0 });
   const stage = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [inView, setInView] = useState(true);
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const sheet = useRef<HTMLDialogElement>(null);
-  const { counts, total, sum, change } = useCart();
+  const { counts, change } = useCart();
   const item = products[now];
 
   const go = useCallback((to: number, dir: number) => {
@@ -38,23 +38,25 @@ export default function Showcase() {
   }, []);
 
   useEffect(() => {
-    if (open) return;
+    const seen = new IntersectionObserver(([e]) => setInView(e.intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] });
+    seen.observe(stage.current!);
+    return () => seen.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest?.("input, textarea, select, dialog")) return;
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [open, step]);
+  }, [inView, step]);
 
-  const showSheet = () => {
-    sheet.current?.showModal();
-    setOpen(true);
-  };
   const order = () => {
     change(item.id, 1);
-    showSheet();
+    flyToBasket(stage.current?.querySelector("[data-main][data-state=on] img"));
   };
   const onUp = (e: PointerEvent) => {
     const from = swipe.current;
@@ -70,32 +72,24 @@ export default function Showcase() {
     stage.current.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
   };
 
-  const lines = products.filter((p) => counts[p.id]).map((p) => `${p.name}: ${counts[p.id]}`);
-  const message = `Salam! Dadistandan sifariş vermək istəyirəm.\n${lines.join("\n")}\nCəmi: ${sum} ₼`;
   const under = products[prev] ?? item;
 
   return (
-    <main
+    <section
+      aria-label="Günün seçimi"
       ref={stage}
       className={css.stage}
-      data-playing={(!paused && !open) || undefined}
+      data-playing={(!paused && inView) || undefined}
       style={{ "--bg": item.bg, "--light": item.light, "--ink": item.ink, "--dir": dir, "--from": now - 2, "--under": under.bg } as CSSProperties}
-      onPointerDown={(e) => { if (!(e.target as Element).closest("button, a, dialog")) swipe.current = { x: e.clientX, y: e.clientY }; }}
+      onPointerDown={(e) => { if (!(e.target as Element).closest("button, a")) swipe.current = { x: e.clientX, y: e.clientY }; }}
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={() => { swipe.current = null; }}
     >
       <div key={`flood${turn}`} className={css.flood} data-first={!turn || undefined}></div>
 
-      <header className={css.top}>
-        <p className={css.brand}>Dadistan</p>
-        <button type="button" className={css.basket} onClick={showSheet}>
-          Səbət <span key={total}>{total}</span>
-        </button>
-      </header>
-
       {products.map((p, i) => (
-        <div key={p.id} className={css.product} data-state={i === now ? "on" : i === prev ? "out" : undefined} aria-hidden={i !== now || undefined}>
+        <div key={p.id} className={css.product} data-main="" data-state={i === now ? "on" : i === prev ? "out" : undefined} aria-hidden={i !== now || undefined}>
           <img src={`/products/${p.id}.webp`} alt={p.name} draggable={false} fetchPriority={i ? "low" : "high"} />
         </div>
       ))}
@@ -115,20 +109,20 @@ export default function Showcase() {
         </div>
       ))}
 
-      <section key={item.id} className={css.copy} aria-live={paused ? "polite" : "off"}>
-        <h1 className={item.name.includes(" ") ? css.long : undefined} aria-label={item.name}>
+      <div key={item.id} className={css.copy} aria-live={paused ? "polite" : "off"}>
+        <h2 className={item.name.includes(" ") ? css.long : undefined} aria-label={item.name}>
           {item.name.split(" ").map((word, w) => (
             <span key={word} className={css.word} aria-hidden="true">
               {[...word].map((letter, l) => <b key={l} style={{ "--i": l + w * 3 } as CSSProperties}>{letter}</b>)}
             </span>
           ))}
-        </h1>
+        </h2>
         <p className={css.text}>{item.text}</p>
         <div className={css.buy}>
-          <strong>{item.price} ₼</strong>
-          <button type="button" onClick={order}>Sifariş et</button>
+          <strong>{money(item.price)}</strong>
+          <button type="button" onClick={order}>{counts[item.id] ? `Səbətdə ${counts[item.id]}, birini də at` : "Səbətə at"}</button>
         </div>
-      </section>
+      </div>
 
       <nav className={css.picker} data-beat={turn ? (turn % 2 ? "a" : "b") : undefined} aria-label="Məhsul seçimi">
         <button type="button" className={css.round} onClick={() => setPaused((v) => !v)} aria-label={paused ? "Avtomatik keçidi başlat" : "Avtomatik keçidi saxla"}>
@@ -147,40 +141,6 @@ export default function Showcase() {
         </ul>
       </nav>
 
-      <dialog ref={sheet} className={css.sheet} aria-labelledby="sebet" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}>
-        <div>
-          <header>
-            <h2 id="sebet">Səbətiniz</h2>
-            <button type="button" className={css.round} onClick={() => sheet.current?.close()} aria-label="Səbəti bağla">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z" /></svg>
-            </button>
-          </header>
-          <ul>
-            {products.map((p) => {
-              const n = counts[p.id] ?? 0;
-              return (
-                <li key={p.id} data-on={n > 0 || undefined}>
-                  <img src={`/products/${p.id}-small.webp`} alt="" />
-                  <p><b>{p.name}</b> {p.price} ₼</p>
-                  <div>
-                    <button type="button" disabled={!n} onClick={() => change(p.id, -1)} aria-label={`${p.name}: birini götür`}>−</button>
-                    <output>{n}</output>
-                    <button type="button" onClick={() => change(p.id, 1)} aria-label={`${p.name}: birini əlavə et`}>+</button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          {total ? (
-            <footer>
-              <p>Cəmi <strong>{sum} ₼</strong></p>
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">WhatsApp ilə göndər</a>
-            </footer>
-          ) : (
-            <p>Səbət boşdur. Yuxarıdan bir şey seçin.</p>
-          )}
-        </div>
-      </dialog>
-    </main>
+    </section>
   );
 }

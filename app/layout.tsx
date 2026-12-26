@@ -6,14 +6,14 @@ const display = Sansita_Swashed({ subsets: ["latin", "latin-ext"], weight: ["700
 const text = Commissioner({ subsets: ["latin", "latin-ext"], variable: "--text" });
 
 export const metadata: Metadata = {
-  title: "Dadistan: pizza, burger, naggets",
-  description: "Pizza, burger, naggets, kartof fri və şokoladlı kokteyl. Seçin, süfrəyə gəlsin.",
+  title: "Ozio: onlayn market",
+  description: "Restoranlar və mağazalar bir yerdə. Səbətə atın, qapıda ödəyin.",
 };
-export const viewport: Viewport = { themeColor: "#b9151b" };
+export const viewport: Viewport = { themeColor: "#cc1053" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" className={`${display.variable} ${text.variable}`}>
+    <html lang="az" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

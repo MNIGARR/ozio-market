@@ -1,0 +1,9 @@
+.box { padding: 1.4rem 1.5rem 1.6rem; }
+.box h2 { margin: 0 3rem 1.2rem 0; font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+.form { display: grid; gap: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.list { display: grid; gap: .6rem; margin-bottom: 1.1rem; }
+.list button { width: 100%; min-height: 56px; padding: .7rem 1rem; border: 1px solid #a9768e; border-radius: 14px; font-weight: 600; text-align: left; }
+.list button:hover { background: var(--blush); }
+.list button[aria-pressed=true] { border: 2px solid var(--brand); background: var(--blush); }
+.list small { display: block; font-size: .9375rem; font-weight: 400; color: var(--plum-soft); }

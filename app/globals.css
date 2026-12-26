@@ -5,6 +5,15 @@
   --cloth: #1b3d66;
   --ivory: #f1ead8;
   --gold: #eeb13f;
+  /* Ozio rəngləri: --brand loqonun öz rəngidir */
+  --brand: #cc1053;
+  --brand-deep: #a30a41;
+  --brand-light: #fbd0e4;
+  --blush: #fdeff5;
+  --plum: #26091a;
+  --plum-soft: #6d4658;
+  --line: #f3dbe6;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
   --turn-time: 1.35s;
   --turn-ease: cubic-bezier(.66, 0, .16, 1);
 }

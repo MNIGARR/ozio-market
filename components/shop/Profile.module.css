@@ -1,0 +1,11 @@
+.cols { display: grid; grid-template-columns: 1fr 1.3fr; align-items: start; gap: 2.4rem 4rem; max-width: 1080px; padding-top: 1.6rem; }
+.cols h2 { margin-bottom: .8rem; font-size: 1.4rem; font-weight: 700; }
+.cols form { display: grid; justify-items: start; gap: 1.1rem; }
+.cols form > div { width: 100%; }
+.none { margin-bottom: 1rem; color: var(--plum-soft); }
+.places { margin-bottom: 1.1rem; }
+.places li { padding: .7rem 0 .2rem; border-bottom: 1px solid var(--line); }
+.places small { display: block; font-size: .9375rem; color: var(--plum-soft); }
+.places div { display: flex; align-items: center; gap: 1.3rem; }
+.places span { font-weight: 600; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
