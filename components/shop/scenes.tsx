@@ -233,7 +233,7 @@ export const RideScene = () => (
     <g className={css.city} fill="#fff" fillOpacity=".16" stroke="none">{[-1, 0, 1, 2].map((k) => <path key={k} transform={`translate(${k * 520} 0)`} d={houses} />)}</g>
     {[[-6, 262, 0], [300, 28, 1], [500, 262, 2]].map(([x, y, i]) => <At key={i} x={x} y={y}><path className={css.cloud} style={vars({ "--i": i })} d="M-44 16Q-58 14-54 0-48-12-34-8-28-28-6-24 10-32 22-14 42-18 46 0 48 16 34 16Z" fill="#fff" fillOpacity=".55" stroke="none" /></At>)}
     <path d="M-700 392H1300V620H-700Z" fill="#0b2f66" fillOpacity=".38" stroke="none" />
-    <g className={css.road}><path d="M-700 410H1300" stroke="#fff" strokeOpacity=".75" strokeWidth="6" strokeDasharray="44 36" /></g>
+    <g className={css.road}><path d="M-700 410H2900" stroke="#fff" strokeOpacity=".75" strokeWidth="6" strokeDasharray="44 36" /></g>
 
     {/* xəritə: marşrut çəkilir, nişan düşür */}
     <At x={424} y={126} r={5}>
@@ -241,7 +241,8 @@ export const RideScene = () => (
       <rect x="-84" y="-96" width="168" height="196" rx="20" fill="#f3f8ff" />
       <path d="M-82-40H82M-82 22H82M-34-94V98M34-94V98M-82 78L82-78" stroke="#cddcf2" strokeWidth="9" strokeLinecap="butt" />
       <rect x="-70" y="-84" width="26" height="32" rx="5" fill="#c4ecc4" stroke="none" /><rect x="44" y="34" width="28" height="36" rx="5" fill="#c4ecc4" stroke="none" />
-      <path className={css.route} pathLength="1" d="M-58 78V22H-34V-40H34" stroke={brand} strokeWidth="8" />
+      {/* xətt dörd düz hissədən uzanır */}
+      {[[-58, 78, "M0 0V-56", css.leg1], [-58, 22, "M0 0H24", css.leg2], [-34, 22, "M0 0V-62", css.leg3], [-34, -40, "M0 0H68", css.leg4]].map(([x, y, d, leg]) => <At key={d} x={+x} y={+y}><path className={`${css.leg} ${leg}`} d={`${d}`} stroke={brand} strokeWidth="8" /></At>)}
       <circle cx="-58" cy="78" r="8" fill="#fff" />
       <At x={34} y={-40}><ellipse className={css.pulse} rx="24" ry="12" stroke={brand} strokeWidth="5" /><g className={css.pin}><path d="M0 0C-8-14-24-24-24-42A24 24 0 0 1 24-42C24-24 8-14 0 0Z" fill="#ff3d7f" /><circle cy="-42" r="9" fill="#fff" /></g></At>
     </At>

@@ -25,14 +25,20 @@
 .copy p { --k: 1; }
 .copy .go { --k: 2; }
 
-/* Dayandırma düyməsi. Ətrafındakı halqa dolanda növbəti lövhə açılır */
+/* Dayandırma düyməsi. Ətrafındakı halqa dolanda növbəti lövhə açılır.
+   Halqa iki yarımdan yığılıb və yalnız fırlanır: xətt uzunluğunu dəyişmək səhifəni hər kadrda yenidən çəkdirərdi */
 .timer { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / .22); }
 .timer:hover { background: rgb(0 0 0 / .4); }
 .timer svg { display: block; fill: #fff; }
-.timer circle { fill: none; stroke: #fff; stroke-width: 3; stroke-opacity: .3; }
-.timer circle + circle { stroke-opacity: 1; stroke-dasharray: 1; rotate: -90deg; transform-origin: 50% 50%; animation: fill 7s linear both paused; }
-.services[data-playing] .timer circle + circle { animation-play-state: running; }
-.panel:has(.go:hover, .go:focus-visible) .timer circle + circle { animation-play-state: paused; }
+.timer::before { content: ""; position: absolute; inset: 1px; border: 3px solid rgb(255 255 255 / .3); border-radius: 50%; }
+.timer span { position: absolute; inset: 1px 1px 1px 50%; overflow: hidden; }
+.timer span + span { inset: 1px 50% 1px 1px; }
+.timer i { position: absolute; top: 0; right: 0; width: 42px; height: 42px; border: 3px solid transparent; border-top-color: #fff; border-right-color: #fff; border-radius: 50%; animation: half-1 7s linear both paused; }
+.timer span + span i { right: auto; left: 0; border-color: transparent transparent #fff #fff; animation-name: half-2; }
+.services[data-playing] .timer i { animation-play-state: running; }
+.panel:has(.go:hover, .go:focus-visible) .timer i { animation-play-state: paused; }
+/* Ünvan pəncərəsi açıq ikən növbə gözləyir */
+:global(html:has(dialog[open])) .services .timer i { animation-play-state: paused; }
 .dots { display: none; }
 
 @media (min-width: 1280px) { .panel:not([data-on]) .copy { visibility: hidden; } }
@@ -58,7 +64,7 @@
 
 /* Səhnələr. Hərəkət yalnız açıq lövhədə gedir, yığılan lövhə olduğu yerdə donub qalır ------------ */
 
-.art :is(.fly, .beam, .twinkle, .recoil, .mouth, .blink, .steam, .hop, .layer, .slice, .cheese, .pinch, .sip, .rays, .jump, .sway, .beeX, .beeY, .wing, .leaf, .spin, .bob, .box, .rider, .wheelie, .city, .cloud, .road, .route, .pin, .pulse, .gust, .puff) { animation-timing-function: linear; animation-iteration-count: infinite; animation-play-state: paused; }
+.art :is(.fly, .beam, .twinkle, .recoil, .mouth, .blink, .steam, .hop, .layer, .slice, .cheese, .pinch, .sip, .rays, .jump, .sway, .beeX, .beeY, .wing, .leaf, .spin, .bob, .box, .rider, .wheelie, .city, .cloud, .road, .leg, .pin, .pulse, .gust, .puff) { animation-timing-function: linear; animation-iteration-count: infinite; animation-play-state: paused; }
 .services[data-playing] .panel[data-on] .art * { animation-play-state: running; }
 .art .blink { transform-box: fill-box; transform-origin: 50% 50%; animation-name: blink; animation-duration: 3.8s; }
 
@@ -84,26 +90,32 @@
 .art .jump { animation-name: jump; animation-duration: 4.8s; animation-delay: calc(var(--i) * .16s - 4.8s); }
 .art .beeX { animation-name: bee-x; animation-duration: 5.2s; animation-timing-function: ease-in-out; }
 .art .beeY { animation-name: bee-y; animation-duration: 1.9s; animation-timing-function: ease-in-out; }
-.art .wing { animation-name: wing; animation-duration: .16s; transform-origin: 0 -8px; }
+.art .wing { animation-name: wing; animation-duration: 1.6s; transform-origin: 0 -8px; }
 .art .leaf { animation-name: leaf; animation-duration: 8s; animation-delay: calc(var(--i) * -2s - .7s); }
 
 /* çatdırılma */
-.art .spin { animation-name: turn; animation-duration: .7s; }
-.art .bob { animation-name: bob; animation-duration: .44s; animation-timing-function: ease-in-out; }
-.art .rider { animation-name: bob; animation-duration: .88s; animation-timing-function: ease-in-out; }
-.art .box { animation-name: bob; animation-duration: .66s; animation-timing-function: ease-in-out; }
+/* Tez təkrarlananlar uzun dövrə ilə yazılıb: hər dövrənin sonu brauzeri oyadır */
+.art .spin { animation-name: spin; animation-duration: 7s; }
+.art .bob { animation-name: bob; animation-duration: 2.2s; animation-timing-function: ease-in-out; }
+.art .rider { animation-name: bob; animation-duration: 3.7s; animation-timing-function: ease-in-out; }
+.art .box { animation-name: bob; animation-duration: 2.9s; animation-timing-function: ease-in-out; }
 .art .wheelie { animation-name: wheelie; animation-duration: 7s; }
 .art .city { animation-name: city; animation-duration: 13s; }
-.art .road { animation-name: road; animation-duration: .34s; }
+.art .road { animation-name: road; animation-duration: 6.8s; }
 .art .cloud { animation-name: cloud; animation-duration: calc(9s + var(--i) * 2s); animation-timing-function: ease-in-out; animation-delay: calc(var(--i) * -3s); }
-.art .route { stroke-dasharray: 1; animation-name: route; animation-duration: 5s; animation-delay: -3.2s; }
+.art .leg { animation-duration: 5s; animation-delay: -3.2s; }
+.art .leg1 { animation-name: leg-1; }
+.art .leg2 { animation-name: leg-2; }
+.art .leg3 { animation-name: leg-3; }
+.art .leg4 { animation-name: leg-4; }
 .art .pin { animation-name: pin; animation-duration: 5s; animation-delay: -3.2s; }
 .art .pulse { animation-name: pulse; animation-duration: 5s; animation-delay: -3.2s; }
 .art .gust { animation-name: gust; animation-duration: .9s; animation-delay: calc(var(--i) * -.3s - .2s); }
 .art .puff { animation-name: puff; animation-duration: 1.2s; animation-delay: calc(var(--i) * -.4s); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes half-1 { 0% { transform: rotate(-135deg); } 50%, 100% { transform: rotate(45deg); } }
+@keyframes half-2 { 0%, 50% { transform: rotate(-135deg); } 100% { transform: rotate(45deg); } }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
 @keyframes turn { to { transform: rotate(360deg); } }
 
@@ -133,15 +145,19 @@
 @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes bee-x { 0%, 100% { transform: translateX(-70px); } 50% { transform: translateX(62px); } }
 @keyframes bee-y { 0%, 100% { transform: translateY(-26px) rotate(-8deg); } 50% { transform: translateY(30px) rotate(8deg); } }
-@keyframes wing { 50% { transform: scaleY(.35); } }
+@keyframes wing { 0%, 20%, 40%, 60%, 80%, 100% { transform: scaleY(1); } 10%, 30%, 50%, 70%, 90% { transform: scaleY(.35); } }
 @keyframes leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 12%, 80% { opacity: .9; } 50% { transform: translate(-46px, 230px) rotate(200deg); } 100% { opacity: 0; transform: translate(10px, 460px) rotate(420deg); } }
 
-@keyframes bob { 50% { transform: translateY(-3px); } }
-@keyframes wheelie { 0%, 9%, 100% { transform: rotate(0); } 3.5% { transform: rotate(-13deg); } 7.5% { transform: rotate(1.500deg); } }
+@keyframes spin { to { transform: rotate(3600deg); } }
+@keyframes bob { 0%, 20%, 40%, 60%, 80%, 100% { transform: translateY(0); } 10%, 50%, 70% { transform: translateY(-3px); } 30%, 90% { transform: translateY(-1.5px); } }
+@keyframes wheelie { 0%, 9%, 100% { transform: rotate(0); } 3.5% { transform: rotate(-13deg); } 7.5% { transform: rotate(1.5deg); } }
 @keyframes city { to { transform: translateX(-520px); } }
-@keyframes road { to { transform: translateX(-80px); } }
+@keyframes road { to { transform: translateX(-1600px); } }
 @keyframes cloud { 0%, 100% { transform: translateX(16px); } 50% { transform: translateX(-22px); } }
-@keyframes route { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes leg-1 { 0% { transform: scale(1, 0); opacity: 0; } 1% { opacity: 1; } 12%, 100% { transform: scale(1, 1); opacity: 1; } }
+@keyframes leg-2 { 0%, 12% { transform: scale(0, 1); opacity: 0; } 13% { opacity: 1; } 17%, 100% { transform: scale(1, 1); opacity: 1; } }
+@keyframes leg-3 { 0%, 17% { transform: scale(1, 0); opacity: 0; } 18% { opacity: 1; } 30%, 100% { transform: scale(1, 1); opacity: 1; } }
+@keyframes leg-4 { 0%, 30% { transform: scale(0, 1); opacity: 0; } 31% { opacity: 1; } 45%, 100% { transform: scale(1, 1); opacity: 1; } }
 @keyframes pin { 0%, 40% { opacity: 0; transform: translateY(-70px); } 50% { opacity: 1; transform: translateY(0) scale(1.1, .85); } 56% { transform: translateY(-9px); } 62%, 100% { opacity: 1; transform: translateY(0); } }
 @keyframes pulse { 0%, 48% { opacity: 0; transform: scale(.2); } 54% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.7); } }
 @keyframes gust { 0% { opacity: 0; transform: translateX(50px) scaleX(.3); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateX(-80px); } }

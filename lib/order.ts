@@ -70,15 +70,18 @@ const baku = (at: number) => new Date(at + 4 * HOUR);
 const clock = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const minutesNow = (at: number) => baku(at).getUTCHours() * 60 + baku(at).getUTCMinutes();
 
-export function isOpen(venue: Venue, at: number) {
+/** İş saatı və gəlmə müddəti olan hər şey: məkan və ya kuryer */
+export type Hours = Pick<Venue, "hours" | "time">;
+
+export function isOpen(venue: Hours, at: number) {
   const now = minutesNow(at);
   return now >= venue.hours[0] * 60 && now < venue.hours[1] * 60;
 }
 
-export const hoursText = ({ hours: [from, to] }: Venue) => (from === 0 && to === 24 ? "24 saat" : `${clock(from * 60)}–${clock(to * 60)}`);
+export const hoursText = ({ hours: [from, to] }: Hours) => (from === 0 && to === 24 ? "24 saat" : `${clock(from * 60)}–${clock(to * 60)}`);
 
 /** Çatdırılma üçün yarımsaatlıq aralıqlar: bu gün və sabah */
-export function slotsOf(venue: Venue, at: number): { day: string; slots: string[] }[] {
+export function slotsOf(venue: Hours, at: number): { day: string; slots: string[] }[] {
   const [open, close] = venue.hours.map((h) => h * 60);
   const between = (from: number) => {
     const out: string[] = [];
@@ -104,8 +107,8 @@ export const addressText = (a: Address) => [a.street, a.flat && `mənzil ${a.fla
 
 export const steps = ["qebul", "hazirlanir", "yolda", "catdirildi"] as const;
 export type Status = (typeof steps)[number] | "legv";
-export const statusText = (status: Status, kind: Kind) =>
-  ({ qebul: "Qəbul edildi", hazirlanir: kind === "restoran" ? "Hazırlanır" : "Yığılır", yolda: "Kuryer yoldadır", catdirildi: "Çatdırıldı", legv: "Ləğv edildi" })[status];
+export const statusText = (status: Status, kind: Kind | "kuryer") =>
+  ({ qebul: "Qəbul edildi", hazirlanir: { restoran: "Hazırlanır", magaza: "Yığılır", kuryer: "Kuryer götürməyə gəlir" }[kind], yolda: kind === "kuryer" ? "Götürüldü, yoldadır" : "Kuryer yoldadır", catdirildi: "Çatdırıldı", legv: "Ləğv edildi" })[status];
 
 export type OrderLine = Line & { name: string; detail: string; sum: number };
 export type Order = {

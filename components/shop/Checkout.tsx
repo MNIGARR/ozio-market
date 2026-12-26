@@ -4,17 +4,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { Venue } from "@/lib/catalog";
-import { addressText, couponOf, isOpen, money, phoneOf, slotsOf, toOrderLines } from "@/lib/order";
+import { addressText, couponOf, isOpen, money, phoneOf, toOrderLines } from "@/lib/order";
 import { pickAddress, pickCoupon, placeOrder, saveContact, useNow, useStore } from "@/lib/store";
 import { AddressForm } from "./AddressDialog";
 import { useDialogs } from "./Frame";
 import { Sums, useVenueBasket } from "./VenueBasket";
+import When, { whenText } from "./When";
 import { Field, Radios } from "./ui";
 import css from "./Checkout.module.css";
 import shop from "./Shop.module.css";
 import ui from "./ui.module.css";
 
-const NOW = "indi";
 const pays = ["Qapıda nağd", "Qapıda kartla"];
 
 export default function Checkout({ venue }: { venue: Venue }) {
@@ -50,11 +50,7 @@ export default function Checkout({ venue }: { venue: Venue }) {
       </div>
     );
 
-  const open = isOpen(venue, now);
-  const days = slotsOf(venue, now);
-  const all = days.flatMap((d) => d.slots.map((s) => `${d.day}, ${s}`));
-  // Seçilmiş aralıq keçibsə, seçim boş sayılır.
-  const time = when === NOW || !when ? (open ? NOW : "") : all.includes(when) ? when : "";
+  const time = whenText(venue, now, when);
   const place = store.addresses.find((a) => a.id === store.address);
   const theName = name ?? store.name;
   const thePhone = phone ?? store.phone;
@@ -88,7 +84,7 @@ export default function Checkout({ venue }: { venue: Venue }) {
     const no = placeOrder({
       venue: venue.id, lines: toOrderLines(lines), totals, coupon: active?.code ?? "",
       address: addressText(place!), courierNote: place!.note, name: theName.trim(), phone: tel!,
-      when: time === NOW ? `İndi, ${venue.time.join("–")} dəqiqəyə` : time, pay, missing, note: note.trim(),
+      when: time, pay, missing, note: note.trim(),
     });
     router.push(`/sifaris/${no}`);
   };
@@ -121,11 +117,8 @@ export default function Checkout({ venue }: { venue: Venue }) {
 
           <section className={ui.panel} data-part="vaxt">
             <h2>Nə vaxt çatdıraq?</h2>
-            {!open && <p className={css.hint}>{venue.name} indi bağlıdır, uyğun vaxtı seçin.</p>}
-            <select className={ui.select} value={time} onChange={(e) => setWhen(e.target.value)} aria-label="Çatdırılma vaxtı">
-              {open ? <option value={NOW}>İndi, {venue.time.join("–")} dəqiqəyə</option> : <option value="" disabled>Vaxt seçin</option>}
-              {days.map((d) => <optgroup key={d.day} label={d.day}>{d.slots.map((s) => <option key={s} value={`${d.day}, ${s}`}>{d.day}, {s}</option>)}</optgroup>)}
-            </select>
+            {!isOpen(venue, now) && <p className={css.hint}>{venue.name} indi bağlıdır, uyğun vaxtı seçin.</p>}
+            <When place={venue} at={now} picked={when} onPick={setWhen} aria-label="Çatdırılma vaxtı" />
             {errors.vaxt && !time && <p className={ui.error} role="alert">{errors.vaxt}</p>}
           </section>
 

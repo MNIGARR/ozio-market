@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { productOf, venueOf } from "./catalog";
 import { MAX_QTY, choicesValid, couponOf, lineKey, type Address, type Line, type Order } from "./order";
+import { sizeOf, type End, type Parcel } from "./parcel";
 
 /** id: e-poçt və ya "Google", "Apple", "Facebook". Bu üç xidmət hələ qoşulmayıb, ona görə onlardan ad və e-poçt gəlmir. */
 export type Account = { id: string; email: string; name: string; phone: string };
@@ -18,18 +19,21 @@ type State = {
   phone: string;
   coupon: string;
   orders: Order[];
+  /** Kuryer sifarişləri. Ayrıca durur ki, ilk sifariş kuponuna təsir etməsin. */
+  parcels: Parcel[];
   accounts: Account[];
   /** Daxil olmuş hesabın id-si, boşdursa qonaqdır */
   user: string;
 };
 const KEY = "ozio-magaza";
-const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], accounts: [], user: "" };
+const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], parcels: [], accounts: [], user: "" };
 
 let state = EMPTY;
 const listeners = new Set<() => void>();
 
 const list = (v: unknown): any[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
 const str = (v: unknown) => (typeof v === "string" ? v : "");
+const end = (v: any): End => ({ street: str(v?.street), detail: str(v?.detail), name: str(v?.name), phone: str(v?.phone) });
 
 /** Kataloq dəyişə bilər: artıq satılmayan məhsul və köhnə seçimlər səbətdən düşür. */
 function cleanLines(value: unknown): Line[] {
@@ -59,6 +63,7 @@ function read(): State {
     phone: str(saved.phone),
     coupon: couponOf(str(saved.coupon))?.code ?? "",
     orders: list(saved.orders).filter((o) => o.no && venueOf(o.venue) && Array.isArray(o.lines) && o.totals),
+    parcels: list(saved.parcels).filter((p) => str(p.no) && sizeOf(p.size) && typeof p.price === "number").map((p) => ({ ...p, from: end(p.from), to: end(p.to) })),
     accounts,
     user: accounts.some((a) => a.id === saved.user) ? saved.user : "",
   };
@@ -142,10 +147,11 @@ export function signIn(id: string) {
 /** Ad və nömrə hesabda qalır. Ünvan və sifarişlər brauzerindir, çünki hesabsız da sifariş vermək olur. */
 export const signOut = () => set({ user: "", name: "", phone: "" });
 
+const nextNo = (prefix: string, old: { no: string }[]) => `${prefix}-${Math.max(1000, ...old.map((o) => Number(o.no.replace(/\D/g, "")) || 0)) + 1}`;
+
 export function placeOrder(order: Omit<Order, "no" | "at" | "status">) {
   const s = snapshot();
-  const last = Math.max(1000, ...s.orders.map((o) => Number(o.no.replace(/\D/g, "")) || 0));
-  const no = `OZ-${last + 1}`;
+  const no = nextNo("OZ", s.orders);
   set({
     orders: [{ ...order, no, at: Date.now(), status: "qebul" }, ...s.orders],
     lines: s.lines.filter((l) => productOf(l.product)?.venue !== order.venue),
@@ -153,7 +159,17 @@ export function placeOrder(order: Omit<Order, "no" | "at" | "status">) {
   });
   return no;
 }
-export const setStatus = (no: string, status: Order["status"]) => set({ orders: snapshot().orders.map((o) => (o.no === no ? { ...o, status } : o)) });
+export function callCourier(parcel: Omit<Parcel, "no" | "at" | "status">) {
+  const { parcels } = snapshot();
+  const no = nextNo("KR", parcels);
+  set({ parcels: [{ ...parcel, no, at: Date.now(), status: "qebul" }, ...parcels] });
+  return no;
+}
+export function setStatus(no: string, status: Order["status"]) {
+  const { orders, parcels } = snapshot();
+  const put = <T extends { no: string }>(all: T[]) => all.map((o) => (o.no === no ? { ...o, status } : o));
+  set({ orders: put(orders), parcels: put(parcels) });
+}
 
 /** Sifarişi səbətə qaytarır. Artıq satılmayan məhsulların adını qaytarır. */
 export function repeatOrder(order: Order): string[] {

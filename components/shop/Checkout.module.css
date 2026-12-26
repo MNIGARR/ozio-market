@@ -12,9 +12,9 @@
 
 .summary { position: sticky; top: 132px; }
 .summary ul { padding: .5rem 0 .9rem; border-bottom: 1px solid var(--line); }
-.summary li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; line-height: 1.35; }
-.summary li b { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
-.summary small { display: block; font-size: var(--t-s); color: var(--plum-soft); }
+.summary ul li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; line-height: 1.35; }
+.summary ul b { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.summary ul small { display: block; font-size: var(--t-s); color: var(--plum-soft); }
 .summary > button { width: 100%; min-height: 54px; font-variant-numeric: tabular-nums; }
 .code { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .6rem; padding-top: .9rem; }
 .code > button { margin-top: 1.85rem; }

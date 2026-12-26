@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { venueOf } from "@/lib/catalog";
-import { dateText, money, orderText, statusText, steps, type Order } from "@/lib/order";
-import { DEMO, WHATSAPP_NUMBER, ozio } from "@/lib/site";
-import { repeatOrder, setStatus, useStore } from "@/lib/store";
+import { dateText, money, orderText, statusText, type Order } from "@/lib/order";
+import { repeatOrder, useStore } from "@/lib/store";
+import { Actions, Progress } from "./OrderStatus";
+import ParcelView from "./ParcelView";
 import { Sums } from "./VenueBasket";
-import { Icon } from "./ui";
 import css from "./Order.module.css";
 import shop from "./Shop.module.css";
 import ui from "./ui.module.css";
@@ -25,12 +25,13 @@ export function Repeat({ order }: { order: Order }) {
 }
 
 export default function OrderView({ no }: { no: string }) {
-  const { ready, orders } = useStore();
-  const [asking, setAsking] = useState(false);
+  const { ready, orders, parcels } = useStore();
+  const parcel = parcels.find((p) => p.no === no);
   const o = orders.find((x) => x.no === no);
   const venue = o && venueOf(o.venue);
 
   if (!ready) return <div className={shop.page} />;
+  if (parcel) return <ParcelView parcel={parcel} />;
   if (!o || !venue)
     return (
       <div className={shop.page}>
@@ -39,29 +40,13 @@ export default function OrderView({ no }: { no: string }) {
       </div>
     );
 
-  const at = steps.indexOf(o.status as (typeof steps)[number]);
-  const next = steps[at + 1];
   return (
     <div className={shop.page}>
       <Link href="/sifarisler" className={ui.link}>Bütün sifarişlər</Link>
       <h1>{statusText(o.status, venue.kind)}</h1>
       <p className={css.sub}>{o.no}, {venue.name}. {dateText(o.at)}</p>
 
-      {o.status !== "legv" && (
-        <ol className={`${ui.panel} ${css.steps}`}>
-          {steps.map((s, i) => (
-            <li key={s} data-done={i <= at || undefined} aria-current={i === at ? "step" : undefined}><i>{i <= at && <Icon name="check" />}</i>{statusText(s, venue.kind)}</li>
-          ))}
-        </ol>
-      )}
-
-      {DEMO && (
-        <div className={css.demo}>
-          <p><b>Nümunə rejimi.</b> Sifariş {venue.name} məkanına göndərilmir, yalnız bu brauzerdə saxlanır.</p>
-          {o.status !== "legv" && next && <button type="button" className={ui.ghost} onClick={() => setStatus(o.no, next)}>Statusu dəyiş: {statusText(next, venue.kind)}</button>}
-        </div>
-      )}
-
+      <Progress order={o} kind={venue.kind} demo={`Sifariş ${venue.name} məkanına göndərilmir, yalnız bu brauzerdə saxlanır.`} />
       <div className={css.cols}>
         <section className={ui.panel}>
           <h2>Məhsullar</h2>
@@ -81,19 +66,7 @@ export default function OrderView({ no }: { no: string }) {
         </section>
       </div>
 
-      <div className={css.actions}>
-        {WHATSAPP_NUMBER && o.status === "qebul" && <a className={ui.btn} href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText(o))}`} target="_blank" rel="noreferrer">WhatsApp-la göndər</a>}
-        <Repeat order={o} />
-        <a className={ui.ghost} href={`tel:${ozio.phone.replace(/ /g, "")}`}>Dəstəyə zəng et</a>
-        {o.status === "qebul" && !asking && <button type="button" className={ui.link} onClick={() => setAsking(true)}>Sifarişi ləğv et</button>}
-      </div>
-      {o.status === "qebul" && asking && (
-        <div className={css.ask} role="alert">
-          <p>{o.no} ləğv edilsin?</p>
-          <button type="button" className={ui.btn} onClick={() => { setStatus(o.no, "legv"); setAsking(false); }}>Bəli, ləğv et</button>
-          <button type="button" className={ui.ghost} onClick={() => setAsking(false)}>Xeyr, qalsın</button>
-        </div>
-      )}
+      <Actions order={o} text={orderText(o)}><Repeat order={o} /></Actions>
     </div>
   );
 }

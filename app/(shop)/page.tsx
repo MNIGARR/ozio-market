@@ -15,10 +15,10 @@ const tagged = (...ids: string[]) => venues.filter((v) => ids.some((id) => v.tag
 const byRate = (list: Venue[]) => [...list].sort((a, b) => b.rate - a.rate);
 
 export default function Home() {
-  const global = pick("mcdonalds samsung starbucks ikea kfc adidas papa-johns sephora burger-king xiaomi dominos decathlon subway pizza-hut loccitane costa cinnabon dunkin baskin");
+  const global = pick("mcdonalds starbucks ikea kfc adidas papa-johns sephora burger-king dominos decathlon subway pizza-hut loccitane costa cinnabon dunkin baskin");
   const fastest = [...venues].sort((a, b) => a.time[1] - b.time[1] || b.rate - a.rate).slice(0, 10);
   // Hər məkandan bir endirimli məhsul: sıra bir mağaza ilə dolmasın
-  const sale = pick("mcdonalds samsung papa-johns adidas starbucks market tiflis sephora baskin decathlon samfi ikea bombey texno gul").flatMap((v) => catalog.filter((p) => p.venue === v.id && p.was && !p.out).slice(0, 1));
+  const sale = pick("mcdonalds ispace papa-johns adidas starbucks market tiflis sephora baskin decathlon samfi ikea bombey gul").flatMap((v) => catalog.filter((p) => p.venue === v.id && p.was && !p.out).slice(0, 1));
   return (
     <div className={shop.page}>
       <Services />
@@ -36,7 +36,7 @@ export default function Home() {
       <VenueRail title="Soyuducunu doldurun" href="/magazalar?nov=supermarket" venues={tagged("supermarket", "dukan")} />
       <Rail title="Bu gün endirimdə">{sale.map((p) => <ProductCard key={p.id} product={p} view="tile" showVenue />)}</Rail>
       <VenueRail title="Burger, toyuq, pizza" href="/restoranlar" venues={pick("mcdonalds papa-johns kfc burger-king dominos subway pizza-hut burgerxana pizza-evi xirt")} />
-      <VenueRail title="Yeməkdən başqa hər şey" href="/magazalar" venues={pick("samsung sephora ikea adidas pence gul xiaomi oyuncaq decathlon loccitane vereq texno")} />
+      <VenueRail title="Yeməkdən başqa hər şey" href="/magazalar" venues={pick("ispace sephora ikea adidas pence gul oyuncaq decathlon loccitane vereq")} />
       <VenueRail title="Kofe və şirniyyat" href="/restoranlar?nov=desert" venues={byRate(tagged("kofe", "desert"))} />
       <VenueRail title="OZİO tərəfdaşları" venues={venues.filter((v) => v.brand === "ozio")} />
       <VenueRail title="OZİO-da yeni" href="/restoranlar?nov=dunya" venues={venues.filter((v) => v.isNew)} />

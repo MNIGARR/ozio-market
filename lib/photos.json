@@ -1,11 +1,4 @@
 {
- "airpods": {
-  "title": "AirPods 5.jpg",
-  "author": "Arnaud",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:AirPods_5.jpg"
- },
  "akvarium": {
   "title": "Amaterske akvarium.jpg",
   "author": "User Aleš Tošovský",
@@ -105,13 +98,6 @@
   "author": "Reisio",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Basketball.png"
- },
- "batareya": {
-  "title": "Energizer NiMH rechargeable AA batteries (four) (vertical).jpg",
-  "author": "Multicherry",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Energizer_NiMH_rechargeable_AA_batteries_(four)_(vertical).jpg"
  },
  "beygl": {
   "title": "Bagel with sesame 3.jpg",
@@ -388,13 +374,6 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Produce_section_in_Lotte_Plaza_Market,_Tampa,_Florida,_on_15_January_2025_(01).jpg"
  },
- "covers/samsung-s": {
-  "title": "Samsung Galaxy s24 series 4.jpg",
-  "author": "可恩Ke En",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_s24_series_4.jpg"
- },
  "covers/saurma-n1-s": {
   "title": "Shawarma, Rostov-on-Don, Russia.jpg",
   "author": "Vyacheslav Argenberg",
@@ -415,20 +394,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Starbucks_Frappuccino_(24564745748).jpg"
- },
- "covers/xiaomi-s": {
-  "title": "Xiaomi Redmi Note 10 Pro.jpg",
-  "author": "Petar Milošević",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_Redmi_Note_10_Pro.jpg"
- },
- "coystik": {
-  "title": "Multilaser-JS062-gamepad.jpg",
-  "author": "Maxtremus",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Multilaser-JS062-gamepad.jpg"
  },
  "curro": {
   "title": "Chocolate con churros (27343655726).jpg",
@@ -469,13 +434,6 @@
   "author": "User:Mattes",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg"
- },
- "dinamik": {
-  "title": "JBL Flip 3 bluetooth speaker (DSCF2653).jpg",
-  "author": "Trougnouf",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg"
  },
  "dirnaq": {
   "title": "Two bottles of nail polish.jpg",
@@ -595,12 +553,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg"
  },
- "fen": {
-  "title": "Hairdryer 20101109.jpg",
-  "author": "Batholith (talk)",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg"
- },
  "feta": {
   "title": "Feta Cheese.jpg",
   "author": "JJ Harrison (https://www.jjharrison.com.au/)",
@@ -635,25 +587,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Makeup-brushes.tif"
  },
- "flesh": {
-  "title": "SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg",
-  "author": "Evan-Amos",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg"
- },
  "flet-uayt": {
   "title": "Flat white coffee with pretty feather pattern.jpg",
   "author": "GeorgeMichaelFarewell",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg"
- },
- "flip": {
-  "title": "Samsung Galaxy Z Flip fold cr.jpg",
-  "author": "Grace R. Samson",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Flip_fold_cr.jpg"
  },
  "fokacca": {
   "title": "Focaccia with Crumb.jpg",
@@ -696,34 +635,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Adidas_Trionda_ball.jpg"
- },
- "galaxy-a": {
-  "title": "Samsung Galaxy A54 5G 2023.jpg",
-  "author": "Captainmorlypogi1959",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A54_5G_2023.jpg"
- },
- "galaxy-buds": {
-  "title": "Samsung Galaxy buds.jpg",
-  "author": "Kārlis Dambrāns",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_buds.jpg"
- },
- "galaxy-tab": {
-  "title": "Samsung Galaxy Tab A11 Gray.png",
-  "author": "Armin hpj",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_A11_Gray.png"
- },
- "galaxy-watch": {
-  "title": "Galaxy Watch.jpg",
-  "author": "Ka Kit Pang",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Galaxy_Watch.jpg"
  },
  "gem-sogan": {
   "title": "CSA-Red-Spring-Onions.jpg",
@@ -842,13 +753,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dog_food_in_a_bowl.jpg"
  },
- "kabel": {
-  "title": "USB-C plug, focus stacked.jpg",
-  "author": "Tomato86",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:USB-C_plug,_focus_stacked.jpg"
- },
  "kagiz": {
   "title": "Toiletpapier (Gobran111).jpg",
   "author": "Brandon Blinkenberg",
@@ -876,13 +780,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Wikimania_2016_Deryck_day_0_-_07_calzone.jpg"
- },
- "kamera": {
-  "title": "Logicool StreamCam (cropped).jpg",
-  "author": "Masahiko OHKUBO from Kobe, Japan",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Logicool_StreamCam_(cropped).jpg"
  },
  "kapkeyk": {
   "title": "Cupcakes, chocolate and strawberry flavour.jpg",
@@ -994,13 +891,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Club_sandwich_at_Caf%C3%A9_Picnic.jpg"
- },
- "klaviatura": {
-  "title": "Keyboard computer no case.png",
-  "author": "Wikideas1",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Keyboard_computer_no_case.png"
  },
  "kobb": {
   "title": "Cobb salad, 15 October 2010.jpg",
@@ -1137,13 +1027,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_bouquet_of_orange_tulips_on_a_table.jpg"
- },
- "lampa": {
-  "title": "Led-lampa.jpg",
-  "author": "Zátonyi Sándor, (ifj.) Fizped",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Led-lampa.jpg"
  },
  "lampa-masa": {
   "title": "A desk lamp.jpg",
@@ -1330,13 +1213,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"
- },
- "mi-band": {
-  "title": "Mi Band 4.jpg",
-  "author": "Justinkcire",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mi_Band_4.jpg"
  },
  "milfoy": {
   "title": "Mille-feuille français 1.jpg",
@@ -1809,13 +1685,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1271.jpg"
  },
- "qulaqliq": {
-  "title": "Słuchawki referencyjne K-701 firmy AKG.jpg",
-  "author": "http://muzyczny.pl",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg"
- },
  "qus-yemi": {
   "title": "Seeds - sunflower and cucurbita seeds. img 16.jpg",
   "author": "Dmitry Makeev",
@@ -1858,13 +1727,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg"
  },
- "redmi": {
-  "title": "Xiaomi Redmi Note 10 Pro.jpg",
-  "author": "Petar Milošević",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_Redmi_Note_10_Pro.jpg"
- },
  "rengli-mum": {
   "title": "Crayones cera.jpg",
   "author": "Jorge Barrios",
@@ -1898,20 +1760,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_solved.jpg"
- },
- "ruter": {
-  "title": "Belkin Wireless G Router F5D7231-4 Version 1000de-1121.jpg",
-  "author": "Raimond Spekking",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Belkin_Wireless_G_Router_F5D7231-4_Version_1000de-1121.jpg"
- },
- "s24": {
-  "title": "Samsung Galaxy S24, Sperrbildschirm.JPG",
-  "author": "C.Stadler/Bwag",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24,_Sperrbildschirm.JPG"
  },
  "sab": {
   "title": "Submarine sandwich with toppings and dijon mustard.jpg",
@@ -2010,13 +1858,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9lange_du_Beurre_de_karit%C3%A9_et_huiles_essentielles_dans_une_boite_pour_massage_02.jpg"
  },
- "sican": {
-  "title": "ComputerMouseCloseup.jpg",
-  "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup.jpg"
- },
  "simit": {
   "title": "Simit-2x.JPG",
   "author": "müəllif göstərilməyib",
@@ -2037,13 +1878,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Skittles-Louisiana-2003.jpg"
- },
- "skuter": {
-  "title": "Xiaomi M365 blanche.jpg",
-  "author": "Axel.206",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_M365_blanche.jpg"
  },
  "smuzi": {
   "title": "Kiwi Smoothie.jpg",
@@ -2381,13 +2215,6 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kharcho_soup_of_beef_with_walnuts_and_rice,_Georgian_cuisine_(2).jpg"
- },
- "xiaomi13": {
-  "title": "Xiaomi 13 Ultra.jpg",
-  "author": "X-SHLIED",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_13_Ultra.jpg"
  },
  "xinkali": {
   "title": "Khinkali, Restaurant Aragvi.jpg",
