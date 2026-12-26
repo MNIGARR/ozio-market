@@ -25,7 +25,7 @@ export default function ProductDialog({ product: p, onClose }: { product: Produc
 
   return (
     <Dialog title={p.name} onClose={onClose}>
-      <img className={css.photo} src={imageOf(p, chosen)} alt="" width={480} height={360} />
+      <div className={css.photo}><img src={imageOf(p, chosen)} alt="" width={480} height={360} /></div>
       <div className={css.body}>
         <h2>{p.name}</h2>
         <p className={css.price}><b>{money(p.price)}</b>{p.was && <s>{money(p.was)}</s>}<span>{p.unit}</span></p>

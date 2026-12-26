@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Ozio: onlayn market",
   description: "Restoranlar və mağazalar bir yerdə. Səbətə atın, qapıda ödəyin.",
 };
-export const viewport: Viewport = { themeColor: "#cc1053" };
+export const viewport: Viewport = { themeColor: "#c9004d" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

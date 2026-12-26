@@ -1,15 +1,12 @@
 .rail { min-width: 0; }
 .tools { display: flex; align-items: center; gap: 1rem; min-height: 44px; }
 .arrows { display: flex; gap: .4rem; }
-.arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blush); }
-.arrows button:hover { background: var(--brand-light); }
-.arrows button:disabled { opacity: .45; cursor: default; background: var(--blush); }
 
 /* Kompüterdə sıraya tam --n kart sığır, kənarda yarımçıq kart qalmır */
-.list { --n: 6; --gap: 1.1rem; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); gap: var(--gap); padding-block: 4px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.list { --n: 6; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .list > li { scroll-snap-align: start; min-width: 0; }
 .list :focus-visible { outline-offset: -3px; }
-.list[data-size=wide] { --n: 4; --gap: 1.3rem; }
+.list[data-size=wide] { --n: 4; }
 .list[data-size=small] { --n: 10; }
 
 @media (max-width: 1180px) {
@@ -20,8 +17,8 @@
 /* Telefonda sıra ekranın kənarına qədər uzanır, növbəti kartın ucu davamı olduğunu göstərir */
 @media (max-width: 760px) {
   .arrows { display: none; }
-  .list { --gap: .9rem; grid-auto-columns: 164px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; }
-  .list[data-size=small] { --gap: .7rem; grid-auto-columns: 88px; }
-  .list[data-size=wide] { --gap: 1rem; grid-auto-columns: min(78vw, 296px); }
+  .list { --gap: .8rem; grid-auto-columns: 168px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; }
+  .list[data-size=small] { grid-auto-columns: 84px; }
+  .list[data-size=wide] { grid-auto-columns: min(76vw, 290px); }
 }
 @media (hover: none) { .arrows { display: none; } }

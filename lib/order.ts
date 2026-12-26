@@ -157,6 +157,11 @@ export function phoneOf(value: string): string | null {
   return m && `+994 ${m.slice(1).join(" ")}`;
 }
 
+export function emailOf(value: string): string | null {
+  const mail = value.trim().toLowerCase();
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/.test(mail) ? mail : null;
+}
+
 /** "Şokolad" sözü "sokolad" yazanda da tapılsın */
 export const fold = (s: string) =>
   s.toLocaleLowerCase("az").replace(/[əıöüğşç]/g, (c) => ({ ə: "e", ı: "i", ö: "o", ü: "u", ğ: "g", ş: "s", ç: "c" })[c]!);

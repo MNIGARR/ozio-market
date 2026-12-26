@@ -1,40 +1,49 @@
-.lead { max-width: 38em; margin-top: .7rem; font-size: 1.1875rem; text-wrap: pretty; }
-.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+/* Xidmət səhifəsinin başlığı: ozio.az-dakı xidmət kartı ilə eyni görünüş */
+.head { position: relative; overflow: hidden; isolation: isolate; padding: 2rem 2.4rem 2.2rem; border-radius: var(--r-l); background: radial-gradient(ellipse at 96% 4%, var(--halo), transparent 68%), var(--wash); }
+.head::before { content: ""; position: absolute; z-index: -1; right: -4rem; top: -7rem; width: 19rem; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .16); box-shadow: 0 0 0 1.6rem rgb(255 255 255 / .14); }
+:global([data-theme=dark]) .head::before { background: rgb(255 255 255 / .04); box-shadow: 0 0 0 1.6rem rgb(255 255 255 / .03); }
+.head h1 { margin-top: 1.1rem; color: var(--accent); }
+.head > p { max-width: 38em; margin-top: .6rem; font-size: 1.125rem; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.lead { max-width: 44em; margin-top: .6rem; color: var(--plum-soft); font-size: 1.0625rem; text-wrap: pretty; }
 
-.coupons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.3rem; padding-top: 1.7rem; }
-.coupons li { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; gap: .5rem; padding: 1.4rem 1.5rem 1.5rem; border: 2px dashed var(--dash); border-radius: 16px; }
-.coupons li[data-on] { border-style: solid; border-color: var(--brand); background: var(--blush); }
-.coupons li[data-on] button { background: var(--surface); }
-.coupons h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
-.coupons button { margin-top: .5rem; }
+.coupons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.coupons li { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; gap: .5rem; padding: 1.3rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--sheet); }
+.coupons li[data-on] { border-color: var(--accent); background: var(--wash); }
+.coupons h2 { font-size: var(--t-m); font-weight: 700; line-height: 1.3; }
+.coupons p { color: var(--plum-soft); }
+.code { width: 100%; padding-top: .8rem; border-top: 2px dashed var(--line-deep); }
+.code b { color: var(--accent); }
+.coupons button { margin-top: .4rem; }
 
-.how { counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.4rem; margin-top: 2rem; }
-.how li { counter-increment: n; }
-.how li::before { content: counter(n); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: .7rem; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; }
-.how h2 { font-size: 1.2rem; font-weight: 700; }
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .9rem; }
-.logos li { padding: .5rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.how { counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--gap); }
+.how li { counter-increment: n; padding: 1.3rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--sheet); }
+.how li::before { content: counter(n); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: .9rem; border-radius: var(--r-s); background: var(--wash); color: var(--accent); font-size: var(--t-m); font-weight: 700; }
+.how h2 { font-size: var(--t-m); font-weight: 700; line-height: 1.3; }
+.how p { margin-top: .25rem; color: var(--plum-soft); }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--gap); }
+.logos li { padding: .6rem; border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; }
 .logos li[data-dark] { background: var(--night); }
 .logos img { display: block; width: 100%; height: auto; }
 
-.ten { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.8rem 0; }
-.ten li { display: grid; place-items: center; width: 62px; height: 62px; border: 3px solid var(--brand); border-radius: 50%; color: var(--brand-ink); font-size: 1.3rem; font-weight: 700; }
-.ten li:last-child { width: auto; padding: 0 1.5rem; border-radius: 31px; background: var(--brand); color: #fff; }
+/* 10 alış: doqquz xana və kupon */
+.ten { display: grid; grid-template-columns: repeat(9, 1fr) 1.8fr; gap: .7rem; margin-top: var(--gap); }
+.ten li { display: grid; place-items: center; min-height: 84px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--sheet); font-size: var(--t-l); font-weight: 700; }
+.ten li:last-child { border-color: var(--accent); background: var(--accent); color: var(--on-accent, #fff); font-size: var(--t-m); }
 
-.help { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 2rem 4rem; padding-top: 1.4rem; }
-.help details { border-bottom: 1px solid var(--line); }
-.help summary { padding: 1rem 0; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+.help { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--gap) 1.8rem; margin-top: 1.4rem; }
+.help details { margin-bottom: .6rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--sheet); }
+.help summary { padding: 1rem 1.3rem; border-radius: var(--r-m); font-weight: 700; cursor: pointer; }
 .help summary:hover { color: var(--brand-ink); }
-.help details p { max-width: 42em; padding: 0 0 1.2rem 1.1rem; }
-.help aside { display: grid; gap: .8rem; padding: 1.4rem 1.5rem 1.6rem; border-radius: 16px; background: var(--blush); }
-.help aside h2 { font-size: 1.25rem; font-weight: 700; }
-.help aside a:last-child { background: var(--surface); }
+.help details p { max-width: 46em; padding: 0 1.3rem 1.2rem; color: var(--plum-soft); }
+.help aside { display: grid; gap: .8rem; padding: 1.4rem 1.5rem 1.5rem; border-radius: var(--r-m); background: var(--brand-light); }
+.help aside h2 { font-size: var(--t-m); font-weight: 700; line-height: 1.3; }
 
-.credits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem 1.5rem; padding-top: 1.6rem; }
-.credits li { display: grid; grid-template-columns: 72px 1fr; gap: .8rem; align-items: start; font-size: .9375rem; line-height: 1.4; }
-.credits img { width: 72px; height: 54px; border-radius: 8px; object-fit: cover; }
+.credits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: .8rem 1.5rem; padding-top: 1.6rem; }
+.credits li { display: grid; grid-template-columns: 72px 1fr; gap: .8rem; align-items: start; font-size: var(--t-s); line-height: 1.4; }
+.credits img { width: 72px; height: 54px; border-radius: 10px; object-fit: cover; }
 .credits p { min-width: 0; overflow-wrap: anywhere; }
 .credits p a:first-child { display: block; }
 
-@media (max-width: 900px) { .help { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .help { grid-template-columns: 1fr; } .ten { grid-template-columns: repeat(3, 1fr); } .ten li { min-height: 68px; } .ten li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .how { grid-template-columns: 1fr; } .logos { grid-template-columns: repeat(3, 1fr); gap: .7rem; } .head { padding: 1.5rem 1.4rem 1.6rem; } .head > p { font-size: var(--t-n); } }

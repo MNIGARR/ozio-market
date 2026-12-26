@@ -1,0 +1,25 @@
+.box { padding: 1.1rem 1.5rem 1.5rem; }
+.box h2 { margin: .2rem 3rem 1.1rem 0; font-size: var(--t-l); font-weight: 700; line-height: 1.25; }
+
+/* Google və Apple düyməsi rejimə görə dəyişir, Facebook həmişə göydür */
+.services { display: grid; gap: .65rem; }
+.services button { position: relative; display: grid; place-items: center; min-height: 50px; padding: .5rem 3.2rem; border: 1px solid var(--line-deep); border-radius: var(--r-pill); background: var(--sheet); font-weight: 700; }
+.services button:hover { background: var(--blush); }
+.services svg { position: absolute; left: 1.2rem; top: 50%; width: 24px; height: 24px; margin-top: -12px; }
+.services button[data-by=Apple] { background: #000; border-color: #000; color: #fff; }
+.services button[data-by=Apple]:hover { background: #2b2b2b; }
+:global([data-theme=dark]) .services button[data-by=Apple] { background: #fff; border-color: #fff; color: #000; }
+:global([data-theme=dark]) .services button[data-by=Apple]:hover { background: #e6e6e6; }
+.services button[data-by=Facebook] { background: #0866ff; border-color: #0866ff; color: #fff; }
+.services button[data-by=Facebook]:hover { background: #0753d1; }
+
+.or { display: flex; align-items: center; gap: 1rem; margin: 1.1rem 0 .9rem; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line-deep); }
+
+.form { display: grid; gap: 1rem; }
+.other { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; margin-block: -.7rem -.4rem; }
+.note { font-weight: 600; color: var(--brand-ink-deep); }
+.note:empty { display: none; }
+.demo { margin-top: 1rem; font-size: var(--t-s); color: var(--plum-soft); }
+
+@media (max-width: 380px) { .services button { padding-inline: 2.9rem .8rem; } }

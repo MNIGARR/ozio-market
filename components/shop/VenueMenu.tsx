@@ -24,19 +24,20 @@ export default function VenueMenu({ venue }: { venue: Venue }) {
   const closed = now > 0 && !isOpen(venue, now);
 
   return (
-    <>
-      <div className={css.cover} style={{ background: venue.color }}><img src={cover(venue, true)} alt="" width={1280} height={400} fetchPriority="high" /></div>
-      <div className={shop.page}>
+    <div className={shop.page}>
+      <Link href={food ? "/restoranlar" : "/magazalar"} className={ui.link}>{food ? "Bütün restoranlar" : "Bütün mağazalar"}</Link>
       <header className={css.head}>
-        {!venue.banner && <VenueLogo venue={venue} />}
-        <div>
-          <Link href={food ? "/restoranlar" : "/magazalar"} className={ui.link}>{food ? "Bütün restoranlar" : "Bütün mağazalar"}</Link>
-          <h1>{venue.name}</h1>
-          <p>{venue.text}</p>
+        <img className={css.cover} src={cover(venue, true)} alt="" width={1280} height={400} fetchPriority="high" style={{ background: venue.color }} />
+        <div className={css.body}>
+          {!venue.banner && <VenueLogo venue={venue} />}
+          <div className={css.name}>
+            <h1>{venue.name}</h1>
+            <p>{venue.text}</p>
+          </div>
           <dl>
             <div><dt>Reytinq</dt><dd className={shop.rate}><Icon name="star" />{rateText(venue)}</dd></div>
-            <div><dt>Çatdırılma</dt><dd>{venue.time.join("–")} dəq</dd></div>
-            <div><dt>Haqqı</dt><dd>{money(venue.fee)}<small>{money(venue.freeFrom)}-dan pulsuz</small></dd></div>
+            <div><dt>Müddət</dt><dd>{venue.time.join("–")} dəq</dd></div>
+            <div><dt>Çatdırılma</dt><dd>{money(venue.fee)}<small>{money(venue.freeFrom)}-dan pulsuz</small></dd></div>
             <div><dt>Minimum</dt><dd>{money(venue.min)}</dd></div>
             <div><dt>İş saatı</dt><dd>{hoursText(venue)}</dd></div>
           </dl>
@@ -50,7 +51,7 @@ export default function VenueMenu({ venue }: { venue: Venue }) {
         </nav>
 
         <div className={css.menu}>
-          <input type="search" className={css.find} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`${venue.name}: məhsul axtar`} aria-label="Bu məkanda axtar" />
+          <label className={ui.search}><Icon name="search" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`${venue.name}: məhsul axtar`} aria-label="Bu məkanda axtar" /></label>
           {sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h2>{s.name}</h2>
@@ -67,7 +68,6 @@ export default function VenueMenu({ venue }: { venue: Venue }) {
       </div>
 
       {totals.count > 0 && <Link href="/sebet" className={css.bottom}><span>Səbətə bax ({totals.count})</span><span>{money(totals.items)}</span></Link>}
-      </div>
-    </>
+    </div>
   );
 }

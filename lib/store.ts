@@ -4,7 +4,10 @@ import { useSyncExternalStore } from "react";
 import { productOf, venueOf } from "./catalog";
 import { MAX_QTY, choicesValid, couponOf, lineKey, type Address, type Line, type Order } from "./order";
 
-/** Server hələ yoxdur: səbət, ünvan və sifarişlər bu brauzerdə saxlanır. */
+/** id: e-poçt və ya "Google", "Apple", "Facebook". Bu üç xidmət hələ qoşulmayıb, ona görə onlardan ad və e-poçt gəlmir. */
+export type Account = { id: string; email: string; name: string; phone: string };
+
+/** Server hələ yoxdur: səbət, ünvan, sifariş və hesablar bu brauzerdə saxlanır. Şifrə heç yerdə soruşulmur və saxlanmır. */
 type State = {
   /** Yaddaş oxunana qədər false: səhifələr "boşdur" yazmağa tələsməsin */
   ready: boolean;
@@ -15,9 +18,12 @@ type State = {
   phone: string;
   coupon: string;
   orders: Order[];
+  accounts: Account[];
+  /** Daxil olmuş hesabın id-si, boşdursa qonaqdır */
+  user: string;
 };
 const KEY = "ozio-magaza";
-const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [] };
+const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], accounts: [], user: "" };
 
 let state = EMPTY;
 const listeners = new Set<() => void>();
@@ -43,6 +49,7 @@ function read(): State {
   let saved: any = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {}; } catch {}
   const addresses = list(saved.addresses).filter((a) => a.id && a.street).map((a) => ({ id: str(a.id), street: str(a.street), flat: str(a.flat), entrance: str(a.entrance), note: str(a.note) }));
+  const accounts = list(saved.accounts).filter((a) => a.id && typeof a.id === "string").map((a) => ({ id: a.id as string, email: str(a.email), name: str(a.name), phone: str(a.phone) }));
   return {
     ready: true,
     lines: cleanLines(saved.lines),
@@ -52,6 +59,8 @@ function read(): State {
     phone: str(saved.phone),
     coupon: couponOf(str(saved.coupon))?.code ?? "",
     orders: list(saved.orders).filter((o) => o.no && venueOf(o.venue) && Array.isArray(o.lines) && o.totals),
+    accounts,
+    user: accounts.some((a) => a.id === saved.user) ? saved.user : "",
   };
 }
 
@@ -114,8 +123,24 @@ export function removeAddress(id: string) {
   const addresses = s.addresses.filter((a) => a.id !== id);
   set({ addresses, address: s.address === id ? (addresses[0]?.id ?? "") : s.address });
 }
-export const saveContact = (name: string, phone: string) => set({ name, phone });
+export function saveContact(name: string, phone: string) {
+  const { accounts, user } = snapshot();
+  set({ name, phone, accounts: accounts.map((a) => (a.id === user ? { ...a, name, phone } : a)) });
+}
 export const pickCoupon = (coupon: string) => set({ coupon });
+
+export const hasAccount = (id: string) => snapshot().accounts.some((a) => a.id === id);
+export const signUp = ({ email, name, phone }: Omit<Account, "id">) =>
+  set({ accounts: [...snapshot().accounts, { id: email, email, name, phone }], user: email, name, phone });
+/** Hesabda ad və ya nömrə yoxdursa, sifarişdə yazılan qalır. */
+export function signIn(id: string) {
+  const s = snapshot();
+  const old = s.accounts.find((a) => a.id === id);
+  const now = { id, email: old?.email ?? "", name: old?.name || s.name, phone: old?.phone || s.phone };
+  set({ accounts: [...s.accounts.filter((a) => a.id !== id), now], user: id, name: now.name, phone: now.phone });
+}
+/** Ad və nömrə hesabda qalır. Ünvan və sifarişlər brauzerindir, çünki hesabsız da sifariş vermək olur. */
+export const signOut = () => set({ user: "", name: "", phone: "" });
 
 export function placeOrder(order: Omit<Order, "no" | "at" | "status">) {
   const s = snapshot();

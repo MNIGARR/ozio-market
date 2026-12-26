@@ -13,7 +13,7 @@ export default function Coupons() {
         <li key={c.code} data-on={coupon === c.code || undefined}>
           <h2>{c.name}</h2>
           <p>{c.text}</p>
-          <p>Minimum məbləğ {money(c.min)}. Kod: <b>{c.code}</b></p>
+          <p className={css.code}>Kod: <b>{c.code}</b>, minimum {money(c.min)}</p>
           {coupon === c.code
             ? <button type="button" className={ui.ghost} onClick={() => pickCoupon("")}>Seçilib, geri götür</button>
             : <button type="button" className={ui.btn} onClick={() => pickCoupon(c.code)}>Səbətdə istifadə et</button>}

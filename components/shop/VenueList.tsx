@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tags, venues, type Kind } from "@/lib/catalog";
 import { isOpen } from "@/lib/order";
 import { useNow } from "@/lib/store";
-import { Icon } from "./ui";
+import { Icon, Toggle } from "./ui";
 import VenueCard from "./VenueCard";
 import css from "./Shop.module.css";
 import ui from "./ui.module.css";
@@ -37,13 +37,13 @@ export default function VenueList({ kind, title, tag: first }: { kind: Kind; tit
         <div role="group" aria-label="Növ" className={css.kinds}>
           <button type="button" className={css.kind} aria-pressed={!tag} onClick={() => setTag("")}><i><Icon name={kind === "restoran" ? "fork" : "store"} /></i>Hamısı</button>
           {own.map((t) => (
-            <button key={t.id} type="button" className={css.kind} aria-pressed={tag === t.id} onClick={() => setTag(t.id)}><img src={t.image} alt="" width={480} height={360} />{t.name}</button>
+            <button key={t.id} type="button" className={css.kind} aria-pressed={tag === t.id} onClick={() => setTag(t.id)}><i><img src={t.image} alt="" width={480} height={360} /></i>{t.name}</button>
           ))}
         </div>
         <div className={css.tools}>
-          <label className={css.toggle}><input type="checkbox" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} /> İndi açıq olanlar</label>
+          <Toggle label="İndi açıq olanlar" on={onlyOpen} onChange={setOnlyOpen} />
           <label className={css.sort}>
-            Sıralama
+            <span>Sıralama</span>
             <select className={ui.select} value={sort} onChange={(e) => setSort(e.target.value as keyof typeof sorts)}>
               {Object.entries(sorts).map(([id, s]) => <option key={id} value={id}>{s.name}</option>)}
             </select>

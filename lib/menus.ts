@@ -732,35 +732,6 @@ export const menus: Record<string, Menu> = {
   grandmart: shelf(0.98),
   bolmart: shelf(1.03, ["Ev və baxım"]),
   megastore: shelf(0.95),
-  sefa: {
-    "İlk yardım": [
-      ["plastir", "Plastır", "20 ədəd", 2.4, "Suya davamlı."],
-      ["maska", "Tibbi maska", "10 ədəd", 2, "Üç qat.", { was: 2.6 }],
-      ["antiseptik", "Əl antiseptiki", "500 ml", 5.9, "70% spirt."],
-      ["pambiq", "Pambıq çubuq", "100 ədəd", 1.5, "İki başlı."],
-    ],
-    "Vitamin və baxım": [
-      ["vitamin", "Multivitamin", "60 həb", 14.9, "Qida əlavəsidir, dərman deyil."],
-      ["dodaq-balzam", "Dodaq balzamı", "1 ədəd", 3.5, "Arı mumu ilə."],
-      ["dis-mecunu", "Diş məcunu", "75 ml", 3.9, "Ftoridli."],
-      ["dis", "Diş fırçası", "1 ədəd", 2.4, "Orta sərtlik."],
-      ["bez", "Uşaq bezi", "44 ədəd", 18.9, "4–9 kq."],
-    ],
-  },
-  watsons: {
-    "Üz və bədən": [
-      ["krem", "Nəmləndirici krem", "200 ml", 12.9, "Quru dəri üçün.", { was: 15.9 }],
-      ["losyon", "Bədən losyonu dəsti", "4 ədəd", 16.5, "Səyahət ölçüsündə."],
-      ["pambiq2", "Pambıq disk", "80 ədəd", 2.2, "Yumşaq."],
-      ["dodaq-balzam", "Dodaq balzamı", "1 ədəd", 3.9, "Arı mumu ilə."],
-    ],
-    Gigiyena: [
-      ["deodorant", "Deodorant", "150 ml", 6.9, "Sprey."],
-      ["vanna-duzu", "Vanna duzu", "400 q", 7.5, "Kəklikotu ilə."],
-      ["dis-mecunu", "Diş məcunu", "75 ml", 4.2, "Ftoridli."],
-      ["antiseptik", "Əl antiseptiki", "500 ml", 5.9, "70% spirt."],
-    ],
-  },
   sephora: {
     Makiyaj: [
       ["tus", "Kirpik tuşu", "10 ml", 38, "Həcm verən."],
@@ -1044,6 +1015,7 @@ export const menus: Record<string, Menu> = {
       ["latte", "Latte", "250 ml", 4.8, "Espresso, isti süd.", { groups: [cup, milk] }],
       ["isti-sokolad", "İsti şokolad", "250 ml", 5.5, "Marşmellou ilə.", { groups: [cup, milk] }],
       ["portagal-suyu", "Portağal şirəsi", "300 ml", 5, "Sifarişdən sonra sıxılır."],
+      ["sokoladli-kokteyl", "Şokoladlı kokteyl", "400 ml", 6, "Soyuq şokoladlı süd, çalınmış qaymaq."],
     ],
     "Səhər yeməyi": [
       ["omlet", "Omlet", "250 q", 6, "Üç yumurta, kərə yağı."],

@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { products } from "@/lib/products";
 import { bits } from "@/lib/bits";
-import { useCart } from "@/lib/cart";
+import { productOf } from "@/lib/catalog";
 import { flyToBasket } from "@/lib/fly";
 import { money } from "@/lib/order";
+import { addLine, useStore } from "@/lib/store";
+import { useDialogs } from "./shop/Frame";
 import css from "./Showcase.module.css";
 
 const N = products.length;
@@ -17,8 +19,12 @@ export default function Showcase() {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const { counts, change } = useCart();
+  const { lines } = useStore();
+  const { openProduct } = useDialogs();
   const item = products[now];
+  const goods = productOf(item.item)!;
+  const qty = lines.reduce((n, l) => n + (l.product === goods.id ? l.qty : 0), 0);
+  const from = goods.groups.some((g) => g.required && g.choices.some((c) => c.price > 0));
 
   const go = useCallback((to: number, dir: number) => {
     setSlide((s) => (to === s.now ? s : { now: to, prev: s.now, dir, turn: s.turn + 1 }));
@@ -55,7 +61,9 @@ export default function Showcase() {
   }, [inView, step]);
 
   const order = () => {
-    change(item.id, 1);
+    // Ölçü və ya sous seçilməlidirsə, məhsulun pəncərəsi açılır
+    if (goods.groups.length) return openProduct(goods.id);
+    addLine(goods.id);
     flyToBasket(stage.current?.querySelector("[data-main][data-state=on] img"));
   };
   const onUp = (e: PointerEvent) => {
@@ -119,8 +127,8 @@ export default function Showcase() {
         </h2>
         <p className={css.text}>{item.text}</p>
         <div className={css.buy}>
-          <strong>{money(item.price)}</strong>
-          <button type="button" onClick={order}>{counts[item.id] ? `Səbətdə ${counts[item.id]}, birini də at` : "Səbətə at"}</button>
+          <strong>{money(goods.price)}{from && <small>-dan</small>}</strong>
+          <button type="button" onClick={order}>{qty ? `Səbətdə ${qty}, birini də at` : "Səbətə at"}</button>
         </div>
       </div>
 

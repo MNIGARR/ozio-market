@@ -20,7 +20,7 @@ export default function BasketView() {
           {full.length > 1 && <p className={css.many}>Hər məkan öz kuryeri ilə göndərir, ona görə sifarişlər ayrı-ayrı rəsmiləşir.</p>}
           <div className={css.baskets}>
             {full.map((v) => (
-              <section key={v.id} className={css.panel}>
+              <section key={v.id} className={ui.panel}>
                 <header>
                   <h2><Link href={`/mekan/${v.id}`}>{v.name}</Link></h2>
                   <button type="button" className={ui.link} onClick={() => clearVenue(v.id)} aria-label={`${v.name}: səbəti boşalt`}>Boşalt</button>

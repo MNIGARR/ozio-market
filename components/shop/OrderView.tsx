@@ -48,7 +48,7 @@ export default function OrderView({ no }: { no: string }) {
       <p className={css.sub}>{o.no}, {venue.name}. {dateText(o.at)}</p>
 
       {o.status !== "legv" && (
-        <ol className={css.steps}>
+        <ol className={`${ui.panel} ${css.steps}`}>
           {steps.map((s, i) => (
             <li key={s} data-done={i <= at || undefined} aria-current={i === at ? "step" : undefined}><i>{i <= at && <Icon name="check" />}</i>{statusText(s, venue.kind)}</li>
           ))}
@@ -63,12 +63,12 @@ export default function OrderView({ no }: { no: string }) {
       )}
 
       <div className={css.cols}>
-        <section>
+        <section className={ui.panel}>
           <h2>Məhsullar</h2>
           <ul className={css.lines}>{o.lines.map((l) => <li key={l.key}><span>{l.qty} × {l.name}{l.detail && <small>{l.detail}</small>}</span><b>{money(l.sum)}</b></li>)}</ul>
           <Sums totals={o.totals} coupon={o.coupon} />
         </section>
-        <section>
+        <section className={ui.panel}>
           <h2>Çatdırılma</h2>
           <dl className={css.facts}>
             <div><dt>Ünvan</dt><dd>{o.address}{o.courierNote && <small>{o.courierNote}</small>}</dd></div>

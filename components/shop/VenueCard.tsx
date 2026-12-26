@@ -18,10 +18,15 @@ export default function VenueCard({ venue: v }: { venue: Venue }) {
         {!v.banner && <VenueLogo venue={v} />}
         {closed ? <span className={css.badge}>Bağlıdır, {hoursText(v)}</span> : v.isNew && <span className={css.badge}>Yeni</span>}
       </div>
-      <h3><Link href={`/mekan/${v.id}`}>{v.name}</Link></h3>
-      <span className={css.time}>{v.time.join("–")} dəq</span>
-      <p className={css.what}>{v.text}</p>
-      <p className={css.facts}><span className={css.rate}><Icon name="star" /><span className={css.sr}>Reytinq </span>{rateText(v)}</span><span>Çatdırılma {money(v.fee)}</span></p>
+      <div className={css.about}>
+        <h3><Link href={`/mekan/${v.id}`}>{v.name}</Link></h3>
+        <span className={css.rate}><Icon name="star" /><b className={css.sr}>Reytinq </b>{rateText(v)}</span>
+        <p className={css.what}>{v.text}</p>
+        <p className={css.facts}>
+          <span><Icon name="clock" /><b>{v.time.join("–")} dəq</b></span>
+          <span title="Çatdırılma haqqı"><Icon name="truck" /><b className={css.sr}>Çatdırılma </b>{money(v.fee)}</span>
+        </p>
+      </div>
     </li>
   );
 }

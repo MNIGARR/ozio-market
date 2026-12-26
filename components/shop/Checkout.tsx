@@ -99,7 +99,7 @@ export default function Checkout({ venue }: { venue: Venue }) {
       <h1>Sifarişi rəsmiləşdir</h1>
       <div className={css.cols}>
         <form id="sifaris" ref={form} onSubmit={send} className={css.form} noValidate>
-          <section data-part="unvan">
+          <section className={ui.panel} data-part="unvan">
             <h2>Ünvan</h2>
             {store.addresses.length ? (
               <>
@@ -119,7 +119,7 @@ export default function Checkout({ venue }: { venue: Venue }) {
             {errors.unvan && !place && <p className={ui.error} role="alert">{errors.unvan}</p>}
           </section>
 
-          <section data-part="vaxt">
+          <section className={ui.panel} data-part="vaxt">
             <h2>Nə vaxt çatdıraq?</h2>
             {!open && <p className={css.hint}>{venue.name} indi bağlıdır, uyğun vaxtı seçin.</p>}
             <select className={ui.select} value={time} onChange={(e) => setWhen(e.target.value)} aria-label="Çatdırılma vaxtı">
@@ -129,7 +129,7 @@ export default function Checkout({ venue }: { venue: Venue }) {
             {errors.vaxt && !time && <p className={ui.error} role="alert">{errors.vaxt}</p>}
           </section>
 
-          <section>
+          <section className={ui.panel}>
             <h2>Əlaqə</h2>
             <div className={ui.pair}>
               <div data-part="ad"><Field id="ad" label="Ad" value={theName} onChange={(e) => setName(e.target.value)} error={theName.trim().length < 2 ? errors.ad : undefined} autoComplete="name" /></div>
@@ -137,15 +137,15 @@ export default function Checkout({ venue }: { venue: Venue }) {
             </div>
           </section>
 
-          <section><Radios legend="Ödəniş" name="odenis" options={pays} value={pay} onChange={setPay} /></section>
-          <section><Radios legend="Məhsul olmasa" name="olmasa" options={missings} value={missing} onChange={setMissing} /></section>
-          <section>
+          <section className={ui.panel}><Radios legend="Ödəniş" name="odenis" options={pays} value={pay} onChange={setPay} /></section>
+          <section className={ui.panel}><Radios legend="Məhsul olmasa" name="olmasa" options={missings} value={missing} onChange={setMissing} /></section>
+          <section className={ui.panel}>
             <label htmlFor="qeyd"><h2>Sifarişə qeyd</h2></label>
             <textarea id="qeyd" className={ui.area} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder={venue.kind === "restoran" ? "Məsələn: çəngəl-bıçaq qoymayın" : "Məsələn: banan bir az yaşıl olsun"} />
           </section>
         </form>
 
-        <aside className={css.summary} aria-label="Sifarişin hesabı">
+        <aside className={`${ui.panel} ${css.summary}`} aria-label="Sifarişin hesabı">
           <h2>{venue.name}</h2>
           <ul>{toOrderLines(lines).map((l) => <li key={l.key}><span>{l.qty} × {l.name}{l.detail && <small>{l.detail}</small>}</span><b>{money(l.sum)}</b></li>)}</ul>
 

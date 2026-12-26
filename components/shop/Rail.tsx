@@ -38,8 +38,8 @@ export default function Rail({ title, href, size, children }: { title: string; h
           {href && <Link href={href} className={ui.link} aria-label={`${title}: hamısına bax`}>Hamısına bax</Link>}
           {!(at.start && at.end) && (
             <div className={css.arrows}>
-              <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label={`${title}: geri`}><Icon name="left" /></button>
-              <button type="button" onClick={() => move(1)} disabled={at.end} aria-label={`${title}: irəli`}><Icon name="right" /></button>
+              <button type="button" className={ui.round} onClick={() => move(-1)} disabled={at.start} aria-label={`${title}: geri`}><Icon name="left" /></button>
+              <button type="button" className={ui.round} onClick={() => move(1)} disabled={at.end} aria-label={`${title}: irəli`}><Icon name="right" /></button>
             </div>
           )}
         </div>

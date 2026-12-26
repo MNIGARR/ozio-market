@@ -62,7 +62,7 @@ export default function VenueBasket({ venue }: { venue: Venue }) {
       ) : (
         <>
           {totals.toFree > 0 && <p className={css.note}>Daha {money(totals.toFree)} alsanız, çatdırılma pulsuz olar.</p>}
-          <Link href={`/odenis/${venue.id}`} className={ui.btn}>Sifarişi rəsmiləşdir</Link>
+          <Link href={`/odenis/${venue.id}`} className={`${ui.btn} ${css.go}`}>Sifarişi rəsmiləşdir</Link>
         </>
       )}
     </>

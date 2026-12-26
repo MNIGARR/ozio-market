@@ -1,62 +1,96 @@
-
+/* Yeni rəng, radius və ya yazı ölçüsü lazımdırsa, əvvəl buraya bax: modullarda yalnız bu dəyişənlər işlənir. */
 :root {
+  /* /milli səhifəsi */
   --paper: #e9f0ee;
   --ink-page: #14283f;
   --cloth: #1b3d66;
   --ivory: #f1ead8;
   --gold: #eeb13f;
-  /* Ozio rəngləri: --brand loqonun öz rəngidir */
-  --brand: #cc1053;
-  --brand-deep: #a30a41;
-  --brand-light: #fbd0e4;
-  --blush: #fdeff5;
-  --plum: #26091a;
-  --plum-soft: #6d4658;
-  --line: #f3dbe6;
+  --turn-time: 1.35s;
+  --turn-ease: cubic-bezier(.66, 0, .16, 1);
+
+  /* Rənglər ozio.az-ın öz stillərindən götürülüb */
+  --brand: #c9004d;
+  --brand-deep: #9c1249;
+  --brand-light: #f8dbe9;
   /* --brand-ink: yazı və xətt üçün brend rəngi, fon üçün --brand qalır */
   --brand-ink: var(--brand);
   --brand-ink-deep: var(--brand-deep);
-  --surface: #fff;
+  /* Səhifə, onun üstündəki kart, sakit fon (axtarış, ikinci düymə) */
+  --surface: #fffdfa;
   --sheet: #fff;
+  --blush: #f6f1f4;
+  --plum: #19121a;
+  --plum-soft: #584e57;
+  --line: #e9e0e6;
+  --line-deep: #d8cad3;
+  --edge: #8f7d89;
+  --off: #e6dde3;
+  --star: #d98a00;
   /* Şəklin üstündə duran düymə və nişan */
   --raised: #fff;
-  --night: #26091a;
-  --picked: #26091a;
-  --veil: rgb(38 9 26 / .55);
-  --off: #ead6df;
-  --line-deep: #ecc6d6;
-  --edge: #a9768e;
-  --edge-soft: #b9829b;
-  --dash: #d98fb0;
-  color-scheme: light;
+  --night: #291623;
+  --veil: rgb(41 22 35 / .55);
+  --shade: 0 1px 5px rgb(41 22 35 / .22);
+  /* Məhsul şəklinin altlığı: ağ fonlu şəkillər də, foto da eyni tona düşür */
+  --stage: #f6f1f4;
+  --blend: multiply;
+
+  /* Formalar: kiçik (xana, loqo), kart, böyük lövhə, düymə */
+  --r-s: 14px;
+  --r-m: 20px;
+  --r-l: 26px;
+  --r-pill: 999px;
+
+  /* Yazı ölçüləri: səhifə adı, bölmə adı, kart adı, mətn, izah */
+  --t-xl: clamp(2rem, 3.4vw, 2.75rem);
+  --t-l: clamp(1.375rem, 1.9vw, 1.625rem);
+  --t-m: 1.1875rem;
+  --t-n: 1rem;
+  --t-s: .9375rem;
+  --tight: -.03em;
+
+  --wide: 1360px;
   --gutter: clamp(1rem, 4vw, 3.5rem);
-  --turn-time: 1.35s;
-  --turn-ease: cubic-bezier(.66, 0, .16, 1);
+  --gap: 1rem;
+  --part: clamp(2.25rem, 4vw, 3.25rem);
+  color-scheme: light;
 }
+/* Ozio xidmətlərinin öz rəngi: Market çəhrayı, Plus bənövşəyi, Kupon narıncı, 10-lar yaşıl.
+   data-tone qoyulan yerdə düymələr də (ui.btn) həmin rəngə keçir. */
+[data-tone=market] { --wash: #ffeaf3; --halo: #ffa3ca; --accent: #9c1249; --accent-deep: #7a0d38; }
+[data-tone=plus] { --wash: #f4ecff; --halo: #cfb3ff; --accent: #59258b; --accent-deep: #431a6a; }
+[data-tone=kupon] { --wash: #fff0df; --halo: #ffc488; --accent: #88420d; --accent-deep: #693108; }
+[data-tone=onlar] { --wash: #e5f8ed; --halo: #9bdfba; --accent: #195c3d; --accent-deep: #11432c; }
+
 /* Qara rejim: atributu lib/theme.ts qoyur */
 [data-theme=dark] {
   --paper: #0f1b2b;
   --ink-page: #e3ecf2;
-  --brand-ink: #ff85af;
-  --brand-ink-deep: #ffb0cb;
-  --brand-light: #51203a;
-  --blush: #2d1923;
-  --plum: #f8e9f0;
-  --plum-soft: #c9a7b7;
-  --line: #402834;
-  --line-deep: #573647;
-  --surface: #190e14;
-  --sheet: #23141c;
-  --raised: #452a38;
-  --night: #3d1a2c;
-  --picked: var(--brand);
+  --brand-ink: #ff8bb3;
+  --brand-ink-deep: #ffb4d0;
+  --brand-light: #4c2138;
+  --surface: #161015;
+  --sheet: #211920;
+  --blush: #2e242c;
+  --plum: #fbf4f8;
+  --plum-soft: #c8b8c2;
+  --line: #392d36;
+  --line-deep: #55454f;
+  --edge: #94828d;
+  --off: #3a2f37;
+  --star: #ffc488;
+  --raised: #40323b;
   --veil: rgb(0 0 0 / .7);
-  --off: #3b2831;
-  --edge: #96697e;
-  --edge-soft: #96697e;
-  --dash: #96697e;
+  --stage: #fff;
+  --blend: normal;
   color-scheme: dark;
 }
+[data-theme=dark] [data-tone] { --on-accent: #19121a; }
+[data-theme=dark] [data-tone=market] { --wash: #371626; --halo: #7a1f49; --accent: #ffa3ca; --accent-deep: #ffc4dd; }
+[data-theme=dark] [data-tone=plus] { --wash: #281a3b; --halo: #553285; --accent: #cfb3ff; --accent-deep: #e2d1ff; }
+[data-theme=dark] [data-tone=kupon] { --wash: #35210f; --halo: #7a4413; --accent: #ffc488; --accent-deep: #ffdcb8; }
+[data-theme=dark] [data-tone=onlar] { --wash: #112c1f; --halo: #1f6846; --accent: #9bdfba; --accent-deep: #c1edd4; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--paper); }
 body { font-family: var(--text), system-ui, sans-serif; color: var(--ink-page); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }

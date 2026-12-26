@@ -34,12 +34,12 @@ export default function ProductCard({ product: p, view, showVenue }: { product: 
       </div>
       <div className={css.info}>
         <h3><button type="button" onClick={() => openProduct(p.id)}>{p.name}</button></h3>
-        {view === "row" && <p>{p.text}</p>}
-        <p className={css.price}>
-          {p.out ? <b>Bitib</b> : <><b>{money(p.price)}{from && "-dan"}</b>{p.was && <s><span className={css.sr}>Əvvəlki qiymət: </span>{money(p.was)}</s>}</>}
-          <span>{p.unit}</span>
-        </p>
         {venue && <Link href={`/mekan/${venue.id}`}>{venue.name}</Link>}
+        {view === "row" ? <p className={css.text}>{p.text}</p> : <p>{p.unit}</p>}
+        <p className={css.price} data-sale={(p.was && !p.out) || undefined}>
+          {p.out ? <b>Bitib</b> : <><b>{money(p.price)}{from && "-dan"}</b>{p.was && <s><span className={css.sr}>Əvvəlki qiymət: </span>{money(p.was)}</s>}</>}
+          {view === "row" && <span>{p.unit}</span>}
+        </p>
       </div>
     </li>
   );
