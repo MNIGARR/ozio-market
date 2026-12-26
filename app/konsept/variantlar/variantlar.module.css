@@ -1,0 +1,16 @@
+.page { min-height: 100svh; color: #2a1410; background: #fff; font: 500 1.0625rem/1.5 var(--body), system-ui, sans-serif; color-scheme: light; }
+.page header { display: grid; gap: 1rem; padding: 2.500rem clamp(1rem, 5vw, 4.500rem) 2.500rem; }
+.logo { width: 120px; color: #c9004d; margin-bottom: 1rem; }
+.page h1 { font-size: clamp(2rem, 4.200vw, 3.500rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+.page header p { max-width: 62ch; font-size: 1.1875rem; }
+.works article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.300fr); gap: clamp(1.500rem, 4vw, 4rem); align-items: center; padding: clamp(2.500rem, 5vw, 5rem) clamp(1rem, 5vw, 4.500rem); }
+.about h2 { font-size: clamp(2.500rem, 4.500vw, 4rem); line-height: 1; letter-spacing: -.04em; font-weight: 800; margin-bottom: 1.250rem; }
+.about p { margin-bottom: .75rem; font-size: 1.125rem; }
+.about nav { display: grid; gap: .6rem; justify-items: start; margin-top: 1.500rem; }
+.about nav a { display: flex; align-items: center; gap: .6rem; min-height: 52px; padding: 0 1.400rem; border-radius: 14px; border: 2px solid currentColor; font-weight: 700; text-decoration: none; }
+.about nav a:first-child { background: #1d0f0a; border-color: #1d0f0a; color: #fff; }
+.screens { position: relative; display: block; padding: 0 9% 5% 0; }
+.screens img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgb(29 15 10 / .38); }
+.screens img + img { position: absolute; right: 0; bottom: 0; width: 22%; border: 6px solid #1d0f0a; border-radius: 24px; }
+.page footer { padding: 2.500rem clamp(1rem, 5vw, 4.500rem); font-size: 1rem; }
+@media (max-width: 900px) { .works article { grid-template-columns: minmax(0, 1fr); } .screens { order: -1; } }
