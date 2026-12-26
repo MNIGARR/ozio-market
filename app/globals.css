@@ -13,9 +13,49 @@
   --plum: #26091a;
   --plum-soft: #6d4658;
   --line: #f3dbe6;
+  /* --brand-ink: yazı və xətt üçün brend rəngi, fon üçün --brand qalır */
+  --brand-ink: var(--brand);
+  --brand-ink-deep: var(--brand-deep);
+  --surface: #fff;
+  --sheet: #fff;
+  /* Şəklin üstündə duran düymə və nişan */
+  --raised: #fff;
+  --night: #26091a;
+  --picked: #26091a;
+  --veil: rgb(38 9 26 / .55);
+  --off: #ead6df;
+  --line-deep: #ecc6d6;
+  --edge: #a9768e;
+  --edge-soft: #b9829b;
+  --dash: #d98fb0;
+  color-scheme: light;
   --gutter: clamp(1rem, 4vw, 3.5rem);
   --turn-time: 1.35s;
   --turn-ease: cubic-bezier(.66, 0, .16, 1);
+}
+/* Qara rejim: atributu lib/theme.ts qoyur */
+[data-theme=dark] {
+  --paper: #0f1b2b;
+  --ink-page: #e3ecf2;
+  --brand-ink: #ff85af;
+  --brand-ink-deep: #ffb0cb;
+  --brand-light: #51203a;
+  --blush: #2d1923;
+  --plum: #f8e9f0;
+  --plum-soft: #c9a7b7;
+  --line: #402834;
+  --line-deep: #573647;
+  --surface: #190e14;
+  --sheet: #23141c;
+  --raised: #452a38;
+  --night: #3d1a2c;
+  --picked: var(--brand);
+  --veil: rgb(0 0 0 / .7);
+  --off: #3b2831;
+  --edge: #96697e;
+  --edge-soft: #96697e;
+  --dash: #96697e;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--paper); }
@@ -149,7 +189,7 @@ li[data-on] .setting:active img { scale: .95; }
 /* Dəstlər */
 .sets { padding: clamp(2rem, 5vw, 4rem) 5vw clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 1rem; }
 .sets h2 { font-family: var(--display), serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 1.4rem; text-wrap: balance; }
-.sets li { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) auto auto; align-items: center; gap: 1rem clamp(1.2rem, 3vw, 3rem); padding: 1.3rem 0; border-top: 2px solid rgb(20 40 63 / .16); }
+.sets li { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) auto auto; align-items: center; gap: 1rem clamp(1.2rem, 3vw, 3rem); padding: 1.3rem 0; border-top: 2px solid color-mix(in srgb, var(--ink-page) 16%, transparent); }
 .stack { display: flex; }
 .stack img { width: 8.4rem; height: 8.4rem; margin-right: -3.75rem; filter: drop-shadow(0 6px 7px rgb(20 40 63 / .35)); transition: translate .45s cubic-bezier(.2, .9, .3, 1); }
 .sets li:hover .stack img:nth-child(even) { translate: 0 -8px; }
@@ -159,8 +199,8 @@ li[data-on] .setting:active img { scale: .95; }
 .cost { display: grid; }
 .cost strong { font-family: var(--display), serif; font-size: 2.3rem; line-height: 1.1; white-space: nowrap; }
 .cost span { white-space: nowrap; }
-.sets .stepper { margin: 0; border-color: rgb(20 40 63 / .35); }
-.sets .stepper button:not(:disabled):hover { background: rgb(20 40 63 / .1); }
+.sets .stepper { margin: 0; border-color: color-mix(in srgb, var(--ink-page) 35%, transparent); }
+.sets .stepper button:not(:disabled):hover { background: color-mix(in srgb, var(--ink-page) 10%, transparent); }
 .stepper output { text-align: center; }
 
 /* Şüar: səhərdən gecəyə rənglər və qövs üzrə düzülən boşqablar */

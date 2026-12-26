@@ -12,13 +12,13 @@
 
 .summary { position: sticky; top: 136px; padding: 1.3rem 1.5rem 1.5rem; border-radius: 16px; background: var(--blush); }
 .summary h2 { font-size: 1.4rem; font-weight: 700; }
-.summary ul { padding: .5rem 0 .9rem; border-bottom: 1px solid #ecc6d6; }
+.summary ul { padding: .5rem 0 .9rem; border-bottom: 1px solid var(--line-deep); }
 .summary li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; line-height: 1.35; }
 .summary li b { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 .summary small { display: block; font-size: .9375rem; color: var(--plum-soft); }
 .summary > button { width: 100%; min-height: 54px; border-radius: 27px; font-variant-numeric: tabular-nums; }
 .code { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .6rem; padding-top: .9rem; }
-.code > button { margin-top: 1.95rem; background: #fff; }
+.code > button { margin-top: 1.95rem; background: var(--surface); }
 .coupon { padding-top: .8rem; }
 
 @media (max-width: 1000px) {

@@ -5,7 +5,8 @@ import { menus } from "./menus";
  * Real məlumat gələndə yalnız bu fayl və menus.ts dəyişir: səhifələr, səbət və sifariş buradan oxuyur.
  */
 export type Kind = "restoran" | "magaza";
-export type Choice = { id: string; name: string; price: number };
+/** image: seçiləndə məhsulun şəklini əvəz edir (başqa ölçü, başqa say) */
+export type Choice = { id: string; name: string; price: number; image?: string };
 /** many: bir neçə seçim olar. required: seçmədən səbətə atmaq olmur. */
 export type Group = { id: string; name: string; many?: boolean; required?: boolean; choices: Choice[] };
 export type Product = { id: string; venue: string; section: string; name: string; unit: string; price: number; was?: number; text: string; image: string; out?: boolean; groups: Group[] };
@@ -20,6 +21,10 @@ export type Venue = {
   color: string;
   /** global: beynəlxalq marka. ozio: ozio.az-dakı tərəfdaş */
   brand?: "global" | "ozio";
+  /** Üz şəkli markanın öz banneridir: loqo şəklin içindədir, kartda ikinci dəfə göstərilmir */
+  banner?: boolean;
+  /** Məhsul şəkilləri markanın özünündür: public/foods/{id}/ */
+  photos?: boolean;
   isNew?: boolean;
   rate: number;
   /** Çatdırılma müddəti, dəqiqə: ən az, ən çox */
@@ -37,7 +42,7 @@ const photo = (key: string) => `/foods/${key}.webp`;
 export const cover = (v: Venue, big = false) => `/covers/${v.id}${big ? "" : "-s"}.webp`;
 
 export const tags: { id: string; name: string; kind: Kind; image: string }[] = [
-  { id: "burger", name: "Burger", kind: "restoran", image: photo("bigmac") },
+  { id: "burger", name: "Burger", kind: "restoran", image: photo("mcdonalds/bigmac") },
   { id: "pizza", name: "Pizza", kind: "restoran", image: photo("pepperoni") },
   { id: "toyuq", name: "Toyuq", kind: "restoran", image: photo("toyuq-file") },
   { id: "doner", name: "Dönər və kabab", kind: "restoran", image: photo("lule2") },
@@ -65,10 +70,10 @@ const G = { logo: true, brand: "global" } as const;
 const O = { logo: true, brand: "ozio" } as const;
 
 const restaurants: Row[] = [
-  ["mcdonalds", "McDonald's", "burger", "Burger, McNuggets, McFlurry", "#da0007", 4.6, [20, 30], 1.5, 6, 25, [0, 24], G],
+  ["mcdonalds", "McDonald's", "burger", "Burger, kombo menyu, Happy Meal, McCafé", "#da0007", 4.6, [20, 30], 1.5, 6, 25, [0, 24], { ...G, photos: true }],
   ["kfc", "KFC", "toyuq burger", "Vedrə, qanad, strips", "#e4002b", 4.5, [20, 30], 1.5, 7, 25, [9, 24], G],
   ["burger-king", "Burger King", "burger", "Whopper və qril burgerlər", "#d62300", 4.4, [25, 35], 1.9, 7, 30, [10, 24], G],
-  ["papa-johns", "Papa Johns", "pizza", "Pizza, sarımsaqlı çörək", "#00594c", 4.6, [30, 40], 2, 12, 35, [10, 24], { brand: "global" }],
+  ["papa-johns", "Papa Johns", "pizza", "Pizza, kombo, Papadias, sendviç", "#005d21", 4.6, [30, 40], 2, 12, 35, [10, 24], { ...G, photos: true }],
   ["dominos", "Domino's", "pizza", "Pizza, qanad, brauni", "#006491", 4.4, [25, 35], 2, 12, 35, [10, 24], G],
   ["pizza-hut", "Pizza Hut", "pizza", "Dərin formada pizza, lazanya", "#ee3124", 4.3, [30, 45], 2, 12, 35, [11, 24], G],
   ["starbucks", "Starbucks", "kofe desert", "Kofe, Frappuccino, şirniyyat", "#00704a", 4.7, [15, 25], 1.5, 6, 25, [7, 24], G],
@@ -98,8 +103,8 @@ const restaurants: Row[] = [
 
 const shops: Row[] = [
   ["market", "Ozio Market", "supermarket", "Gündəlik ərzaq və ev üçün mallar", "#cc1053", 4.8, [30, 45], 2.5, 15, 50, [8, 24], O],
-  ["grandmart", "Grandmart", "supermarket", "Supermarket", "#e85a1c", 4.7, [30, 40], 2, 15, 45, [0, 24], O],
-  ["bolmart", "Bolmart", "supermarket", "Supermarket", "#c22026", 4.5, [30, 45], 2, 15, 45, [8, 24], O],
+  ["grandmart", "Grandmart", "supermarket", "Supermarket", "#e85a1c", 4.7, [30, 40], 2, 15, 45, [0, 24], { ...O, banner: true }],
+  ["bolmart", "Bolmart", "supermarket", "Supermarket", "#c22026", 4.5, [30, 45], 2, 15, 45, [8, 24], { ...O, banner: true }],
   ["megastore", "Megastore", "supermarket", "Hipermarket", "#e03127", 4.6, [45, 60], 3, 25, 70, [8, 24], O],
   ["sefa", "Şəfa aptek", "aptek", "Gigiyena və ilk yardım", "#177a5b", 4.7, [20, 30], 1.5, 5, 30, [0, 24]],
   ["watsons", "Watsons", "kosmetika aptek", "Bədən, üz və ağız baxımı", "#00a19b", 4.6, [25, 40], 2, 10, 40, [9, 24], G],
@@ -125,7 +130,7 @@ export const venues: Venue[] = [...restaurants.map(make("restoran")), ...shops.m
 
 export const catalog: Product[] = venues.flatMap((v) =>
   Object.entries(menus[v.id]).flatMap(([section, rows]) =>
-    rows.map(([key, name, unit, price, text, more]) => ({ id: `${v.id}.${key}`, venue: v.id, section, name, unit, price, text, image: photo(key), groups: [], ...more })),
+    rows.map(([key, name, unit, price, text, more]) => ({ id: `${v.id}.${key}`, venue: v.id, section, name, unit, price, text, image: photo(v.photos ? `${v.id}/${key}` : key), groups: [], ...more })),
   ),
 );
 

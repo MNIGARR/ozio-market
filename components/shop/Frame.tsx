@@ -10,6 +10,7 @@ import { DEMO, ozio, social } from "@/lib/site";
 import { useStore } from "@/lib/store";
 import AddressDialog from "./AddressDialog";
 import ProductDialog from "./ProductDialog";
+import ThemeToggle from "./ThemeToggle";
 import { Icon } from "./ui";
 import css from "./Frame.module.css";
 
@@ -69,6 +70,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
           </Form>
           <Link href="/sifarisler" className={css.quiet} aria-current={at("/sifarisler")}><Icon name="receipt" />Sifarişlər</Link>
           <Link href="/profil" className={css.quiet} aria-current={at("/profil")}><Icon name="user" />Profil</Link>
+          <ThemeToggle />
           <Link href="/sebet" className={css.basket} aria-label={`Səbət, ${count} məhsul, ${money(sum)}`}><Icon name="bag" /><span>{count ? money(sum) : "Səbət"}</span></Link>
         </div>
         <nav className={css.nav} aria-label="Bölmələr">

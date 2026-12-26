@@ -18,16 +18,17 @@
 .venue .photo { grid-column: 1 / -1; margin-bottom: .75rem; }
 .venue .photo img { aspect-ratio: 16 / 9; }
 .venue .photo { border-radius: 16px; }
-.venue .photo[data-closed] .badge { background: var(--plum); color: #fff; }
-.badge { position: absolute; right: 10px; top: 10px; padding: .15rem .75rem; border-radius: 14px; background: #fff; font-weight: 600; font-size: .9375rem; }
-.logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 84px; height: 56px; padding: 7px 9px; border-radius: 12px; background: #fff; color: #fff; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
+.venue .photo[data-closed] .badge { background: var(--night); color: #fff; }
+.badge { position: absolute; right: 10px; top: 10px; padding: .15rem .75rem; border-radius: 14px; background: var(--raised); font-weight: 600; font-size: .9375rem; }
+/* Loqo lövhəsi qara rejimdə də ağ qalır: bir çox markanın yazısı tünddür */
+.logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 84px; height: 56px; padding: 7px 9px; border-radius: 12px; background: #fff; color: #fff; text-align: center; box-shadow: inset 0 0 0 1px #f3dbe6; }
 .logo img, .venue .photo .logo img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; outline: 0; }
 .logo b { font-size: .9375rem; line-height: 1.1; }
 .venue .logo { position: absolute; left: 10px; bottom: 10px; }
 .venue h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 .venue h3 a { text-decoration: none; }
 .venue h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-.venue:hover h3 { color: var(--brand); }
+.venue:hover h3 { color: var(--brand-ink); }
 .venue p { grid-column: 1 / -1; color: var(--plum-soft); }
 .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .facts { display: flex; flex-wrap: wrap; gap: 0 1rem; }
@@ -37,27 +38,29 @@
 
 /* Məhsul: rəf (tile) və menyu sətri (row) */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.8rem 1.1rem; }
-.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 2rem; }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 0 2.6rem; }
 .tile, .row { position: relative; }
-.row { display: grid; grid-template-columns: 1fr 136px; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 1fr 176px; gap: 1.2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .row .photo { order: 1; }
 .photo img { aspect-ratio: 4 / 3; }
 .tile .info { padding-top: .6rem; }
 .info h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
 .info h3 button { font-weight: inherit; text-align: left; }
 .info h3 button::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-.tile:hover h3, .row:hover h3 { color: var(--brand); }
+.tile:hover h3, .row:hover h3 { color: var(--brand-ink); }
 .info p { color: var(--plum-soft); line-height: 1.45; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .55rem; font-variant-numeric: tabular-nums; }
 .price b { color: var(--plum); font-size: 1.125rem; }
 .row .price { margin-top: .35rem; }
-.info > a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 600; text-decoration: none; }
+.info > a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-ink); font-weight: 600; text-decoration: none; }
 .info > a:hover { text-decoration: underline; }
 .sale { position: absolute; left: 8px; top: 8px; padding: 0 .6rem; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 700; font-size: .9375rem; }
-.add { position: absolute; z-index: 1; right: 8px; bottom: 8px; border-radius: 24px; box-shadow: 0 1px 5px rgb(38 9 26 / .3); }
+/* Düymə şəkildən bir az çölə çıxır ki, məhsulu örtməsin */
+.add { position: absolute; z-index: 1; right: 8px; bottom: -8px; border-radius: 24px; box-shadow: 0 1px 5px rgb(38 9 26 / .3); }
+.row .add { right: -6px; }
 .add:empty { display: none; }
-.add > div { background: #fff; }
-.plus { display: block; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--plum); font-size: 1.5rem; line-height: 1; }
+.add > div { background: var(--raised); }
+.plus { display: block; width: 44px; height: 44px; border-radius: 50%; background: var(--raised); color: var(--plum); font-size: 1.5rem; line-height: 1; }
 .plus:hover { background: var(--brand-light); }
 .plus[data-on] { background: var(--brand); color: #fff; font-size: 1.0625rem; font-weight: 700; }
 .tile[data-out] img, .row[data-out] img { filter: grayscale(1); opacity: .55; }
@@ -65,12 +68,12 @@
 /* Kateqoriya sırası: əsas səhifədə keçid, siyahıda filtr */
 .kinds { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(90px, 1fr); gap: .75rem; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--brand-light) transparent; }
 .kind { display: grid; align-content: start; justify-items: center; gap: .5rem; width: 100%; font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: center; text-decoration: none; }
-.kind:hover { color: var(--brand); }
+.kind:hover { color: var(--brand-ink); }
 .kind img, .kind i { display: block; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--blush); outline: 1px solid rgb(38 9 26 / .1); outline-offset: -1px; }
-.kind i { display: grid; place-items: center; color: var(--brand); outline: 0; }
+.kind i { display: grid; place-items: center; color: var(--brand-ink); outline: 0; }
 .kind i svg { width: 34px; height: 34px; }
-.kind[aria-pressed=true] { color: var(--brand); font-weight: 700; }
-.kind[aria-pressed=true] img, .kind[aria-pressed=true] i { outline: 3px solid var(--brand); outline-offset: 2px; }
+.kind[aria-pressed=true] { color: var(--brand-ink); font-weight: 700; }
+.kind[aria-pressed=true] img, .kind[aria-pressed=true] i { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
 
 /* Filtrlər */
 .filters { display: grid; gap: 1rem; margin: 1.2rem 0 1.8rem; }
@@ -84,5 +87,5 @@
   .page { padding-top: 1.2rem; }
   .page > section { padding-top: 2.1rem; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 1.4rem .9rem; }
-  .row { grid-template-columns: 1fr 116px; }
+  .row { grid-template-columns: 1fr 136px; gap: 1rem; }
 }

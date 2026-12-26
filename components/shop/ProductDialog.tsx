@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { venueOf, type Group, type Product } from "@/lib/catalog";
-import { MAX_QTY, money, unitPrice } from "@/lib/order";
+import { MAX_QTY, imageOf, money, unitPrice } from "@/lib/order";
 import { addLine } from "@/lib/store";
 import { Dialog, Stepper } from "./ui";
 import css from "./ProductDialog.module.css";
@@ -25,7 +25,7 @@ export default function ProductDialog({ product: p, onClose }: { product: Produc
 
   return (
     <Dialog title={p.name} onClose={onClose}>
-      <img className={css.photo} src={p.image} alt="" width={480} height={360} />
+      <img className={css.photo} src={imageOf(p, chosen)} alt="" width={480} height={360} />
       <div className={css.body}>
         <h2>{p.name}</h2>
         <p className={css.price}><b>{money(p.price)}</b>{p.was && <s>{money(p.was)}</s>}<span>{p.unit}</span></p>

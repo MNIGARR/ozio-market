@@ -15,7 +15,7 @@ export default function VenueCard({ venue: v }: { venue: Venue }) {
     <li className={css.venue}>
       <div className={css.photo} data-closed={closed || undefined} style={{ background: v.color }}>
         <img src={cover(v)} alt="" width={640} height={360} loading="lazy" />
-        <VenueLogo venue={v} />
+        {!v.banner && <VenueLogo venue={v} />}
         {closed ? <span className={css.badge}>Bağlıdır, {hoursText(v)}</span> : v.isNew && <span className={css.badge}>Yeni</span>}
       </div>
       <h3><Link href={`/mekan/${v.id}`}>{v.name}</Link></h3>

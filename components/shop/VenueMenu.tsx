@@ -8,7 +8,7 @@ import { useNow } from "@/lib/store";
 import ProductCard from "./ProductCard";
 import { Icon } from "./ui";
 import VenueLogo from "./VenueLogo";
-import VenueBasket, { useVenueBasket } from "./VenueBasket";
+import { useVenueBasket } from "./VenueBasket";
 import css from "./Venue.module.css";
 import shop from "./Shop.module.css";
 import ui from "./ui.module.css";
@@ -28,7 +28,7 @@ export default function VenueMenu({ venue }: { venue: Venue }) {
       <div className={css.cover} style={{ background: venue.color }}><img src={cover(venue, true)} alt="" width={1280} height={400} fetchPriority="high" /></div>
       <div className={shop.page}>
       <header className={css.head}>
-        <VenueLogo venue={venue} />
+        {!venue.banner && <VenueLogo venue={venue} />}
         <div>
           <Link href={food ? "/restoranlar" : "/magazalar"} className={ui.link}>{food ? "Bütün restoranlar" : "Bütün mağazalar"}</Link>
           <h1>{venue.name}</h1>
@@ -64,11 +64,6 @@ export default function VenueMenu({ venue }: { venue: Venue }) {
             </div>
           )}
         </div>
-
-        <aside className={css.basket} aria-label="Səbət">
-          <h2>Səbət</h2>
-          <VenueBasket venue={venue} />
-        </aside>
       </div>
 
       {totals.count > 0 && <Link href="/sebet" className={css.bottom}><span>Səbətə bax ({totals.count})</span><span>{money(totals.items)}</span></Link>}

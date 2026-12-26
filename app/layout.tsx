@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Commissioner, Sansita_Swashed } from "next/font/google";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const display = Sansita_Swashed({ subsets: ["latin", "latin-ext"], weight: ["700", "800"], variable: "--display" });
@@ -13,7 +14,8 @@ export const viewport: Viewport = { themeColor: "#cc1053" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`}>
+    <html lang="az" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>{children}</body>
     </html>
   );

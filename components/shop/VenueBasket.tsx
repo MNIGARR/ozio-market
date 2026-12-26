@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { productOf, type Venue } from "@/lib/catalog";
-import { choicesOf, couponOf, couponProblem, money, totalsOf, unitPrice, type Totals } from "@/lib/order";
+import { choicesOf, couponOf, couponProblem, imageOf, money, totalsOf, unitPrice, type Totals } from "@/lib/order";
 import { setQty, useStore } from "@/lib/store";
 import { Stepper } from "./ui";
 import css from "./Basket.module.css";
@@ -26,7 +26,7 @@ export function Lines({ lines }: { lines: ReturnType<typeof useVenueBasket>["lin
         const p = productOf(l.product)!;
         return (
           <li key={l.key}>
-            <img src={p.image} alt="" width={480} height={360} />
+            <img src={imageOf(p, l.choices)} alt="" width={480} height={360} />
             <div>
               <h3>{p.name}</h3>
               {l.choices.length > 0 && <p>{choicesOf(p, l.choices).map((c) => c.name).join(", ")}</p>}
@@ -53,7 +53,6 @@ export function Sums({ totals: t, coupon }: { totals: Totals; coupon?: string })
 
 export default function VenueBasket({ venue }: { venue: Venue }) {
   const { lines, totals, active } = useVenueBasket(venue);
-  if (!lines.length) return <p className={css.none}>Səbət boşdur. Məhsulun üstündəki + düyməsinə toxunun.</p>;
   return (
     <>
       <Lines lines={lines} />

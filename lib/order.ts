@@ -12,6 +12,9 @@ export function choicesOf(product: Product, ids: string[]): Choice[] {
   return product.groups.flatMap((g) => g.choices.filter((c) => ids.includes(c.id)));
 }
 
+/** Seçilmiş ölçünün öz şəkli varsa, o, yoxsa məhsulun şəkli */
+export const imageOf = (product: Product, ids: string[]) => choicesOf(product, ids).find((c) => c.image)?.image ?? product.image;
+
 /** Məcburi qrupda bir seçim olmalıdır, tək seçimli qrupda isə birdən çox ola bilməz. */
 export function choicesValid(product: Product, ids: string[]) {
   const known = choicesOf(product, ids).length === ids.length;

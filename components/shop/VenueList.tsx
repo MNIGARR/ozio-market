@@ -22,12 +22,11 @@ export default function VenueList({ kind, title, tag: first }: { kind: Kind; tit
   const [tag, setTag] = useState(own.some((t) => t.id === first) ? first : "");
   const [sort, setSort] = useState<keyof typeof sorts>("tovsiye");
   const [onlyOpen, setOnlyOpen] = useState(false);
-  const [onlyGlobal, setOnlyGlobal] = useState(false);
   const now = useNow();
 
   const by = sorts[sort].by;
   const found = venues
-    .filter((v) => v.kind === kind && (!tag || v.tags.includes(tag)) && (!onlyGlobal || v.brand === "global") && (!onlyOpen || !now || isOpen(v, now)))
+    .filter((v) => v.kind === kind && (!tag || v.tags.includes(tag)) && (!onlyOpen || !now || isOpen(v, now)))
     // Bağlı məkanlar həmişə sonda, qalanları seçilmiş sıra ilə
     .sort((a, b) => (now ? Number(isOpen(b, now)) - Number(isOpen(a, now)) : 0) || (!by ? 0 : by === "time" ? a.time[0] - b.time[0] : by === "rate" ? b.rate - a.rate : a[by] - b[by]));
 
@@ -42,7 +41,6 @@ export default function VenueList({ kind, title, tag: first }: { kind: Kind; tit
           ))}
         </div>
         <div className={css.tools}>
-          <label className={css.toggle}><input type="checkbox" checked={onlyGlobal} onChange={(e) => setOnlyGlobal(e.target.checked)} /> Dünya markaları</label>
           <label className={css.toggle}><input type="checkbox" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} /> İndi açıq olanlar</label>
           <label className={css.sort}>
             Sıralama
@@ -57,7 +55,7 @@ export default function VenueList({ kind, title, tag: first }: { kind: Kind; tit
       ) : (
         <div className={css.empty}>
           <p>Bu seçimə uyğun məkan yoxdur.</p>
-          <button type="button" className={ui.ghost} onClick={() => { setTag(""); setOnlyOpen(false); setOnlyGlobal(false); }}>Filtrləri sıfırla</button>
+          <button type="button" className={ui.ghost} onClick={() => { setTag(""); setOnlyOpen(false); }}>Filtrləri sıfırla</button>
         </div>
       )}
     </div>

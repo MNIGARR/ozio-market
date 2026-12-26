@@ -7,12 +7,11 @@
 .sums div { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
 .sums div:last-child { margin-top: .35rem; font-size: 1.25rem; font-weight: 700; }
 .note { margin-bottom: .9rem; padding: .6rem .9rem; border-radius: 12px; background: var(--blush); line-height: 1.4; }
-.none { padding: .5rem 0; color: var(--plum-soft); }
 .many { margin-top: .6rem; font-size: 1.125rem; }
 .baskets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; gap: 1.5rem; max-width: 1080px; padding: 1.5rem 0 2rem; }
 .panel { max-width: 560px; padding: 1.1rem 1.4rem 1.4rem; border: 1px solid var(--line); border-radius: 16px; }
 .panel header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .panel h2 { font-size: 1.4rem; font-weight: 700; }
 .panel h2 a { text-decoration: none; }
-.panel h2 a:hover { color: var(--brand); }
+.panel h2 a:hover { color: var(--brand-ink); }
 @media (max-width: 420px) { .panel { padding-inline: 1rem; } .lines li { grid-template-columns: 56px 1fr auto; gap: .7rem; } .lines img { width: 56px; height: 48px; } }
