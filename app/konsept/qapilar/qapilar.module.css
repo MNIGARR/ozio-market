@@ -54,7 +54,7 @@
 .arcade small { display: block; margin-top: .35rem; font-size: 1rem; line-height: 1.35; opacity: .92; }
 
 .night { position: relative; padding: 0 var(--side) clamp(3rem, 5vw, 4.500rem); background: var(--night); color: var(--w); border-block: 5px solid var(--k); }
-.signs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 2rem); margin-bottom: 4rem; }
+.signs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 2rem); margin-bottom: 4rem; }
 .signs li { position: relative; margin-top: var(--drop); height: 104px; display: grid; place-items: center; padding: .9rem; border: 5px solid var(--k); border-radius: 14px; background: var(--w); box-shadow: 0 0 0 4px var(--sun); }
 .signs li::before { content: ""; position: absolute; left: 22%; right: 22%; bottom: calc(100% + 9px); height: var(--drop); border-inline: 4px solid var(--sun); }
 .signs img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }

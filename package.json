@@ -9,7 +9,8 @@
     "art": "node scripts/make-art.mjs",
     "images": "node scripts/prepare-images.mjs",
     "bits": "node scripts/prepare-bits.mjs",
-    "icons": "node scripts/prepare-icons.mjs"
+    "icons": "node scripts/prepare-icons.mjs",
+    "heroes": "node scripts/prepare-heroes.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

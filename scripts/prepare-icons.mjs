@@ -81,3 +81,11 @@ await Promise.all(Object.entries(files).map(async ([id, file]) => {
   const cut = await sharp(px, { raw: { width: S, height: S, channels: 4 } }).png().toBuffer();
   await sharp(cut).trim({ threshold: 20 }).resize(168, 168, { fit: "contain", background: "#0000" }).webp({ quality: 90, alphaQuality: 100 }).toFile(`${out}/${id}.webp`);
 }));
+
+// Fonu əvvəlcədən silinmiş şəkillər: yalnız ətrafdakı solğun halə təmizlənir, boş kənarlar kəsilir
+await Promise.all(["burger", "pizza", "doner", "kofe", "desert", "susi"].map(async (id) => {
+  const { data, info } = await sharp(`public/images/kateqoriyalar/${id}.png`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 3; i < data.length; i += 4) data[i] = Math.max(0, Math.round((data[i] - 48) * 255 / 207));
+  const cut = await sharp(data, { raw: info }).png().toBuffer();
+  await sharp(cut).trim({ background: "#0000", threshold: 20 }).resize(168, 168, { fit: "contain", background: "#0000" }).webp({ quality: 90, alphaQuality: 100 }).toFile(`${out}/${id}.webp`);
+}));

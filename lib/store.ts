@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { productOf, venueOf } from "./catalog";
+import { NO_CARDS, chestOf, heroOf, poolOf, stateOf, type Collection, type Size } from "./heroes";
 import { MAX_QTY, choicesValid, couponOf, lineKey, type Address, type Line, type Order } from "./order";
 import { sizeOf, type End, type Parcel } from "./parcel";
 
@@ -26,9 +27,11 @@ type State = {
   user: string;
   /** Gözləmə oyununun rekordu, metrlə */
   farthest: number;
+  /** Qəhrəman kartları. Real istifadədə sandıq və endirim serverdə hesablanmalıdır: brauzerdəki məlumatı müştəri dəyişə bilər. */
+  heroes: Collection;
 };
 const KEY = "ozio-magaza";
-const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], parcels: [], accounts: [], user: "", farthest: 0 };
+const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], parcels: [], accounts: [], user: "", farthest: 0, heroes: NO_CARDS };
 
 let state = EMPTY;
 const listeners = new Set<() => void>();
@@ -51,6 +54,14 @@ function cleanLines(value: unknown): Line[] {
   });
 }
 
+const whole = (v: unknown) => (Number.isInteger(v) && (v as number) > 0 ? (v as number) : 0);
+/** Siyahıdan çıxarılan qəhrəmanın kartı da düşür */
+function cleanHeroes(v: any): Collection {
+  const seen = new Set<string>();
+  const cards = list(v?.cards).filter((c) => heroOf(c.id) && !seen.has(c.id) && seen.add(c.id)).map((c) => ({ id: str(c.id), at: whole(c.at), on: whole(c.on) }));
+  return { cards, small: whole(v?.small), big: whole(v?.big), extra: whole(v?.extra) };
+}
+
 function read(): State {
   let saved: any = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {}; } catch {}
@@ -69,6 +80,7 @@ function read(): State {
     accounts,
     user: accounts.some((a) => a.id === saved.user) ? saved.user : "",
     farthest: Number.isInteger(saved.farthest) && saved.farthest > 0 ? saved.farthest : 0,
+    heroes: cleanHeroes(saved.heroes),
   };
 }
 
@@ -176,6 +188,30 @@ export function setStatus(no: string, status: Order["status"]) {
   const put = <T extends { no: string }>(all: T[]) => all.map((o) => (o.no === no ? { ...o, status } : o));
   set({ orders: put(orders), parcels: put(parcels) });
 }
+
+/* Qəhrəmanlar -------------------------------------------------------------- */
+
+/** Yalnız çatdırılan sifarişlər sayılır: ləğv edilən sifariş sandıq vermir. */
+export const deliveredOf = (orders: Order[]) => orders.filter((o) => o.status === "catdirildi").length;
+
+/** Kart animasiyadan əvvəl yaddaşa yazılır: pəncərəni bağlayıb yenidən açmaqla başqa kart almaq olmur. */
+export function openChest(size: Size): string | null {
+  const { heroes, orders } = snapshot();
+  const now = Date.now();
+  const pool = poolOf(size, heroes, now);
+  if (!chestOf(size, heroes, deliveredOf(orders)).ready || !pool.length) return null;
+  const { id } = pool[Math.floor(Math.random() * pool.length)];
+  set({ heroes: { ...heroes, [size]: heroes[size] + 1, cards: [{ id, at: now, on: 0 }, ...heroes.cards.filter((c) => c.id !== id)] } });
+  return id;
+}
+export function activateCard(id: string) {
+  const { heroes } = snapshot();
+  const now = Date.now();
+  set({ heroes: { ...heroes, cards: heroes.cards.map((c) => (c.id === id && stateOf(c, now) === "ready" ? { ...c, on: now } : c)) } });
+}
+/** Nümunə rejimi üçün: sifariş vermədən sandıqları göstərmək */
+export const addDemoOrders = (n: number) => set({ heroes: { ...snapshot().heroes, extra: snapshot().heroes.extra + n } });
+export const resetHeroes = () => set({ heroes: NO_CARDS });
 
 /** Sifarişi səbətə qaytarır. Artıq satılmayan məhsulların adını qaytarır. */
 export function repeatOrder(order: Order): string[] {

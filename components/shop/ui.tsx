@@ -26,6 +26,7 @@ const paths = {
   letter: "M3 5h18v1.6l-9 6.2-9-6.2zM3 9.1l9 6.2 9-6.2V19H3z",
   box: "M3 4h18v4H3zM4 9.8h16V20H4zm5 2v2h6v-2z",
   swap: "M7 4L2.5 8.5 7 13V9.6h13V7.4H7zM17 11l4.5 4.5L17 20v-3.4H4v-2.2h13z",
+  lock: "M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm0 2.2A2.8 2.8 0 0 1 14.8 7v3H9.2V7A2.8 2.8 0 0 1 12 4.2zm0 9.3a1.7 1.7 0 0 1 .9 3.1v2h-1.8v-2a1.7 1.7 0 0 1 .9-3.1z",
   check: "M9.5 18.5L3.5 12.5l1.7-1.7 4.3 4.3 9.3-9.3 1.7 1.7z",
 };
 export const Icon = ({ name }: { name: keyof typeof paths }) => (

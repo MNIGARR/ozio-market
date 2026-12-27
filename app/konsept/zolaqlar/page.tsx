@@ -16,7 +16,7 @@ export const viewport: Viewport = { themeColor: "#1d0f0a" };
 const places = [
   { id: "kfc", img: "/covers/kfc.webp", name: "KFC", time: 25 }, { id: "mcdonalds", img: "/covers/mcdonalds.webp", name: "McDonald’s", time: 20 },
   { id: "saurma-n1", img: "/covers/doner.webp", name: "Şaurma №1", time: 15 }, { id: "papa-johns", img: "/covers/papa-johns.webp", name: "Papa Johns", time: 30 },
-  { id: "subway", img: "/covers/subway.webp", name: "Subway", time: 20 }, { id: "corekci", img: "/covers/corekci.webp", name: "Çörəkçi", time: 25 },
+  { id: "subway", img: "/covers/subway.webp", name: "Subway", time: 20 },
 ];
 const farm = [
   { n: "bal", t: "Dağ balı", f: "Qax", p: 24 }, { n: "nar", t: "Nar", f: "Göyçay", p: 3.6 }, { n: "kok", t: "Yerkökü", f: "Qusar", p: 1.8 }, { n: "alma", t: "Alma", f: "Quba", p: 2.4 },

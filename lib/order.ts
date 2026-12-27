@@ -1,3 +1,4 @@
+import { bestDelivery, bestFor, type Hero } from "./heroes";
 import { productOf, venueOf, type Choice, type Kind, type Product, type Venue } from "./catalog";
 
 /** Səbətdəki bir sətir. Eyni məhsul fərqli seçimlə ayrı sətir olur. */
@@ -48,9 +49,10 @@ export function couponProblem(coupon: Coupon, venue: Venue, items: number, order
 
 /* Hesab -------------------------------------------------------------------- */
 
-export type Totals = { items: number; count: number; discount: number; delivery: number; total: number; toMin: number; toFree: number };
+/** gifts: qəhrəman kartlarının endirimi. deliveryBy: çatdırılmanı ucuzlaşdıran qəhrəman. Köhnə sifarişlərdə ikisi də yoxdur. */
+export type Totals = { items: number; count: number; discount: number; gifts?: { name: string; sum: number }[]; delivery: number; deliveryBy?: string; total: number; toMin: number; toFree: number };
 
-export function totalsOf(venue: Venue, lines: Line[], coupon?: Coupon): Totals {
+export function totalsOf(venue: Venue, lines: Line[], coupon?: Coupon, heroes: Hero[] = []): Totals {
   const mine = lines.filter((l) => productOf(l.product)?.venue === venue.id);
   const items = round(mine.reduce((n, l) => n + unitPrice(productOf(l.product)!, l.choices) * l.qty, 0));
   const count = mine.reduce((n, l) => n + l.qty, 0);
@@ -58,9 +60,22 @@ export function totalsOf(venue: Venue, lines: Line[], coupon?: Coupon): Totals {
   if (coupon?.percent) discount = Math.min((items * coupon.percent) / 100, coupon.upTo ?? Infinity);
   if (coupon?.amount) discount = coupon.amount;
   discount = round(Math.min(discount, items));
-  const free = coupon?.freeDelivery || items >= venue.freeFrom;
-  const delivery = free ? 0 : venue.fee;
-  return { items, count, discount, delivery, total: round(items - discount + delivery), toMin: round(Math.max(0, venue.min - items)), toFree: free ? 0 : round(venue.freeFrom - items) };
+  const byHero = new Map<Hero, number>();
+  for (const l of mine) {
+    const p = productOf(l.product)!;
+    const h = bestFor(p, venue, heroes);
+    if (h) byHero.set(h, (byHero.get(h) ?? 0) + (unitPrice(p, l.choices) * l.qty * h.percent!) / 100);
+  }
+  let rest = round(items - discount);
+  const gifts = [...byHero].flatMap(([h, n]) => {
+    const sum = round(Math.min(n, h.upTo ?? Infinity, rest));
+    rest = round(rest - sum);
+    return sum > 0 ? [{ name: h.name, sum }] : [];
+  });
+  const carrier = coupon?.freeDelivery || items >= venue.freeFrom || !mine.length ? undefined : bestDelivery(productOf(mine[0].product)!, venue, heroes);
+  const free = coupon?.freeDelivery || items >= venue.freeFrom || carrier?.delivery === 100;
+  const delivery = free ? 0 : round(venue.fee * (1 - (carrier?.delivery ?? 0) / 100));
+  return { items, count, discount, gifts, delivery, deliveryBy: carrier?.name, total: round(rest + delivery), toMin: round(Math.max(0, venue.min - items)), toFree: free ? 0 : round(venue.freeFrom - items) };
 }
 
 /* Vaxt: hər şey Bakı saatı ilə (UTC+4, yay vaxtı yoxdur) -------------------- */

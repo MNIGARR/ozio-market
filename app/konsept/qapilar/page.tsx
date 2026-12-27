@@ -44,7 +44,7 @@ const windows = [
 
 const signs = [
   { id: "kfc", drop: 40 }, { id: "mcdonalds", drop: 92 }, { id: "saurma-n1", drop: 56 }, { id: "papa-johns", drop: 110 },
-  { id: "burger-king", drop: 48 }, { id: "subway", drop: 96 }, { id: "corekci", drop: 60 },
+  { id: "burger-king", drop: 48 }, { id: "subway", drop: 96 },
 ];
 const meals = [
   { name: "Cizburger", src: "/products/burger.webp", price: 8.9, w: 86 },

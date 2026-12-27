@@ -26,6 +26,7 @@ const sections = [
   { href: "/kuryer", name: "Kuryer" },
   { href: "/kupon", name: "Kuponlar" },
   { href: "/plus", name: "OZİO Plus" },
+  { href: "/qehremanlar", name: "Qəhrəmanlar" },
   { href: "/onlar", name: "OZİO 10-lar" },
   { href: "/komek", name: "Kömək" },
 ];

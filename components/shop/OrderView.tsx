@@ -6,6 +6,7 @@ import { productOf, venueOf } from "@/lib/catalog";
 import { dateText, imageOf, money, orderText, statusText, waiting, type Order } from "@/lib/order";
 import { repeatOrder, useStore } from "@/lib/store";
 import Game from "./Game";
+import { ChestBar } from "./Heroes";
 import { Actions, Progress } from "./OrderStatus";
 import ParcelView from "./ParcelView";
 import { Sums } from "./VenueBasket";
@@ -50,6 +51,7 @@ export default function OrderView({ no }: { no: string }) {
       <p className={css.sub}>{o.no}, {venue.name}. {dateText(o.at)}</p>
 
       <Progress order={o} kind={venue.kind} demo={`Sifariş ${venue.name} məkanına göndərilmir, yalnız bu brauzerdə saxlanır.`} />
+      {o.status !== "legv" && <ChestBar />}
       {waiting(o.status) && <Game goods="sifarişinizdəki məhsulları" images={[...new Set(images)]} icon="bag" />}
       <div className={css.cols}>
         <section className={ui.panel}>

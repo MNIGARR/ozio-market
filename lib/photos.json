@@ -53,13 +53,6 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Shuttlecocks_Yonex_Aerosensa_20.jpg"
  },
- "baget": {
-  "title": "Baguette-246424.jpg",
-  "author": "cocoparisienne",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Baguette-246424.jpg"
- },
  "bal": {
   "title": "Runny hunny.jpg",
   "author": "Scott Bauer, USDA ARS",
@@ -133,13 +126,6 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg"
  },
- "borek": {
-  "title": "Homemade Eggplant Börek.jpg",
-  "author": "Wiki leylek",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Homemade_Eggplant_B%C3%B6rek.jpg"
- },
  "boston": {
   "title": "Bostoncreampie.jpg",
   "author": "cara fealy choate",
@@ -174,13 +160,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2014_Bruschetta_The_Larder_Chiang_Mai.jpg"
- },
- "bulka": {
-  "title": "Sesame seed hamburger buns.jpg",
-  "author": "jeffreyw",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sesame_seed_hamburger_buns.jpg"
  },
  "burger": {
   "title": "RedDot Burger.jpg",
@@ -334,26 +313,12 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Produce_section_in_Lotte_Plaza_Market,_Tampa,_Florida,_on_15_January_2025_(01).jpg"
  },
- "covers/saurma-n1-s": {
-  "title": "Shawarma, Rostov-on-Don, Russia.jpg",
-  "author": "Vyacheslav Argenberg",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Shawarma,_Rostov-on-Don,_Russia.jpg"
- },
  "covers/sirniyyat-s": {
   "title": "Patisserie Valerie Edinburgh Dn ideann Scotland Alba UK (40324190645).jpg",
   "author": "bryan...",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Patisserie_Valerie_Edinburgh_Dn_ideann_Scotland_Alba_UK_(40324190645).jpg"
- },
- "covers/starbucks-s": {
-  "title": "Starbucks Frappuccino (24564745748).jpg",
-  "author": "Push Doctor",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Starbucks_Frappuccino_(24564745748).jpg"
  },
  "curro": {
   "title": "Chocolate con churros (27343655726).jpg",
@@ -513,20 +478,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg"
  },
- "fokacca": {
-  "title": "Focaccia with Crumb.jpg",
-  "author": "Fred Benenson",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Focaccia_with_Crumb.jpg"
- },
- "frappucino": {
-  "title": "Strawberry Delight Frappuccino.JPG",
-  "author": "ja:User:Sanjo",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Strawberry_Delight_Frappuccino.JPG"
- },
  "fri": {
   "title": "French Fries.JPG",
   "author": "StockSnap",
@@ -602,13 +553,6 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Gyoza_-_Rawlab_Juice_%26_Tea_2025-07-12.jpg"
- },
- "gyro": {
-  "title": "Authentic Greek Chicken Gyros Pita Wrap (Pita Gyros Kotopoulo).jpg",
-  "author": "Tsatsos",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Authentic_Greek_Chicken_Gyros_Pita_Wrap_(Pita_Gyros_Kotopoulo).jpg"
  },
  "hantel": {
   "title": "Kurzhanteln 2 x 15 kg 2v2.jpg",
@@ -810,13 +754,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Coca_Cola_Flasche_-_Original_Taste.jpg"
  },
- "kold-bryu": {
-  "title": "Iced Coffee Cream Latte - CK Bistro 2024-06-23.jpg",
-  "author": "Andy Li",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_Cream_Latte_-_CK_Bistro_2024-06-23.jpg"
- },
  "kolge": {
   "title": "Colours - make up.jpg",
   "author": "Anniina Rutanen",
@@ -990,13 +927,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg"
  },
- "makiato": {
-  "title": "Latte macchiato biscuits.jpg",
-  "author": "Wedesoft at English Wikipedia",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Latte_macchiato_biscuits.jpg"
- },
  "manti": {
   "title": "Kayseride bir restoranda Kayseri mantısı (cropped).jpg",
   "author": "Kızılkum",
@@ -1016,13 +946,6 @@
   "author": "Doggo19292",
   "license": "Attribution",
   "page": "https://commons.wikimedia.org/wiki/File:ToyCars.jpg"
- },
- "matca": {
-  "title": "Matcha latte in tall glass.jpg",
-  "author": "Derjochenmeyer",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Matcha_latte_in_tall_glass.jpg"
  },
  "mcchicken": {
   "title": "McD-McChicken (infobox).png",
@@ -1307,13 +1230,6 @@
   "author": "Evan-Amos",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Office-pink-erasers.jpg"
- },
- "pretsel": {
-  "title": "BrezelnSalz02 (cropped).JPG",
-  "author": "Sundar1",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:BrezelnSalz02_(cropped).JPG"
  },
  "profitrol": {
   "title": "Paris 2e - Rue Vivienne - Restaurant Le Vaudeville - Profiteroles au chocolat.jpg",
@@ -1620,13 +1536,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9lange_du_Beurre_de_karit%C3%A9_et_huiles_essentielles_dans_une_boite_pour_massage_02.jpg"
  },
- "simit": {
-  "title": "Simit-2x.JPG",
-  "author": "müəllif göstərilməyib",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Simit-2x.JPG"
- },
  "sis-toyuq": {
   "title": "Tavuk Şiş.jpg",
   "author": "Garrett Ziegler",
@@ -1759,13 +1668,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tempura_01.jpg"
  },
- "tendir": {
-  "title": "Tandır Ekmeği.jpg",
-  "author": "The original uploader was Ddoktor at Turkish Wikipedia.",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Tand%C4%B1r_Ekme%C4%9Fi.jpg"
- },
  "tennis": {
   "title": "Closeup of a tennis ball (2).jpg",
   "author": "Miscellaneous contributor",
@@ -1847,13 +1749,6 @@
   "author": "U.S. Department of Agriculture",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Tuna_fish_sandwiches_for_the_National_School_Lunch_Program.jpg"
- },
- "turs-xemir": {
-  "title": "Sourdough Bread Loaf.jpg",
-  "author": "Agelaia",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sourdough_Bread_Loaf.jpg"
  },
  "tus": {
   "title": "Mascara de pestañas.jpg",

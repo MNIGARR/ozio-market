@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHead from "@/components/shop/PageHead";
 import css from "@/components/shop/Pages.module.css";
 import shop from "@/components/shop/Shop.module.css";
@@ -18,6 +19,11 @@ export default function Page() {
         <li><h2>Kartı göstərin</h2><p>Tərəfdaş mağazada ödəyəndə tətbiqi və ya kartı istifadə edin.</p></li>
         <li><h2>Bonusu xərcləyin</h2><p>Yığılan keşbek növbəti alış-verişdə istifadə olunur.</p></li>
       </ol>
+      <section>
+        <div className={shop.title}><h2>OZİO Plus Qəhrəmanları</h2></div>
+        <p className={css.lead}>Sifarişləriniz sandıq qazandırır, sandıqdan qəhrəman kartı çıxır. Kartı aktivləşdirin, endirim alın.</p>
+        <div className={css.actions}><Link href="/qehremanlar" className={ui.btn}>Qəhrəmanlara bax</Link></div>
+      </section>
       <section>
         <div className={shop.title}><h2>Referanslar</h2></div>
         <ul className={css.logos}>{references.map((r) => <li key={r.id} data-dark={r.dark || undefined}><img src={`/partners/${r.id}.webp`} alt={r.name} width={400} height={200} loading="lazy" /></li>)}</ul>

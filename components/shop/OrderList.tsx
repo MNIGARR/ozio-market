@@ -5,6 +5,7 @@ import { cover, venueOf } from "@/lib/catalog";
 import { dateText, money, statusText } from "@/lib/order";
 import { endText, sizeOf } from "@/lib/parcel";
 import { useStore } from "@/lib/store";
+import { ChestBar } from "./Heroes";
 import { Repeat } from "./OrderView";
 import { Icon } from "./ui";
 import courier from "./Courier.module.css";
@@ -18,6 +19,7 @@ export default function OrderList() {
   return (
     <div className={shop.page}>
       <h1>Sifarişlərim</h1>
+      {ready && <ChestBar />}
       {!ready ? null : all.length ? (
         <ul className={css.orders}>
           {all.map((o) => {
