@@ -1,7 +1,8 @@
 import type { Group } from "./catalog";
+import { grocery } from "./grocery";
 
-/** more: köhnə qiymət (was), bitib (out), seçimlər (groups) */
-export type Row = [key: string, name: string, unit: string, price: number, text: string, more?: { was?: number; out?: boolean; groups?: Group[] }];
+/** more: köhnə qiymət (was), bitib (out), seçimlər (groups), başqa ünvandakı şəkil (image) */
+export type Row = [key: string, name: string, unit: string, price: number, text: string, more?: { was?: number; out?: boolean; groups?: Group[]; image?: string }];
 type Menu = Record<string, Row[]>;
 
 /* Seçimlər ----------------------------------------------------------------- */
@@ -48,100 +49,13 @@ const mcCola = group("icki", "İçki", "biri", [["Coca-Cola Şəkərsiz", 0], ["
 const mcSprite = group("icki", "İçki", "biri", [["Sprite", 0], ["Coca-Cola", 0], ["Coca-Cola Şəkərsiz", 0], ["Fanta", 0], ["Fuse Tea", 0]]);
 const mcSauce = group("sous", "Sous", "biri", [["Ketçup", 0], ["Barbekyu", 0], ["Turşa-şirin", 0], ["Şirin çili", 0], ["Sarımsaqlı", 0]]);
 
-/* Supermarketlərin ortaq rəfi ------------------------------------------------ */
-
-const grocery: Menu = {
-  "Meyvə-tərəvəz": [
-    ["alma", "Alma", "1 kq", 2.4, "Şirin, qırmızı-sarı."],
-    ["banan", "Banan", "1 kq", 3.2, "Yetişmiş.", { was: 3.9 }],
-    ["portagal", "Portağal", "1 kq", 3, "Sulu, nazik qabıqlı."],
-    ["limon", "Limon", "1 kq", 3.6, "Təzə dərilmiş."],
-    ["pomidor", "Pomidor", "1 kq", 3.2, "Budaqda."],
-    ["xiyar", "Xiyar", "1 kq", 2.6, "Kiçik, xırtıldayan."],
-    ["kartof", "Kartof", "1 kq", 1.2, "Qırmızı qabıqlı."],
-    ["sogan", "Qırmızı soğan", "1 kq", 1.4, "Salat üçün şirin sort."],
-    ["gobelek", "Göbələk", "500 q", 3.8, "Şampinyon."],
-    ["bolqar", "Bolqar bibəri", "500 q", 2.9, "Üç rəngdə."],
-  ],
-  "Süd məhsulları": [
-    ["yumurta2", "Yumurta", "10 ədəd", 2.9, "Kənd yumurtası."],
-    ["sud", "Süd 3,2%", "1 l", 2.6, "Pasterizə olunmuş."],
-    ["qatiq", "Qatıq", "500 q", 2.2, "Qatı, turşuluğu az."],
-    ["kefir", "Kefir", "1 l", 2.4, "Yağlılığı 2,5%."],
-    ["kere", "Kərə yağı 82%", "200 q", 5.2, "Duzsuz.", { was: 6.1 }],
-    ["kesmik", "Kəsmik", "250 q", 2.8, "Dənəli, 5%."],
-    ["cedar", "Çedar pendiri", "200 q", 5.4, "Dörd ay yetişib."],
-  ],
-  "Çörək": [
-    ["corek", "Kiçik bulkalar", "4 ədəd", 2, "Küncütlü, taxıllı və sadə."],
-    ["baget", "Baget", "1 ədəd", 1.3, "Səhər bişirilir."],
-    ["lavas-corek", "Lavaş", "5 ədəd", 1.5, "Nazik."],
-    ["tendir", "Təndir çörəyi", "1 ədəd", 0.9, "Günorta və axşam bişirilir."],
-  ],
-  "Ət və kolbasa": [
-    ["salami", "Salyami", "250 q", 7.9, "Quru hislənmiş, mal ətindən."],
-    ["tuna-konserv", "Balıq konservi", "160 q", 3.9, "Zeytun yağında."],
-    ["qiyme", "Mal əti qiyməsi", "500 q", 8.9, "Yağlılığı 15%."],
-    ["sosis", "Sosis", "400 q", 5.6, "Mal ətindən."],
-  ],
-  "Quru ərzaq": [
-    ["heinz", "Heinz ketçup", "570 q", 6.9, "Pomidor ketçupu."],
-    ["musli", "Müsli", "500 q", 5.9, "Yulaf, kişmiş, qoz."],
-    ["duyu2", "Basmati düyüsü", "1 kq", 5.8, "Uzun dənəli."],
-    ["makaron", "Penne makaronu", "500 q", 2.1, "Bərk buğdadan."],
-    ["spaqetti", "Spagetti", "500 q", 2.1, "Bərk buğdadan."],
-    ["qarabasaq", "Qarabaşaq", "800 q", 3.4, "Qovrulmuş."],
-    ["mercimek-dene", "Mərci", "500 q", 2.7, "Qırmızı, yaşıl və qara qarışıq."],
-    ["zeytun-yagi", "Zeytun yağı", "500 ml", 13.5, "İlk sıxım.", { was: 15.9 }],
-  ],
-  "İçki": [
-    ["kola", "Coca-Cola", "330 ml", 1.6, "Soyuq kola."],
-    ["sprayt", "Sprite", "330 ml", 1.5, "Şüşə butulkada."],
-    ["drpepper", "Dr Pepper", "330 ml", 2.4, "Bankada."],
-    ["su", "Su", "500 ml", 0.6, "Qazsız."],
-    ["portagal-suyu", "Portağal şirəsi", "1 l", 3.9, "Şəkər əlavə olunmayıb."],
-    ["kofe", "Kofe dənəsi", "250 q", 11, "Orta qovurma."],
-    ["qara-cay", "Qara çay", "250 q", 6.3, "Yarpaq çay."],
-  ],
-  "Şirniyyat və qəlyanaltı": [
-    ["sokolad", "Tünd şokolad", "90 q", 2.7, "Kakao 70%."],
-    ["pecenye", "Şokoladlı peçenye", "200 q", 2.9, "Şokolad damlaları ilə."],
-    ["cips", "Kartof cipsi", "150 q", 3.1, "Duzlu."],
-    ["bal", "Bal", "500 q", 12, "Çöl çiçəkləri.", { out: true }],
-    ["findiq", "Fındıq", "250 q", 6.8, "Qabıqlı."],
-  ],
-  "Dünya markaları": [
-    ["nutella", "Nutella", "350 q", 9.9, "Fındıqlı kakao kremi.", { was: 11.5 }],
-    ["oreo", "Oreo", "154 q", 3.2, "Kakaolu peçenye, vanil kremi."],
-    ["mms", "M&M's", "45 q", 2.2, "Fıstıqlı."],
-    ["snickers", "Snickers", "50 q", 1.6, "Fıstıq, karamel, nuqa."],
-    ["mars", "Mars", "51 q", 1.6, "Karamel və nuqa."],
-    ["bounty", "Bounty", "57 q", 1.7, "Hindqozlu."],
-    ["milkyway", "Milky Way", "43 q", 1.5, "Yüngül nuqa."],
-    ["kinder-sok", "Kinder Chocolate", "50 q", 2.4, "Südlü içlik."],
-    ["toblerone", "Toblerone", "100 q", 5.9, "Bal və badamlı nuqa.", { was: 6.9 }],
-    ["skittles", "Skittles", "38 q", 1.8, "Meyvə dadlı."],
-    ["doritos", "Doritos", "100 q", 3.6, "Pendirli qarğıdalı cipsi."],
-  ],
-  "Ev və baxım": [
-    ["kagiz", "Tualet kağızı", "8 rulon", 4.9, "Üç qat."],
-    ["sungar", "Qab süngəri", "5 ədəd", 1.6, "İki üzlü."],
-    ["sabun", "Əl sabunu", "100 q", 1.8, "Zeytun yağlı."],
-    ["dis", "Diş fırçası", "1 ədəd", 2.4, "Orta sərtlik."],
-    ["deodorant", "Old Spice deodorant", "150 ml", 6.9, "Sprey."],
-  ],
-};
-
-/** Eyni rəf, hər marketdə öz qiyməti ilə. skip: həmin marketdə olmayan bölmələr */
-const shelf = (factor: number, skip: string[] = []): Menu => {
-  const by = (n: number) => Math.round(n * factor * 20) / 20;
-  return Object.fromEntries(
-    Object.entries(grocery).filter(([name]) => !skip.includes(name)).map(([name, rows]) => [
-      name,
-      rows.map(([key, title, unit, price, text, more]): Row => [key, title, unit, factor === 1 ? price : by(price), text, more?.was && factor !== 1 ? { ...more, was: by(more.was) } : more]),
-    ]),
-  );
-};
+/* Supermarketlərin ortaq rəfi: bütün marketlərdə eyni məhsul, eyni qiymət. Siyahı grocery.ts faylındadır. */
+const shelf: Menu = Object.fromEntries(
+  Object.entries(grocery).map(([section, items]) => [
+    section,
+    items.map(([no, name, unit, price, text]): Row => [no, name, unit, price, text, { image: `/foods/market/${no}.webp` }]),
+  ]),
+);
 
 /* Menyular ----------------------------------------------------------------- */
 
@@ -731,10 +645,10 @@ export const menus: Record<string, Menu> = {
       ["avokado", "Avokadolu tost", "2 dilim", 8.9, "Çovdar çörəyi, limon."],
     ],
   },
-  grandmart: shelf(0.98),
-  bolmart: shelf(1.03, ["Ev və baxım"]),
-  vumart: shelf(0.96),
-  megastore: shelf(0.95),
+  grandmart: shelf,
+  bolmart: shelf,
+  vumart: shelf,
+  megastore: shelf,
   sephora: {
     Makiyaj: [
       ["tus", "Kirpik tuşu", "10 ml", 38, "Həcm verən."],
@@ -1128,7 +1042,7 @@ export const menus: Record<string, Menu> = {
       ["makaron-sirniyyat", "Vanilli makaron", "3 ədəd", 6, "Badam unu, vanil kremi.", { out: true }],
     ],
   },
-  market: shelf(1),
+  market: shelf,
   goyerti: {
     "Tərəvəz": [
       ["pomidor", "Pomidor", "1 kq", 2.9, "Budaqda.", { was: 3.4 }],
