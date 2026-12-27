@@ -110,6 +110,9 @@ export type Status = (typeof steps)[number] | "legv";
 export const statusText = (status: Status, kind: Kind | "kuryer") =>
   ({ qebul: "Qəbul edildi", hazirlanir: { restoran: "Hazırlanır", magaza: "Yığılır", kuryer: "Kuryer götürməyə gəlir" }[kind], yolda: kind === "kuryer" ? "Götürüldü, yoldadır" : "Kuryer yoldadır", catdirildi: "Çatdırıldı", legv: "Ləğv edildi" })[status];
 
+/** Müştəri hələ gözləyir */
+export const waiting = (status: Status) => status !== "catdirildi" && status !== "legv";
+
 export type OrderLine = Line & { name: string; detail: string; sum: number };
 export type Order = {
   no: string;

@@ -1,0 +1,57 @@
+/* Gözləmə oyunu. Yolu və fonu hillArt.ts çəkir, qalan əşyaların yerini Game.tsx transform ilə dəyişir.
+   --m: bir metr neçə pikseldir, səhnənin eninə görə Game.tsx hesablayır. */
+.game { margin-top: var(--gap); }
+.game > p:not([role]) { margin: .2rem 0 1rem; color: var(--plum-soft); }
+.stage { position: relative; height: 360px; overflow: hidden; isolation: isolate; border-radius: var(--r-s); background: linear-gradient(var(--from), var(--to) 70%); color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.road { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.bike, .prize { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+/* Ağırlıq mərkəzi (0,0) nöqtəsinə düşür: şəkildə 100 vahid 1 metrdir, mərkəz soldan 200, yuxarıdan 254 */
+.scooter { position: absolute; left: calc(var(--m) * -2); top: calc(var(--m) * -2.54); width: calc(var(--m) * 3.56); height: calc(var(--m) * 3.34); overflow: visible; }
+.prize { width: calc(var(--m) * 1.36); height: calc(var(--m) * 1.36); }
+.prize svg { display: block; width: 100%; height: 100%; }
+.good { display: grid; place-items: center; overflow: hidden; border: 2px solid #231942; border-radius: 50%; background: #fff; color: var(--brand); }
+.good svg { width: 62%; height: 62%; }
+.good img, .count img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.panel { position: absolute; left: 12px; top: 12px; display: grid; gap: .3rem; padding: .45rem .8rem .55rem; border-radius: var(--r-s); background: rgb(8 24 54 / .6); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.panel > b { font-size: var(--t-m); }
+.fuel { display: flex; align-items: center; gap: .4rem; }
+.fuel svg { width: 20px; height: 20px; }
+.bar { width: clamp(76px, 12vw, 130px); height: 12px; overflow: hidden; border-radius: 6px; background: rgb(255 255 255 / .3); }
+.bar i { display: block; height: 100%; background: #7ed464; transform-origin: 0 50%; }
+.bar[data-low] { animation: low .7s infinite; }
+.bar[data-low] i { background: #ff5a45; }
+@keyframes low { 50% { background: rgb(255 90 69 / .65); } }
+.count { left: auto; right: 12px; display: flex; align-items: center; gap: .5rem; padding: .4rem .8rem .4rem .45rem; }
+.count img { width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+.count b { animation: bump .3s ease-out; }
+@keyframes bump { 40% { transform: scale(1.5); } }
+.flip { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-size: var(--t-l); text-shadow: 0 2px 8px rgb(8 24 54 / .8); animation: flip 1.6s ease-out both; pointer-events: none; }
+@keyframes flip { 0% { opacity: 0; transform: translateY(14px) scale(.8); } 15%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* Barmaq pedalın bir az kənarına dəysə də sayılır */
+.pedal { position: absolute; bottom: 10px; display: grid; justify-items: center; gap: .1rem; width: 84px; padding: .5rem 0 .4rem; border-radius: var(--r-s); background: rgb(8 24 54 / .6); font-size: var(--t-s); font-weight: 600; line-height: 1.2; touch-action: none; }
+.pedal::after { content: ""; position: absolute; inset: -34px -34px -10px; }
+.pedal svg { width: 48px; height: 48px; transition: transform .08s; }
+.pedal:hover { background: rgb(8 24 54 / .75); }
+.pedal[data-on] { background: rgb(8 24 54 / .85); }
+.pedal[data-on] svg { transform: perspective(120px) translateY(3px) rotateX(28deg) scale(.94); }
+.pedal[data-pedal=brake] { left: 10px; }
+.pedal[data-pedal=gas] { right: 10px; }
+.pedal:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: var(--r-s); }
+
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.4rem 1rem; text-align: center; }
+.stage[data-phase=over] .cover { justify-content: center; background: rgb(8 24 54 / .72); }
+.cover > b { font-size: var(--t-l); line-height: 1.2; }
+.start { padding: .7rem 2rem; border-radius: var(--r-pill); background: #fff; color: var(--from); font-weight: 700; }
+.start:hover { background: #ffffffe0; }
+.start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: var(--r-pill); }
+.cover small { font-size: var(--t-s); font-weight: 500; text-shadow: 0 1px 6px rgb(8 24 54 / .7); }
+.keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .keys { display: inline; } .touch { display: none; } }
+@media (max-width: 760px) {
+  .stage { height: 380px; }
+  .pedal { width: 76px; background: rgb(8 24 54 / .42); }
+}
+@media (prefers-reduced-motion: reduce) { .count b, .bar[data-low] { animation: none; } }

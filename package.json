@@ -8,7 +8,8 @@
     "start": "next start",
     "art": "node scripts/make-art.mjs",
     "images": "node scripts/prepare-images.mjs",
-    "bits": "node scripts/prepare-bits.mjs"
+    "bits": "node scripts/prepare-bits.mjs",
+    "icons": "node scripts/prepare-icons.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

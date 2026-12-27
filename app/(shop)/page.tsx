@@ -25,7 +25,7 @@ export default function Home() {
 
       <Rail title="Nə axtarırsınız?" size="small">
         {kinds.map((id) => tags.find((t) => t.id === id)!).map((t) => (
-          <li key={t.id}><Link className={shop.kind} href={`/${t.kind === "restoran" ? "restoranlar" : "magazalar"}?nov=${t.id}`}><i><img src={t.image} alt="" width={480} height={360} /></i>{t.name}</Link></li>
+          <li key={t.id}><Link className={shop.kind} href={`/${t.kind === "restoran" ? "restoranlar" : "magazalar"}?nov=${t.id}`}><img src={`/icons/${t.id}.webp`} alt="" width={144} height={144} />{t.name}</Link></li>
         ))}
       </Rail>
 

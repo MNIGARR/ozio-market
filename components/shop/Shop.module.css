@@ -79,16 +79,11 @@
 .tile[data-out] img, .row[data-out] img { filter: grayscale(1); opacity: .5; }
 
 /* Kateqoriya: əsas səhifədə keçid, siyahıda filtr */
-.kinds { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(92px, 1fr); gap: .75rem; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-deep) transparent; }
-.kind { display: grid; align-content: start; justify-items: center; gap: .5rem; width: 100%; font-weight: 600; font-size: var(--t-s); line-height: 1.25; text-align: center; text-decoration: none; }
-.kind:hover { color: var(--brand-ink); }
-.kind i { display: grid; place-items: center; width: 84px; height: 84px; border-radius: var(--r-m); background: var(--blush); color: var(--brand-ink); overflow: hidden; }
-.kind i:has(img) { background: var(--stage); }
-.kind img { display: block; width: 84px; height: 84px; object-fit: cover; mix-blend-mode: var(--blend); }
-.kind i svg { width: 34px; height: 34px; }
-.kind[aria-pressed=true] { color: var(--brand-ink); font-weight: 700; }
-.kind[aria-pressed=true] i { position: relative; }
-.kind[aria-pressed=true] i::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--brand-ink); border-radius: inherit; }
+.kinds { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(112px, 1fr); gap: .75rem; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-deep) transparent; }
+.kind { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: .45rem; width: 100%; height: 100%; min-height: 128px; padding: .75rem .4rem .7rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--sheet); font-weight: 600; font-size: var(--t-s); line-height: 1.2; text-align: center; text-decoration: none; }
+.kind:hover { border-color: var(--edge); }
+.kind img { display: block; width: 62px; height: 62px; object-fit: contain; }
+.kind[aria-pressed=true] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 2px var(--brand-ink); color: var(--brand-ink); font-weight: 700; }
 
 /* Filtrlər */
 .filters { display: grid; gap: 1rem; margin: 1.2rem 0 1.5rem; }
@@ -98,7 +93,7 @@
 
 @media (max-width: 760px) {
   .page { padding-top: 1.2rem; }
-  .kinds { grid-auto-columns: 92px; }
+  .kinds { grid-auto-columns: 108px; }
   .tools { flex-wrap: nowrap; gap: .6rem; }
   .sort { min-width: 0; }
   .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

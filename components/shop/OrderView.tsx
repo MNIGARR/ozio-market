@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { venueOf } from "@/lib/catalog";
-import { dateText, money, orderText, statusText, type Order } from "@/lib/order";
+import { productOf, venueOf } from "@/lib/catalog";
+import { dateText, imageOf, money, orderText, statusText, waiting, type Order } from "@/lib/order";
 import { repeatOrder, useStore } from "@/lib/store";
+import Game from "./Game";
 import { Actions, Progress } from "./OrderStatus";
 import ParcelView from "./ParcelView";
 import { Sums } from "./VenueBasket";
@@ -40,6 +41,8 @@ export default function OrderView({ no }: { no: string }) {
       </div>
     );
 
+  // Oyunda yığılanlar: bu sifarişin öz məhsulları
+  const images = o.lines.flatMap((l) => { const p = productOf(l.product); return p ? [imageOf(p, l.choices)] : []; });
   return (
     <div className={shop.page}>
       <Link href="/sifarisler" className={ui.link}>Bütün sifarişlər</Link>
@@ -47,6 +50,7 @@ export default function OrderView({ no }: { no: string }) {
       <p className={css.sub}>{o.no}, {venue.name}. {dateText(o.at)}</p>
 
       <Progress order={o} kind={venue.kind} demo={`Sifariş ${venue.name} məkanına göndərilmir, yalnız bu brauzerdə saxlanır.`} />
+      {waiting(o.status) && <Game goods="sifarişinizdəki məhsulları" images={[...new Set(images)]} icon="bag" />}
       <div className={css.cols}>
         <section className={ui.panel}>
           <h2>Məhsullar</h2>

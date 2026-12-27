@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { dateText, money, statusText } from "@/lib/order";
+import { dateText, money, statusText, waiting } from "@/lib/order";
 import { endText, parcelText, sizeOf, type End, type Parcel } from "@/lib/parcel";
+import Game from "./Game";
 import { Actions, Progress } from "./OrderStatus";
 import css from "./Courier.module.css";
 import order from "./Order.module.css";
@@ -23,6 +24,7 @@ export default function ParcelView({ parcel: p }: { parcel: Parcel }) {
       <h1>{statusText(p.status, "kuryer")}</h1>
       <p className={order.sub}>{p.no}, kuryer. {dateText(p.at)}</p>
       <Progress order={p} kind="kuryer" demo="Kuryer həqiqətən çağırılmır, sifariş yalnız bu brauzerdə saxlanır." />
+      {waiting(p.status) && <Game goods="göndərişləri" images={[]} icon={sizeOf(p.size)!.icon} />}
       <div className={order.cols}>
         <section className={ui.panel}><h2>Marşrut</h2><Route from={p.from} to={p.to} /></section>
         <section className={ui.panel}>

@@ -1,0 +1,67 @@
+/* Vaxtlar: --in giriş, --rev yerində qaz verməyə başladığı an, --out gedişin başladığı an, --go gediş.
+   Bütün səhnə --out + --go qədər çəkir. --out dəyişəndə --rev və spokes faizlərinə də bax. */
+.intro {
+  --in: .7s; --rev: 1.2s; --out: 1.65s; --go: .55s;
+  --brake: cubic-bezier(.17, .84, .32, 1);
+  --gas: cubic-bezier(.6, .02, .85, .4);
+  display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  /* Toxunuşu yalnız çəhrayı lövhə tutur: o gedən kimi sayt işləyir, skriptlər hələ yüklənməsə də */
+  pointer-events: none;
+}
+:global(html[data-intro]) .intro { display: block; }
+
+.sheet { pointer-events: auto; position: absolute; inset: 0; display: grid; place-items: center; animation: sheet var(--go) var(--gas) var(--out) both; }
+/* Arxa kənarı maili kəsikdir, dalınca açıq çəhrayı zolaq gəlir */
+.sheet::before { content: ""; position: absolute; inset: 0 -15vh; background: var(--brand); box-shadow: -1.1rem 0 0 #ff6fa3; transform: skewX(-12deg); }
+@keyframes sheet { to { transform: translateX(calc(100% + 34vh)); } }
+
+.ride { --w: min(72vw, 540px); position: relative; width: var(--w); animation: ride-in var(--in) var(--brake) both; }
+@keyframes ride-in { from { transform: translateX(calc(-50vw - 60%)); } }
+
+/* Əyləcdə qabağa əyilir (qabaq təkərin üstündə), gedəndə qabaq təkər qalxır (arxa təkərin üstündə) */
+.lean { transform-origin: 16% 91%; animation: wheelie var(--go) ease-out var(--out) both; }
+.bike { display: block; width: 100%; height: auto; overflow: visible; fill: #fff; transform-origin: 84% 93%; animation: dive .95s ease-in-out both; }
+@keyframes wheelie { 45%, to { transform: rotate(-13deg); } }
+@keyframes dive { 0%, 20% { transform: rotate(-2deg); } 48% { transform: rotate(6deg); } 70% { transform: rotate(-1.2deg); } 86%, to { transform: none; } }
+
+.head { animation: nod .95s ease-in-out both; }
+@keyframes nod { 0%, 22% { transform: translateX(-10px); } 50% { transform: translateX(16px); } 74% { transform: translateX(-3px); } 90%, to { transform: none; } }
+
+.hole { fill: var(--brand); }
+.back, .spokes { animation: roll-in var(--in) var(--brake) both, roll-out var(--go) var(--gas) var(--out) forwards; }
+.back { transform-origin: 164px 314px; animation-duration: var(--in), calc(var(--out) + var(--go) - var(--rev)); animation-delay: 0s, var(--rev); }
+.spokes { fill: none; stroke: #fff; stroke-width: 12; transform-origin: 875px 308px; opacity: 0; animation-name: roll-in, roll-out, spokes; animation-duration: var(--in), var(--go), calc(var(--out) + var(--go)); animation-timing-function: var(--brake), var(--gas), linear; animation-delay: 0s, var(--out), 0s; animation-fill-mode: both, forwards, both; }
+@keyframes roll-in { from { transform: rotate(-1080deg); } }
+@keyframes roll-out { to { transform: rotate(1080deg); } }
+/* Qabaq təkərin milləri yalnız hərəkətdə görünür, dayananda loqo öz şəklindədir */
+@keyframes spokes { 0%, 17% { opacity: .85; } 29%, 75% { opacity: 0; } 84%, to { opacity: .85; } }
+
+.wind i { position: absolute; right: 88%; height: 5px; border-radius: 5px; background: linear-gradient(90deg, transparent, #fff); transform-origin: 100% 50%; animation: wind-in var(--in) ease-out both, wind-out var(--go) ease-in var(--out) forwards; }
+.wind i:nth-child(1) { top: 24%; width: 46%; right: 62%; }
+.wind i:nth-child(2) { top: 44%; width: 70%; right: 101%; }
+.wind i:nth-child(3) { top: 64%; width: 44%; right: 103%; }
+.wind i:nth-child(4) { top: 84%; width: 84%; right: 99%; }
+@keyframes wind-in { 0%, 25% { opacity: .75; transform: none; } to { opacity: 0; transform: scaleX(0); } }
+@keyframes wind-out { from { opacity: 0; transform: scaleX(0); } 40%, to { opacity: .75; transform: none; } }
+
+.smoke i { position: absolute; left: 6%; bottom: 3%; width: 11%; aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0; animation: smoke .6s ease-out .3s backwards; }
+.smoke i:nth-child(2) { width: 8%; animation-delay: .38s; }
+.smoke i:nth-child(3) { width: 14%; animation-delay: .46s; }
+@keyframes smoke { from { opacity: .55; transform: scale(.3); } to { opacity: 0; transform: translate(-170%, -45%) scale(1.5); } }
+
+/* Gedəndə: arxa təkər yerində fırlanır, tüstü yığılıb yola yayılır, motosiklet tərpənəndə geridə qalır.
+   --s ölçü, --x sola, --y yuxarı: hamısı loqonun eninə nisbətdə */
+.burn i { position: absolute; left: calc(13% - var(--s) * var(--w) / 2); bottom: calc(5% - var(--s) * var(--w) / 4); width: calc(var(--s) * var(--w)); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #fff 35%, rgb(255 255 255 / .6) 65%, transparent); opacity: 0; animation: burn .7s cubic-bezier(.2, .6, .4, 1) calc(var(--rev) + var(--n) * .028s) backwards; }
+.burn i:nth-child(1) { --n: 0; --s: 0.13; --x: 0.16; --y: 0.02; }
+.burn i:nth-child(2) { --n: 1; --s: 0.17; --x: 0.3; --y: 0.08; }
+.burn i:nth-child(3) { --n: 2; --s: 0.14; --x: 0.46; --y: 0.01; }
+.burn i:nth-child(4) { --n: 3; --s: 0.21; --x: 0.22; --y: 0.15; }
+.burn i:nth-child(5) { --n: 4; --s: 0.18; --x: 0.62; --y: 0.09; }
+.burn i:nth-child(6) { --n: 5; --s: 0.24; --x: 0.38; --y: 0.03; }
+.burn i:nth-child(7) { --n: 6; --s: 0.19; --x: 0.8; --y: 0.02; }
+.burn i:nth-child(8) { --n: 7; --s: 0.26; --x: 0.55; --y: 0.16; }
+.burn i:nth-child(9) { --n: 8; --s: 0.2; --x: 0.28; --y: 0.07; }
+.burn i:nth-child(10) { --n: 9; --s: 0.25; --x: 0.72; --y: 0.12; }
+.burn i:nth-child(11) { --n: 10; --s: 0.22; --x: 0.16; --y: 0.02; }
+.burn i:nth-child(12) { --n: 11; --s: 0.28; --x: 0.42; --y: 0.1; }
+@keyframes burn { from { opacity: 0; transform: scale(.25); } 15% { opacity: .9; } 60% { opacity: .6; } to { opacity: 0; transform: translate(calc(var(--x) * var(--w) * -1), calc(var(--y) * var(--w) * -1)) scale(1.6); } }

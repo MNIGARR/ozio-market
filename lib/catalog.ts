@@ -41,27 +41,28 @@ const photo = (key: string) => `/foods/${key}.webp`;
 /** Məkanın üz şəkli: kart üçün kiçik, səhifə üçün enli */
 export const cover = (v: Venue, big = false) => `/covers/${v.id}${big ? "" : "-s"}.webp`;
 
-export const tags: { id: string; name: string; kind: Kind; image: string }[] = [
-  { id: "burger", name: "Burger", kind: "restoran", image: photo("mcdonalds/bigmac") },
-  { id: "pizza", name: "Pizza", kind: "restoran", image: photo("pepperoni") },
-  { id: "toyuq", name: "Toyuq", kind: "restoran", image: photo("toyuq-file") },
-  { id: "doner", name: "Dönər və kabab", kind: "restoran", image: photo("lule2") },
-  { id: "milli", name: "Milli mətbəx", kind: "restoran", image: photo("plov") },
-  { id: "kofe", name: "Kofe", kind: "restoran", image: photo("kapucino") },
-  { id: "desert", name: "Desert", kind: "restoran", image: photo("donat") },
-  { id: "susi", name: "Suşi", kind: "restoran", image: photo("sushi-set") },
-  { id: "dunya", name: "Dünya mətbəxi", kind: "restoran", image: photo("tako") },
-  { id: "saglam", name: "Sağlam", kind: "restoran", image: photo("yunan") },
-  { id: "supermarket", name: "Supermarket", kind: "magaza", image: photo("supermarket") },
-  { id: "kosmetika", name: "Kosmetika", kind: "magaza", image: photo("kosmetika") },
-  { id: "elektronika", name: "Elektronika", kind: "magaza", image: photo("ispace/ipad-air") },
-  { id: "ev", name: "Ev və mebel", kind: "magaza", image: photo("lampa-masa") },
-  { id: "idman", name: "İdman", kind: "magaza", image: photo("basketbol") },
-  { id: "usaq", name: "Oyuncaq", kind: "magaza", image: photo("ayi") },
-  { id: "heyvan", name: "Ev heyvanları", kind: "magaza", image: photo("it-biskvit") },
-  { id: "kitab", name: "Kitab və dəftərxana", kind: "magaza", image: photo("rengli-mum") },
-  { id: "gul", name: "Gül", kind: "magaza", image: photo("qizilgul2") },
-  { id: "dukan", name: "Ərzaq dükanları", kind: "magaza", image: photo("mozzarella") },
+/** İkon: public/icons/{id}.webp */
+export const tags: { id: string; name: string; kind: Kind }[] = [
+  { id: "burger", name: "Burger", kind: "restoran" },
+  { id: "pizza", name: "Pizza", kind: "restoran" },
+  { id: "toyuq", name: "Toyuq", kind: "restoran" },
+  { id: "doner", name: "Dönər və kabab", kind: "restoran" },
+  { id: "milli", name: "Milli mətbəx", kind: "restoran" },
+  { id: "kofe", name: "Kofe", kind: "restoran" },
+  { id: "desert", name: "Desert", kind: "restoran" },
+  { id: "susi", name: "Suşi", kind: "restoran" },
+  { id: "dunya", name: "Dünya mətbəxi", kind: "restoran" },
+  { id: "saglam", name: "Sağlam", kind: "restoran" },
+  { id: "supermarket", name: "Supermarket", kind: "magaza" },
+  { id: "kosmetika", name: "Kosmetika", kind: "magaza" },
+  { id: "elektronika", name: "Elektronika", kind: "magaza" },
+  { id: "ev", name: "Ev və mebel", kind: "magaza" },
+  { id: "idman", name: "İdman", kind: "magaza" },
+  { id: "usaq", name: "Oyuncaq", kind: "magaza" },
+  { id: "heyvan", name: "Ev heyvanları", kind: "magaza" },
+  { id: "kitab", name: "Kitab və dəftərxana", kind: "magaza" },
+  { id: "gul", name: "Gül", kind: "magaza" },
+  { id: "dukan", name: "Ərzaq dükanları", kind: "magaza" },
 ];
 
 type Row = [id: string, name: string, tags: string, text: string, color: string, rate: number, time: [number, number], fee: number, min: number, freeFrom: number, hours: [number, number], more?: Partial<Venue>];

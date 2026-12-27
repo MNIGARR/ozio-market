@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <div className={shop.page}>
       <h1>Şəkillərin müəllifləri</h1>
-      <p className={css.lead}>Aşağıdakı şəkillər Wikimedia Commons-dandır, kəsilib, ölçüsü, bəzilərinin fonu və işığı dəyişdirilib. McDonald’s, Papa Johns və iSpace məhsullarının şəkilləri həmin markalara, marka adları və loqolar öz sahiblərinə məxsusdur, burada yalnız təqdimat üçün göstərilir.</p>
+      <p className={css.lead}>Aşağıdakı şəkillər Wikimedia Commons-dandır, kəsilib, ölçüsü, bəzilərinin fonu və işığı dəyişdirilib. McDonald’s, Papa Johns və iSpace məhsullarının şəkilləri həmin markalara, marka adları və loqolar öz sahiblərinə məxsusdur, burada yalnız təqdimat üçün göstərilir. Kateqoriya ikonlarının bir hissəsi Microsoft Fluent Emoji dəstindəndir, <a href="/icons/LICENSE.txt">MIT lisenziyası</a> ilə.</p>
       <ul className={css.credits}>
         {Object.entries(photos).map(([id, p]) => (
           <li key={id}>

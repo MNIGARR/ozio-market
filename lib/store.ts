@@ -24,9 +24,11 @@ type State = {
   accounts: Account[];
   /** Daxil olmuş hesabın id-si, boşdursa qonaqdır */
   user: string;
+  /** Gözləmə oyununun rekordu, metrlə */
+  farthest: number;
 };
 const KEY = "ozio-magaza";
-const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], parcels: [], accounts: [], user: "" };
+const EMPTY: State = { ready: false, lines: [], addresses: [], address: "", name: "", phone: "", coupon: "", orders: [], parcels: [], accounts: [], user: "", farthest: 0 };
 
 let state = EMPTY;
 const listeners = new Set<() => void>();
@@ -66,6 +68,7 @@ function read(): State {
     parcels: list(saved.parcels).filter((p) => str(p.no) && sizeOf(p.size) && typeof p.price === "number").map((p) => ({ ...p, from: end(p.from), to: end(p.to) })),
     accounts,
     user: accounts.some((a) => a.id === saved.user) ? saved.user : "",
+    farthest: Number.isInteger(saved.farthest) && saved.farthest > 0 ? saved.farthest : 0,
   };
 }
 
@@ -131,6 +134,9 @@ export function removeAddress(id: string) {
 export function saveContact(name: string, phone: string) {
   const { accounts, user } = snapshot();
   set({ name, phone, accounts: accounts.map((a) => (a.id === user ? { ...a, name, phone } : a)) });
+}
+export function saveFarthest(farthest: number) {
+  if (farthest > snapshot().farthest) set({ farthest });
 }
 export const pickCoupon = (coupon: string) => set({ coupon });
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tags, venues, type Kind } from "@/lib/catalog";
 import { isOpen } from "@/lib/order";
 import { useNow } from "@/lib/store";
-import { Icon, Toggle } from "./ui";
+import { Toggle } from "./ui";
 import VenueCard from "./VenueCard";
 import css from "./Shop.module.css";
 import ui from "./ui.module.css";
@@ -35,9 +35,9 @@ export default function VenueList({ kind, title, tag: first }: { kind: Kind; tit
       <h1>{title}</h1>
       <div className={css.filters}>
         <div role="group" aria-label="Növ" className={css.kinds}>
-          <button type="button" className={css.kind} aria-pressed={!tag} onClick={() => setTag("")}><i><Icon name={kind === "restoran" ? "fork" : "store"} /></i>Hamısı</button>
+          <button type="button" className={css.kind} aria-pressed={!tag} onClick={() => setTag("")}><img src={`/icons/hamisi-${kind}.webp`} alt="" width={144} height={144} />Hamısı</button>
           {own.map((t) => (
-            <button key={t.id} type="button" className={css.kind} aria-pressed={tag === t.id} onClick={() => setTag(t.id)}><i><img src={t.image} alt="" width={480} height={360} /></i>{t.name}</button>
+            <button key={t.id} type="button" className={css.kind} aria-pressed={tag === t.id} onClick={() => setTag(t.id)}><img src={`/icons/${t.id}.webp`} alt="" width={144} height={144} />{t.name}</button>
           ))}
         </div>
         <div className={css.tools}>
