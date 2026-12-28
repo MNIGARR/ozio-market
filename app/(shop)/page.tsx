@@ -1,7 +1,10 @@
 import Link from "next/link";
 import ProductCard from "@/components/shop/ProductCard";
 import Rail, { VenueRail } from "@/components/shop/Rail";
-import Services from "@/components/shop/Services";
+import RecipeCard from "@/components/shop/RecipeCard";
+import recipeCss from "@/components/shop/Recipes.module.css";
+import { recipes } from "@/lib/recipes";
+import HomeHero from "@/components/shop/HomeHero";
 import VenueLogo from "@/components/shop/VenueLogo";
 import css from "@/components/shop/Home.module.css";
 import shop from "@/components/shop/Shop.module.css";
@@ -21,7 +24,7 @@ export default function Home() {
   const sale = pick("mcdonalds ispace papa-johns adidas starbucks market tiflis sephora baskin decathlon samfi ikea bombey gul").flatMap((v) => catalog.filter((p) => p.venue === v.id && p.was && !p.out).slice(0, 1));
   return (
     <div className={shop.page}>
-      <Services />
+      <div><HomeHero /></div>
 
       <Rail title="Nə axtarırsınız?" size="small">
         {kinds.map((id) => tags.find((t) => t.id === id)!).map((t) => (
@@ -35,6 +38,12 @@ export default function Home() {
       <VenueRail title="Ən tez çatanlar" venues={fastest} />
       <VenueRail title="Soyuducunu doldurun" href="/magazalar?nov=supermarket" venues={tagged("supermarket", "dukan")} />
       <Rail title="Bu gün endirimdə">{sale.map((p) => <ProductCard key={p.id} product={p} view="tile" showVenue />)}</Rail>
+      <section>
+        <div className={shop.title}><h2>Bu gün nə bişirək?</h2><Link href="/reseptler" className={recipeCss.read}>Bütün reseptlər →</Link></div>
+        <ul className={`${recipeCss.grid} ${recipeCss.homeGrid}`}>
+          {[...recipes.filter(r => r.trend), recipes[0]].map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}
+        </ul>
+      </section>
       <VenueRail title="Burger, toyuq, pizza" href="/restoranlar" venues={pick("mcdonalds papa-johns kfc burger-king dominos subway pizza-hut burgerxana pizza-evi xirt")} />
       <VenueRail title="Yeməkdən başqa hər şey" href="/magazalar" venues={pick("ispace sephora ikea adidas pence gul oyuncaq decathlon loccitane vereq")} />
       <VenueRail title="Kofe və şirniyyat" href="/restoranlar?nov=desert" venues={byRate(tagged("kofe", "desert"))} />

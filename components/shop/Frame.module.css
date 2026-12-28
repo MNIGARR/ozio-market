@@ -7,6 +7,7 @@
 .logo img { display: block; width: auto; height: 44px; filter: var(--logo); }
 .bar .logo { margin-right: .5rem; }
 .bar .search { flex: 1; }
+.searchSubmit { display: grid; place-items: center; flex: none; width: 32px; height: 40px; }
 
 /* Başlıqdakı düymələr: hamısı 44px hündürlükdə, eyni çərçivədə. Yalnız səbət doludur. */
 .address, .orders { flex: none; display: flex; align-items: center; gap: .45rem; min-width: 0; height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--sheet); font-weight: 600; text-align: left; text-decoration: none; }
@@ -20,7 +21,7 @@
 :global([data-theme=dark]) .theme svg:first-child, :global(html:not([data-theme=dark])) .theme svg:last-child { display: none; }
 .basket { flex: none; display: flex; align-items: center; gap: .5rem; height: 44px; padding: 0 1.2rem; border-radius: var(--r-pill); background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .basket:hover { background: var(--brand-deep); }
-.nav { display: flex; gap: 1.8rem; }
+.nav { display: flex; gap: 1.8rem; overflow-x: auto; scrollbar-width: thin; }
 .nav a { display: inline-flex; align-items: center; min-height: 42px; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nav a:hover { color: var(--brand-ink); }
 .nav a[aria-current] { border-color: var(--brand); color: var(--brand-ink); }
@@ -54,7 +55,9 @@
   .bar .search { grid-column: 1 / 4; grid-row: 2; height: 44px; }
   .theme { grid-column: 4; grid-row: 2; }
   .basket { grid-column: 3 / -1; justify-content: center; padding: 0 .85rem; }
-  .nav, .bar .me, .orders { display: none; }
+  .nav { gap: 1rem; overflow-x: auto; scrollbar-width: none; }
+  .nav a { min-height: 40px; font-size: .88rem; }
+  .bar .me, .orders { display: none; }
   .foot > div { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 2.2rem 7rem; }
   .foot li a { min-height: 44px; }
   .tabs { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--sheet); color: var(--plum-soft); border-top: 1px solid var(--line); }

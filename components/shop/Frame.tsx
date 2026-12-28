@@ -2,8 +2,8 @@
 
 import Form from "next/form";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, createContext, useContext, useState } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { productOf, venues } from "@/lib/catalog";
 import { addressText, money, totalsOf } from "@/lib/order";
 import { ozio, social } from "@/lib/site";
@@ -23,6 +23,7 @@ const sections = [
   { href: "/", name: "Kəşf et" },
   { href: "/restoranlar", name: "Restoranlar" },
   { href: "/magazalar", name: "Mağazalar" },
+  { href: "/reseptler", name: "Reseptlər" },
   { href: "/kuryer", name: "Kuryer" },
   { href: "/kupon", name: "Kuponlar" },
   { href: "/plus", name: "OZİO Plus" },
@@ -38,10 +39,25 @@ const tabs = [
   { href: "/profil", name: "Profil", icon: "user" },
 ] as const;
 
-const SearchInput = ({ value = "" }: { value?: string }) => (
-  <input key={value} type="search" name="q" defaultValue={value} placeholder="Məkan və ya məhsul axtar" aria-label="Axtarış" enterKeyHint="search" />
-);
-const SearchValue = () => <SearchInput value={useSearchParams().get("q") ?? ""} />;
+/** Suspense içində input dəyişdirilmir: hidratasiya başlamamış yazılan sorğu da qalır. */
+function SearchInput() {
+  const ref = useRef<HTMLInputElement>(null);
+  const path = usePathname();
+  useEffect(() => {
+    const sync = () => {
+      const input = ref.current;
+      if (!input || document.activeElement === input) return;
+      const query = new URLSearchParams(location.search).get("q");
+      if (query !== null) input.value = query;
+      else if (path !== "/axtar") input.value = "";
+    };
+    // Fokuslanmış və ya ilk HTML-də yazılmış mətnin üstündən yazma.
+    if (!ref.current?.value || path === "/axtar") sync();
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, [path]);
+  return <input ref={ref} type="search" name="q" placeholder="Məkan, məhsul və ya resept axtar" aria-label="Axtarış" enterKeyHint="search" />;
+}
 
 /** Bütün mağaza səhifələrinin ortaq hissəsi: başlıq, axtarış, pəncərələr, footer */
 export default function Frame({ children }: { children: React.ReactNode }) {
@@ -56,7 +72,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
   const sum = totals.reduce((n, t) => n + t.items, 0);
   const place = addresses.find((a) => a.id === address);
   const item = productOf(product);
-  const at = (href: string) => (path === href ? "page" : undefined);
+  const at = (href: string) => ((path === href || (href !== "/" && path.startsWith(href + "/"))) ? "page" : undefined);
   // Hesaba girməyibsə, profil düyməsi giriş pəncərəsini açır. Yeni vərəqdə açılanda bunu profil səhifəsi özü soruşur.
   const guest = !user && path !== "/profil";
   const profile = {
@@ -79,8 +95,8 @@ export default function Frame({ children }: { children: React.ReactNode }) {
             <Icon name="pin" /><span>{place ? addressText(place) : "Ünvan əlavə et"}</span>
           </button>
           <Form action="/axtar" className={`${ui.search} ${css.search}`} role="search">
-            <Icon name="search" />
-            <Suspense fallback={<SearchInput />}><SearchValue /></Suspense>
+            <button type="submit" className={css.searchSubmit} aria-label="Axtar"><Icon name="search" /></button>
+            <SearchInput />
           </Form>
           <Link href="/sifarisler" className={css.orders} aria-current={at("/sifarisler")} aria-label="Sifarişlər" title="Sifarişlər"><Icon name="receipt" /><span>Sifarişlər</span></Link>
           <ThemeToggle />
