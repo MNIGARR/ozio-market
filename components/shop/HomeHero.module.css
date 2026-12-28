@@ -1,0 +1,66 @@
+.hero {
+  --mx: 0; --my: 0;
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(460px, 46vw, 620px); border-radius: var(--r-l);
+  background: var(--bg); color: var(--ink); touch-action: pan-y;
+  display: grid; align-items: center; padding: clamp(32px, 5vw, 76px) clamp(28px, 5.5vw, 86px) 105px;
+}
+.world { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; animation: reveal .7s ease-out both; }
+.backlight { position:absolute; inset:0; background:radial-gradient(ellipse at 75% 42%,var(--light) 0%,var(--bg) 66%); }
+.ring { position:absolute; right:4%; top:8%; width:56%; aspect-ratio:1; border-radius:50%; border:1px solid rgb(255 255 255 / .12); box-shadow:0 0 0 40px rgb(255 255 255 / .035),0 0 0 80px rgb(255 255 255 / .025); transform: translate(calc(var(--mx) * 16px),calc(var(--my) * 12px)); }
+.visual { position:absolute; inset:2% 1% 10% 43%; }
+.main { position:absolute; top:50%; left:50%; width:74%; height:77%; object-fit:contain; z-index:2; translate:-50% -50%; filter:drop-shadow(0 25px 25px rgb(30 0 14 / .34)); animation: arrive .8s cubic-bezier(.15,.86,.28,1.1) both; }
+.main[data-scene=ozio] { width:66%; height:79%; }
+.main[data-scene=market] { width:60%; height:61%; top:54%; }
+.main[data-scene=shop] { width:53%; height:73%; transform:rotate(-8deg); }
+.main[data-scene=courier] { width:84%; height:70%; }
+.part { position:absolute; left:var(--x); top:var(--y); width:var(--size); height:var(--size); z-index:1; transform:translate(calc(-50% + var(--mx) * 36px),calc(-50% + var(--my) * 28px)); transition:transform .45s ease-out; }
+.part[data-front] { z-index:3; }
+.part img { width:100%;height:100%;object-fit:contain;rotate:var(--rotation); filter:drop-shadow(0 12px 11px rgb(22 3 20 / .26)); animation: float 5.4s ease-in-out calc(var(--i) * -.74s) infinite; }
+.copy { z-index:2; width:min(46%, 610px); animation: copy .65s cubic-bezier(.16,.8,.24,1) both; }
+.hero .title { font-family:var(--display),serif; font-size:clamp(3.3rem,6vw,6.6rem); line-height:.99; letter-spacing:-.035em; text-wrap:balance; }
+.copy p { max-width:31ch; margin:1.35rem 0 1.8rem; font-size:clamp(1rem,1.48vw,1.3rem); font-weight:500; line-height:1.5; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:52px; padding:0 1.25rem; border-radius:999px; font-weight:700; text-decoration:none; font-size:1rem; }
+.primary { background:var(--ink); color:var(--bg); }
+.secondary { border:1px solid currentColor; }
+.primary:hover,.secondary:hover { filter:brightness(.92); }
+.controls { position:absolute; bottom:22px; left:clamp(16px,3vw,48px); right:clamp(16px,3vw,48px); display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:20px; background:rgb(0 0 0 / .18); z-index:3; }
+.pause { flex:none; width:44px; height:44px; border:1px solid rgb(255 255 255 / .55); border-radius:50%; font-size:1rem; font-weight:800; display:grid; place-items:center; }
+.pause svg { width:20px; height:20px; fill:currentColor; }
+.pause:disabled { opacity:.6; cursor:default; }
+.tabs { display:grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap:clamp(4px,1.6vw,18px); flex:1; }
+.tabs button { min-height:44px; display:grid; align-content:center; justify-items:stretch; gap:7px; padding:3px 6px; text-align:left; font-size:clamp(.8rem,1.25vw,1.02rem); font-weight:600; white-space:nowrap; opacity:.78; }
+.tabs button[aria-current] { opacity:1; font-weight:800; }
+.track { height:3px; border-radius:4px; overflow:hidden; background:rgb(255 255 255 / .24); }
+.track i { display:block; height:100%; background:var(--ink); transform-origin:left; animation: timer var(--duration) linear both paused; }
+.hero[data-playing] .track i { animation-play-state:running; }
+.hero[data-still] .part img { animation-play-state:paused; }
+@keyframes timer { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes reveal { from { opacity:.75; clip-path:circle(12% at 74% 50%); } to { opacity:1; clip-path:circle(145% at 74% 50%); } }
+@keyframes arrive { from { opacity:0; scale:.68; rotate:7deg; } to { opacity:1; scale:1; rotate:0deg; } }
+@keyframes copy { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes float { 0%,100% { transform:translateY(-6px) rotate(-2deg); } 50% { transform:translateY(10px) rotate(3deg); } }
+@media(max-width:1000px) { .hero { min-height:460px; padding-inline:34px; } .hero .title { font-size:clamp(3rem,6.3vw,5rem); } .copy { width:49%; } }
+@media(max-width:760px) {
+  .hero { display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; min-height:0; padding: 215px 20px 77px; }
+  .visual { inset:0 2% auto; height:210px; }
+  .main { height:76%; width:68%; }
+  .ring { right:6%; left:6%; top:-7%; width:88%; }
+  .backlight { background:radial-gradient(ellipse at 50% 22%,var(--light),var(--bg) 65%); }
+  .copy { width:100%; }
+  .hero .title { font-size:clamp(2.5rem,10.9vw,4.1rem); text-wrap:balance; }
+  .copy p { margin:.65rem 0 1rem; max-width:37ch; }
+  .primary,.secondary { min-height:44px; font-size:.86rem; padding:0 .7rem; text-align:center; }
+  .actions:has(.secondary) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .primary svg { width:16px; flex:none; }
+  .controls { bottom:12px; left:10px; right:10px; padding:7px; gap:6px; }
+  .pause { width:40px; height:40px; }
+  .tabs { gap:2px; overflow-x:auto; grid-template-columns:repeat(5,minmax(max-content,1fr)); }
+  .tabs button { font-size:.72rem; padding-inline:4px; gap:5px; }
+}
+@media(max-width:380px) { .hero { padding:180px 16px 72px; } .visual { height:177px; } .copy p { font-size:.95rem; } .hero .title { font-size:2.35rem; } .actions { gap:7px; } .tabs button { font-size:.68rem; padding-inline:3px; } }
+@media(prefers-reduced-motion:reduce) { .hero * { animation:none!important; transition:none!important; } .track i { transform:scaleX(1); } }
+.hero:has(.actions a:hover) .track i,
+:global(html:has(dialog[open])) .hero .track i,
+:global(html:has(dialog[open])) .hero .part img { animation-play-state:paused; }
