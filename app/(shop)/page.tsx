@@ -1,11 +1,14 @@
 import Link from "next/link";
 import ProductCard from "@/components/shop/ProductCard";
 import Rail, { VenueRail } from "@/components/shop/Rail";
+import RecipeCard from "@/components/shop/RecipeCard";
+import recipeCss from "@/components/shop/Recipes.module.css";
 import Services from "@/components/shop/Services";
 import VenueLogo from "@/components/shop/VenueLogo";
 import css from "@/components/shop/Home.module.css";
 import shop from "@/components/shop/Shop.module.css";
 import { catalog, tags, venueOf, venues, type Venue } from "@/lib/catalog";
+import { recipes } from "@/lib/recipes";
 
 /** Qarışıq sıra: restoran da, mağaza da ilk baxışdan görünsün */
 const kinds = "supermarket burger pizza kofe elektronika doner kosmetika susi gul desert heyvan milli usaq toyuq idman dunya ev saglam kitab dukan".split(" ");
@@ -35,6 +38,12 @@ export default function Home() {
       <VenueRail title="Ən tez çatanlar" venues={fastest} />
       <VenueRail title="Soyuducunu doldurun" href="/magazalar?nov=supermarket" venues={tagged("supermarket", "dukan")} />
       <Rail title="Bu gün endirimdə">{sale.map((p) => <ProductCard key={p.id} product={p} view="tile" showVenue />)}</Rail>
+      <section>
+        <div className={shop.title}><h2>Bu gün nə bişirək?</h2><Link href="/reseptler" className={recipeCss.read}>Bütün reseptlər →</Link></div>
+        <ul className={`${recipeCss.grid} ${recipeCss.homeGrid}`}>
+          {[...recipes.filter(r => r.trend), recipes[0]].map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}
+        </ul>
+      </section>
       <VenueRail title="Burger, toyuq, pizza" href="/restoranlar" venues={pick("mcdonalds papa-johns kfc burger-king dominos subway pizza-hut burgerxana pizza-evi xirt")} />
       <VenueRail title="Yeməkdən başqa hər şey" href="/magazalar" venues={pick("ispace sephora ikea adidas pence gul oyuncaq decathlon loccitane vereq")} />
       <VenueRail title="Kofe və şirniyyat" href="/restoranlar?nov=desert" venues={byRate(tagged("kofe", "desert"))} />

@@ -84,7 +84,7 @@ const restaurants: Row[] = [
   ["baskin", "Baskin-Robbins", "desert", "Dondurma, sorbet, dondurma tortu", "#e0218a", 4.7, [20, 30], 1.9, 6, 25, [10, 24], G],
   ["saurma-n1", "Şaurma №1", "doner pizza", "Şaurma, lahmacun, pide, pizza", "#f39200", 4.7, [15, 25], 1, 5, 20, [0, 24], { ...O, photos: true }],
   ["samfi", "Şam-Fi", "doner dunya", "İskəndər, lahmacun, künəfə", "#1f7fc4", 4.6, [25, 35], 1.5, 8, 30, [10, 24], O],
-  ["coffeein", "Coffeein", "kofe", "Kofe, smuzi, səhər yeməyi", "#12a08a", 4.6, [15, 25], 1.5, 6, 25, [8, 24], O],
+  ["coffeemania", "Coffeemania", "kofe burger pizza saglam desert", "Kofe, burger, pizza, pasta, steyk", "#8c0c04", 4.7, [25, 35], 2, 8, 30, [8, 24], { logo: true, photos: true }],
   ["azcake", "Azcake", "desert", "Tort, medovik, Napoleon", "#b98d4f", 4.7, [30, 45], 2.5, 10, 40, [9, 23], O],
   ["pizza-evi", "Pizza evi", "pizza", "Pizza, lazanya, salat", "#b9151b", 4.5, [30, 40], 2.5, 10, 35, [10, 24]],
   ["burgerxana", "Burgerxana", "burger", "Burger, sendviç, fri", "#8a4b08", 4.4, [25, 35], 2, 8, 30, [11, 24]],

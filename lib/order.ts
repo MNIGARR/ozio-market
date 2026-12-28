@@ -85,7 +85,7 @@ const baku = (at: number) => new Date(at + 4 * HOUR);
 const clock = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const minutesNow = (at: number) => baku(at).getUTCHours() * 60 + baku(at).getUTCMinutes();
 
-/** İş saatı və gəlmə müddəti olan hər şey: məkan və ya kuryer */
+/** İş saatı və gəlmə müddəti olan məkan */
 export type Hours = Pick<Venue, "hours" | "time">;
 
 export function isOpen(venue: Hours, at: number) {
@@ -122,8 +122,8 @@ export const addressText = (a: Address) => [a.street, a.flat && `mənzil ${a.fla
 
 export const steps = ["qebul", "hazirlanir", "yolda", "catdirildi"] as const;
 export type Status = (typeof steps)[number] | "legv";
-export const statusText = (status: Status, kind: Kind | "kuryer") =>
-  ({ qebul: "Qəbul edildi", hazirlanir: { restoran: "Hazırlanır", magaza: "Yığılır", kuryer: "Kuryer götürməyə gəlir" }[kind], yolda: kind === "kuryer" ? "Götürüldü, yoldadır" : "Kuryer yoldadır", catdirildi: "Çatdırıldı", legv: "Ləğv edildi" })[status];
+export const statusText = (status: Status, kind: Kind) =>
+  ({ qebul: "Qəbul edildi", hazirlanir: { restoran: "Hazırlanır", magaza: "Yığılır" }[kind], yolda: "Kuryer yoldadır", catdirildi: "Çatdırıldı", legv: "Ləğv edildi" })[status];
 
 /** Müştəri hələ gözləyir */
 export const waiting = (status: Status) => status !== "catdirildi" && status !== "legv";

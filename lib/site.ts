@@ -39,7 +39,6 @@ export const references: { id: string; name: string; dark?: boolean }[] = [
   { id: "bolt", name: "Bolt" },
   { id: "by-ruslan", name: "By Ruslan" },
   { id: "coca-cola", name: "Coca-Cola" },
-  { id: "coffeein", name: "Coffeein" },
   { id: "ellab", name: "Ellab" },
   { id: "grandmart", name: "Grandmart" },
   { id: "megastore", name: "Megastore" },

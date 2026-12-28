@@ -45,7 +45,8 @@
 
 @media (max-width: 1180px) { .orders span { display: none; } .orders { width: 44px; padding: 0; justify-content: center; } }
 @media (max-width: 1000px) { .address { max-width: 11rem; } .nav { gap: 1.2rem; } .foot > div { grid-template-columns: auto auto; } }
-@media (max-width: 860px) { .nav { gap: .8rem; } }
+@media (max-width: 920px) { .nav { gap: .8rem; } }
+@media (max-width: 860px) { .nav { gap: .7rem; font-size: .87rem; } }
 @media (max-width: 760px) {
   .bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 44px; gap: .5rem .6rem; height: auto; padding-block: .6rem; }
   .bar .logo { margin-right: 0; }

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import css from "./Services.module.css";
 
-/* Ana səhifədəki dörd xidmətin səhnəsi. Hər əşya öz (0,0) nöqtəsinin ətrafında çəkilib,
+/* Ana səhifədəki üç xidmətin səhnəsi. Hər əşya öz (0,0) nöqtəsinin ətrafında çəkilib,
    ona görə CSS-dəki fırlanma və böyümə əlavə ayar istəmir. Hərəkətlər Services.module.css-dədir. */
 
 const ink = "#231942";
@@ -214,12 +214,12 @@ export const FarmScene = () => (
   </Scene>
 );
 
-/* 4. Çatdırılma -------------------------------------------------------------- */
+/* Gözləmə oyununun skuteri --------------------------------------------------- */
 
 const Wheel = ({ x }: { x: number }) => (
   <At x={x} y={352}><g data-axle>
     <circle r="37" fill="#2b2647" /><circle r="23" fill="#e8ecf7" />
-    <g className={css.spin} data-wheel><path d="M0-22V22M-19-11L19 11M-19 11L19-11" stroke="#8d95b8" /></g><circle r="7" fill="#fff" />
+    <g data-wheel><path d="M0-22V22M-19-11L19 11M-19 11L19-11" stroke="#8d95b8" /></g><circle r="7" fill="#fff" />
   </g></At>
 );
 /** Evlər 520 vahiddən bir təkrarlanır, ona görə dövrə tikişsizdir */
@@ -228,10 +228,10 @@ export const houses = "M0 392V290H56V252H112V392M112 392V310H168V230L204 204 240
 const Scooter = () => (
   <>
     <Wheel x={150} /><Wheel x={354} />
-    <g className={css.bob}>
+    <g>
       {/* çanta */}
       <path d="M96 246H168V258H96Z" fill="#5b628c" />
-      <g className={css.box}><rect x="52" y="136" width="118" height="112" rx="13" fill={brand} /><path d="M146 138H157Q170 138 170 150V234Q170 247 157 247H146Z" fill="#8f0a3c" stroke="none" /><path d="M54 164H168" /><rect x="96" y="156" width="30" height="16" rx="4" fill="#ffd23f" />
+      <g><rect x="52" y="136" width="118" height="112" rx="13" fill={brand} /><path d="M146 138H157Q170 138 170 150V234Q170 247 157 247H146Z" fill="#8f0a3c" stroke="none" /><path d="M54 164H168" /><rect x="96" y="156" width="30" height="16" rx="4" fill="#ffd23f" />
         <text x="100" y="217" textAnchor="middle" fill="#fff" stroke="none" fontSize="31" fontWeight="800" letterSpacing="-1">OZİO</text></g>
       {/* skuter */}
       <Limb d="M326 232L354 350" w={11} fill="#c9d0e6" />
@@ -246,13 +246,13 @@ const Scooter = () => (
       <path d="M318 174L330 150" /><ellipse cx="334" cy="144" rx="9" ry="12" fill="#e8ecf7" />
       <path d="M336 212Q360 210 360 228T336 244Z" fill="#ffe27a" />
       {/* kuryer */}
-      <g className={css.rider}>
+      <g>
         <Limb d="M194 236Q258 220 266 252L262 318" w={30} fill="#2f3a80" />
         <path d="M244 318H280Q300 322 302 338H244Z" fill="#fff" /><path d="M244 338H302" strokeWidth="6" />
         <path d="M168 248C160 206 174 170 204 160 230 154 246 172 242 196L230 248Q198 260 168 248Z" fill="#ffc42e" /><path d="M176 226Q204 236 234 226" stroke="#fff" strokeWidth="7" />
         <path d="M210 150H238V170Q222 178 210 166Z" fill="#eab389" />
         <path d="M206 116H262C270 130 266 156 240 160 218 160 206 144 206 116Z" fill="#f8c9a0" />
-        <path d="M262 124Q272 132 262 136" fill="#f8c9a0" /><g className={css.blink}><circle cx="251" cy="125" r="4" fill={ink} stroke="none" /></g><path d="M242 143Q252 148 257 140" /><path d="M245 114Q251 110 256 113" />
+        <path d="M262 124Q272 132 262 136" fill="#f8c9a0" /><g><circle cx="251" cy="125" r="4" fill={ink} stroke="none" /></g><path d="M242 143Q252 148 257 140" /><path d="M245 114Q251 110 256 113" />
         <path d="M194 122C188 78 222 62 246 70 270 76 276 98 274 112L236 114C230 124 232 140 224 148 206 150 196 140 194 122Z" fill="#fff" /><path d="M212 80C226 68 250 70 262 84L270 98 206 100Z" fill="#ff4f87" stroke="none" /><path d="M236 114L284 110 288 118 240 122Z" fill="#2b2647" />
         <path d="M226 148Q232 160 244 160" strokeWidth="4" />
         <Limb d="M212 190Q232 228 262 214L300 188" w={22} fill="#ffc42e" /><path d="M216 196Q234 226 260 214" stroke="#e09a10" strokeWidth="4" />
@@ -264,32 +264,3 @@ const Scooter = () => (
 
 /** Gözləmə oyunu üçün: kuryer tək */
 export const Rider = ({ className }: { className: string }) => <svg className={className} viewBox="48 58 356 334" aria-hidden="true"><Ink><Scooter /></Ink></svg>;
-
-export const RideScene = () => (
-  <Scene>
-    <g className={css.city} fill="#fff" fillOpacity=".16" stroke="none">{[-1, 0, 1, 2].map((k) => <path key={k} transform={`translate(${k * 520} 0)`} d={houses} />)}</g>
-    {[[-6, 262, 0], [300, 28, 1], [500, 262, 2]].map(([x, y, i]) => <At key={i} x={x} y={y}><path className={css.cloud} style={vars({ "--i": i })} d="M-44 16Q-58 14-54 0-48-12-34-8-28-28-6-24 10-32 22-14 42-18 46 0 48 16 34 16Z" fill="#fff" fillOpacity=".55" stroke="none" /></At>)}
-    <path d="M-700 392H1300V620H-700Z" fill="#0b2f66" fillOpacity=".38" stroke="none" />
-    <g className={css.road}><path d="M-700 410H2900" stroke="#fff" strokeOpacity=".75" strokeWidth="6" strokeDasharray="44 36" /></g>
-
-    {/* xəritə: marşrut çəkilir, nişan düşür */}
-    <At x={424} y={126} r={5}>
-      <rect x="-84" y="-96" width="168" height="196" rx="20" fill="#0b2f66" fillOpacity=".25" stroke="none" transform="translate(6 9)" />
-      <rect x="-84" y="-96" width="168" height="196" rx="20" fill="#f3f8ff" />
-      <path d="M-82-40H82M-82 22H82M-34-94V98M34-94V98M-82 78L82-78" stroke="#cddcf2" strokeWidth="9" strokeLinecap="butt" />
-      <rect x="-70" y="-84" width="26" height="32" rx="5" fill="#c4ecc4" stroke="none" /><rect x="44" y="34" width="28" height="36" rx="5" fill="#c4ecc4" stroke="none" />
-      {/* xətt dörd düz hissədən uzanır */}
-      {[[-58, 78, "M0 0V-56", css.leg1], [-58, 22, "M0 0H24", css.leg2], [-34, 22, "M0 0V-62", css.leg3], [-34, -40, "M0 0H68", css.leg4]].map(([x, y, d, leg]) => <At key={d} x={+x} y={+y}><path className={`${css.leg} ${leg}`} d={`${d}`} stroke={brand} strokeWidth="8" /></At>)}
-      <circle cx="-58" cy="78" r="8" fill="#fff" />
-      <At x={34} y={-40}><ellipse className={css.pulse} rx="24" ry="12" stroke={brand} strokeWidth="5" /><g className={css.pin}><path d="M0 0C-8-14-24-24-24-42A24 24 0 0 1 24-42C24-24 8-14 0 0Z" fill="#ff3d7f" /><circle cy="-42" r="9" fill="#fff" /></g></At>
-    </At>
-
-    {[[268, 0], [300, 2], [334, 1]].map(([y, i]) => <At key={y} x={30} y={y}><path className={css.gust} style={vars({ "--i": i })} d="M-60 0H20" stroke="#fff" strokeWidth="6" /></At>)}
-    {[0, 1, 2].map((i) => <At key={i} x={70} y={362}><circle className={css.puff} style={vars({ "--i": i })} r="13" fill="#fff" fillOpacity=".8" stroke="none" /></At>)}
-    <At x={250} y={394}><Shadow rx={160} /></At>
-
-    <At x={150} y={352}><g className={css.wheelie}><g transform="translate(-150 -352)">
-      <Scooter />
-    </g></g></At>
-  </Scene>
-);

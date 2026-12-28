@@ -12,7 +12,7 @@ import shop from "./Shop.module.css";
 import ui from "./ui.module.css";
 
 export default function Profile() {
-  const { ready, name, phone, addresses, address, orders, parcels, accounts, user } = useStore();
+  const { ready, name, phone, addresses, address, orders, accounts, user } = useStore();
   const { openAddress } = useDialogs();
   const [draft, setDraft] = useState<{ name: string; phone: string } | null>(null);
   const [state, setState] = useState<"" | "saved" | "bad">("");
@@ -68,7 +68,7 @@ export default function Profile() {
           </section>
           <section className={ui.panel}>
             <h2>Sifarişlərim</h2>
-            <p className={css.none}>{orders.length + parcels.length ? `Cəmi ${orders.length + parcels.length} sifariş.` : "Hələ sifariş yoxdur."}</p>
+            <p className={css.none}>{orders.length ? `Cəmi ${orders.length} sifariş.` : "Hələ sifariş yoxdur."}</p>
             <Link href="/sifarisler" className={ui.ghost}>Sifarişlərə bax</Link>
           </section>
         </div>

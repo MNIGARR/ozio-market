@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ozio } from "@/lib/site";
-import { FarmScene, FoodScene, RideScene, ShopScene } from "./scenes";
+import { FarmScene, FoodScene, ShopScene } from "./scenes";
 import { Icon } from "./ui";
 import css from "./Services.module.css";
 import shop from "./Shop.module.css";
@@ -13,11 +13,10 @@ const services: { id: string; name: string; text: string; go: { href: string; na
   { id: "eticaret", name: "E-ticarət", text: "Geyim, elektronika, ev əşyaları və kosmetika bir yerdə.", go: { href: "/magazalar", name: "İndi alış-veriş et" }, Art: ShopScene },
   { id: "restoran", name: "Restoranlar", text: "Sevdiyiniz kafelər, restoranlar və milli mətbəx. İsti yeməklər qapınızda.", go: { href: "/restoranlar", name: "Sifariş et" }, Art: FoodScene },
   { id: "orqanik", name: "Orqanik və təbii", text: "Təzə meyvə-tərəvəz, göyərti, pendir və bal.", go: { href: "/magazalar?nov=dukan", name: "Təbiiliyi kəşf et" }, Art: FarmScene },
-  { id: "catdirilma", name: "Sürətli çatdırılma", text: "Kuryer çağırın, bağlama göndərin. Ünvanlar arası sənəd və yük daşınması.", go: { href: "/kuryer", name: "Kuryer çağır" }, Art: RideScene },
 ];
 const N = services.length;
 
-/** Dörd xidmət növbə ilə canlanır. Geniş ekranda seçilən lövhə açılır, qalanı yığılır; dar ekranda lövhələr yana sürüşür. */
+/** Üç xidmət növbə ilə canlanır. Geniş ekranda seçilən lövhə açılır, qalanı yığılır; dar ekranda lövhələr yana sürüşür. */
 export default function Services() {
   const [now, setNow] = useState(0);
   const [paused, setPaused] = useState(false);

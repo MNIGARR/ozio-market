@@ -10,7 +10,6 @@ const site = [
   { q: "Saytda necə sifariş verim?", a: "Məkanı açın, məhsulları səbətə atın, “Sifarişi rəsmiləşdir” düyməsinə keçin. Ünvanı, vaxtı və telefonu yazandan sonra sifariş nömrəsi alırsınız." },
   { q: "Bir neçə məkandan birdən sifariş vermək olur?", a: "Olur. Səbət hər məkanı ayrıca göstərir, sifarişlər ayrı-ayrı rəsmiləşir və ayrı kuryerlə gəlir." },
   { q: "Çatdırılma haqqı nə qədərdir?", a: "Hər məkanın öz haqqı var və səhifəsinin yuxarısında yazılıb. Məkanın göstərdiyi məbləğdən çox alanda çatdırılma pulsuzdur." },
-  { q: "Kuryeri necə çağırım?", a: "“Kuryer” bölməsində götürüləcək və çatdırılacaq ünvanı yazın, sənəd, bağlama və ya yük seçin. Qiymət göndərdiyinizin növündən asılıdır və sifariş verməzdən əvvəl görünür." },
   { q: "Sifarişi necə ləğv edim?", a: "Sifariş “Qəbul edildi” mərhələsində ikən onun səhifəsindən ləğv edə bilərsiniz. Hazırlanmağa başlayıbsa, dəstəyə zəng edin." },
 ];
 

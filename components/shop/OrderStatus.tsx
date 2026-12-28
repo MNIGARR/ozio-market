@@ -9,7 +9,7 @@ import { Icon } from "./ui";
 import css from "./Order.module.css";
 import ui from "./ui.module.css";
 
-type Props = { order: Pick<Order, "no" | "status">; kind: Kind | "kuryer" };
+type Props = { order: Pick<Order, "no" | "status">; kind: Kind };
 
 /** Mərhələlər və nümunə rejiminin izahı */
 export function Progress({ order: { no, status }, kind, demo }: Props & { demo: string }) {

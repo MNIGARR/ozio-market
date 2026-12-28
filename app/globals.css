@@ -64,7 +64,7 @@
 [data-tone=plus] { --wash: #f4ecff; --halo: #cfb3ff; --accent: #59258b; --accent-deep: #431a6a; }
 [data-tone=kupon] { --wash: #fff0df; --halo: #ffc488; --accent: #88420d; --accent-deep: #693108; }
 [data-tone=onlar] { --wash: #e5f8ed; --halo: #9bdfba; --accent: #195c3d; --accent-deep: #11432c; }
-/* Ana səhifədəki dörd xidmət lövhəsi: yazı ağdır, solda tünd tonun üstündə durur */
+/* Ana səhifədəki üç xidmət lövhəsi (yazı ağdır, solda tünd tonun üstündə durur) və gözləmə oyununun fonu */
 [data-service=eticaret] { --from: #3d34a5; --to: #9a45cf; }
 [data-service=restoran] { --from: #b5263a; --to: #ff8a3c; }
 [data-service=orqanik] { --from: #1d6b3a; --to: #79bf4f; }

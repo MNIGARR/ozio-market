@@ -8,7 +8,6 @@ import { repeatOrder, useStore } from "@/lib/store";
 import Game from "./Game";
 import { ChestBar } from "./Heroes";
 import { Actions, Progress } from "./OrderStatus";
-import ParcelView from "./ParcelView";
 import { Sums } from "./VenueBasket";
 import css from "./Order.module.css";
 import shop from "./Shop.module.css";
@@ -27,13 +26,11 @@ export function Repeat({ order }: { order: Order }) {
 }
 
 export default function OrderView({ no }: { no: string }) {
-  const { ready, orders, parcels } = useStore();
-  const parcel = parcels.find((p) => p.no === no);
+  const { ready, orders } = useStore();
   const o = orders.find((x) => x.no === no);
   const venue = o && venueOf(o.venue);
 
   if (!ready) return <div className={shop.page} />;
-  if (parcel) return <ParcelView parcel={parcel} />;
   if (!o || !venue)
     return (
       <div className={shop.page}>
